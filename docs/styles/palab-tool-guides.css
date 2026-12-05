@@ -1,0 +1,23 @@
+/* Tool Guides only */
+.ptk .tg-figure{margin:1.6rem 0;padding:1.25rem;border:1px solid #d6e1ea;border-radius:12px;background:#f7fafc;color:#243449;overflow-wrap:anywhere}.ptk .tg-figure figcaption,.ptk .tg-figure>p:first-child{font-weight:700;color:#1b3453;margin-bottom:1rem}.ptk .tg-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:.75rem}.ptk .tg-tiles>div{padding:1rem;background:white;border:1px solid #d6e1ea;border-radius:8px}.ptk .tg-tiles strong,.ptk .tg-tiles span{display:block}.ptk .tg-tiles span,.ptk .tg-caption{font-size:.88rem;color:#53677b;margin-top:.5rem}.ptk .tg-bar{display:grid;grid-template-columns:minmax(70px,1fr) 3fr 65px;gap:.65rem;align-items:center;margin:.75rem 0;font-size:.9rem}.ptk .tg-bar>div{background:#e0e8ef;height:18px;border-radius:3px;overflow:hidden}.ptk .tg-bar i{display:block;height:100%;background:#426e95}.ptk .tg-answer{margin:1rem 0;padding:1rem;border:1px solid #c8d9e6;border-radius:8px;background:#edf3f8}.ptk .tg-answer summary{cursor:pointer;font-weight:700;color:#1b3453}.ptk .tg-answer p{margin:.8rem 0 0}.ptk .tg-scroll{overflow-x:auto}.ptk #tg-date{max-width:100%;padding:.4rem;border:1px solid #a8bbc9;border-radius:4px}.ptk #tg-total{font-weight:700;color:#1b3453}.ptk pre{overflow-x:auto}.ptk table{font-size:.95rem}@media(max-width:600px){.ptk .tg-figure{padding:.8rem}.ptk .tg-bar{grid-template-columns:75px 1fr 55px;gap:.35rem}}
+
+
+/* Tool Guides: section typography and vertical rhythm */
+.ptk h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+}
+.ptk h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.45;
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+}
+@media (max-width: 600px) {
+  .ptk h2 { font-size: 1.35rem; margin-top: 2.25rem; }
+  .ptk h3 { font-size: 1.125rem; }
+}

@@ -1,0 +1,92 @@
+---
+title: "의사결정 매트릭스 작성"
+toc: true
+format:
+  html:
+    css: [../../styles/palab.css, ../../styles/palab-toolkit.css, ../../styles/palab-tool-guides.css]
+---
+
+[← Tool Guides](index.qmd) · [Toolkit](../index.qmd)
+
+::: {.ptk}
+Season 01 · EP 04 · Excel · 중급
+
+## 01. 학습 안내
+
+이번 편에서는 다음 과제를 실습합니다: 여러 기준으로 개입 우선순위 정하기. Windows용 Microsoft 365 Excel을 기준으로 실습합니다. 새 Excel 통합 문서를 사용합니다. 원본 CSV의 열 순서를 유지하세요.
+
+## 02. 분석 질문
+
+위험이 높은 조직에 먼저 개입해야 할까요, 아니면 개선 효과가 클 것으로 예상되는 조직에 먼저 개입해야 할까요? 서로 다른 기준을 함께 고려하는 방법이 필요합니다.
+
+## 03. 실습 데이터
+
+[priority.csv 다운로드](../data/priority.csv){download="priority.csv"} — PALab 합성 자료. 원본에 기록된 집단별 수치를 사용합니다.
+
+## 04. 작동 원리
+
+가중합은 기준별 점수에 중요도를 곱해 더하는 방식입니다. risk, impact, feasibility는 각각 위험, 예상 영향, 실행 가능성 점수이며 이 실습에서는 높을수록 우선순위가 높다고 가정합니다.
+
+## 05. 단계별 실습
+
+priority.csv를 새 통합 문서 A1:D4에 가져옵니다. B6:D6에 50%, 30%, 20%를 입력합니다. E1에 가중 점수, E2에 수식을 입력하고 E4까지 복사합니다. B7에 `=SUM(B6:D6)`을 입력해 100%인지 확인합니다.
+
+**E2 입력 수식**
+
+```excel
+=SUMPRODUCT(B2:D2,$B$6:$D$6)
+```
+
+## 06. 결과 검산
+
+고객서비스 4.2, 영업 3.8, 생산 3.4점입니다.
+
+::: {.tg-figure}
+**여러 기준으로 개입 우선순위 정하기**
+
+| 조직 | 위험 | 영향 | 실행 가능성 | 가중 점수 |
+|---|---:|---:|---:|---:|
+| 고객서비스 | 5 | 3 | 4 | 4.2 |
+| 영업 | 4 | 4 | 3 | 3.8 |
+| 생산 | 3 | 5 | 2 | 3.4 |
+
+*PALab 합성 자료 기반 검산표*
+:::
+
+```{=html}
+<figure class="tg-figure"><figcaption>결과 비교</figcaption><div class="tg-bar"><span>고객서비스</span><div><i style="width:84.0000%"></i></div><b>4.2</b></div><div class="tg-bar"><span>영업</span><div><i style="width:76.0000%"></i></div><b>3.8</b></div><div class="tg-bar"><span>생산</span><div><i style="width:68.0000%"></i></div><b>3.4</b></div><p class="tg-caption">막대 기준: 0~5점</p></figure>
+```
+
+## 07. 결과 해석
+
+고객서비스의 점수는 5×0.5+3×0.3+4×0.2입니다. 점수는 의사결정의 근거를 투명하게 만드는 도구이지 객관적으로 확정된 최적 해답이 아닙니다. 평가 척도와 가중치의 합의가 필요합니다.
+
+## 08. 오류 진단
+
+가중치 합이 100%인지, 모든 기준의 점수 방향이 같은지 확인합니다.
+
+## 09. 직접 해보기
+
+가중치를 20%, 70%, 10%로 바꾸면 순위는?
+
+```{=html}
+<details class="tg-answer"><summary>정답 및 해설 확인</summary><p>생산 4.3, 영업 3.9, 고객서비스 3.5점입니다. 우선순위가 바뀌므로 가중치에 민감한 결정임을 알 수 있습니다.</p></details>
+```
+
+## 10. 연결 학습
+
+**Concepts · 개념과 원리**
+
+- [C008 근거 기반 의사결정과 우선순위](../concepts/c008.qmd)
+
+**Practice · 실전 분석 연습**
+
+- [P004 한정된 예산을 어디에 투입해야 하는가?](../practice/p004.qmd)
+
+**Cases · 관련 사례**
+
+- [EP04](../../cases/season-01/ep04.qmd)
+
+[← Tool Guides 전체 목록](index.qmd)
+
+:::

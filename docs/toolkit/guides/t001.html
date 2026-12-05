@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>인사 원장 불러오기 및 날짜 데이터 처리 – PALab</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-fc5fed0ccfc3ec459a7a3b3f577f4b63.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../../styles/palab.css">
+<link rel="stylesheet" href="../../styles/palab-toolkit.css">
+<link rel="stylesheet" href="../../styles/palab-tool-guides.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">PALab</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../cases/index.html"> 
+<span class="menu-text">Cases</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../toolkit/index.html"> 
+<span class="menu-text">Toolkit</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about/index.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">인사 원장 불러오기 및 날짜 데이터 처리</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a href="../../toolkit/guides/index.html">← Tool Guides</a> · <a href="../../toolkit/index.html">Toolkit</a></p>
+<div class="ptk">
+<p>Season 01 · EP01 · Excel · 입문 · 예상 20~30분</p>
+<section id="학습-안내" class="level2">
+<h2 class="anchored" data-anchor-id="학습-안내">01. 학습 안내</h2>
+<p>인사 원장을 Excel에서 열었다고 해서 곧바로 분석할 수 있는 상태가 된 것은 아닙니다. 화면에 날짜가 표시되더라도 Excel이 그 값을 날짜가 아닌 문자로 인식할 수 있기 때문입니다. 이런 차이는 재직 인원이나 근속기간을 계산할 때 오류로 이어집니다.</p>
+<p>이번 편에서는 CSV 파일을 가져오고, 각 변수의 데이터 유형을 확인한 뒤, 후속 분석에 사용할 Excel 표를 만듭니다. 학습을 마치면 날짜와 문자를 구분하고, 원본 데이터가 빠짐없이 가져와졌는지 직접 확인할 수 있습니다.</p>
+<p>준비물: Windows용 Microsoft 365 Excel(데스크톱), saebom.csv. 다른 버전이나 Mac에서는 메뉴 이름과 위치가 다를 수 있습니다.</p>
+</section>
+<section id="분석-질문-날짜가-보이면-날짜-데이터일까요" class="level2">
+<h2 class="anchored" data-anchor-id="분석-질문-날짜가-보이면-날짜-데이터일까요">02. 분석 질문 — 날짜가 보이면 날짜 데이터일까요?</h2>
+<p>새봄기업의 2025년 1월 1일 재직 인원을 계산한다고 생각해 봅시다. 직원의 입사일과 퇴사일을 기준일과 비교하면 될 것 같습니다. 그런데 입사일이 문자로 저장되어 있다면 날짜 비교가 의도대로 작동하지 않을 수 있습니다. 계산에 앞서 데이터가 어떤 형태로 저장되어 있는지 확인해야 하는 이유입니다.</p>
+</section>
+<section id="실습-데이터" class="level2">
+<h2 class="anchored" data-anchor-id="실습-데이터">03. 실습 데이터</h2>
+<p><a href="../data/saebom.csv" download="saebom.csv">CSV 원본 다운로드</a> — PALab 합성 자료. 직원 12명, 변수 6개이며 한 행은 직원 한 명을 나타냅니다.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>변수명</th>
+<th>의미</th>
+<th>Excel에서 사용할 유형</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>employee_id</td>
+<td>직원 식별번호</td>
+<td>텍스트</td>
+</tr>
+<tr class="even">
+<td>hire_date</td>
+<td>입사일</td>
+<td>날짜</td>
+</tr>
+<tr class="odd">
+<td>termination_date</td>
+<td>퇴사일</td>
+<td>날짜 또는 공란</td>
+</tr>
+<tr class="even">
+<td>exit_type</td>
+<td>퇴직 유형</td>
+<td>텍스트 또는 공란</td>
+</tr>
+<tr class="odd">
+<td>department</td>
+<td>소속 조직</td>
+<td>텍스트</td>
+</tr>
+<tr class="even">
+<td>comp_satisfaction</td>
+<td>보상 만족도</td>
+<td>정수</td>
+</tr>
+</tbody>
+</table>
+<p>이 실습에서 퇴사일은 재직하지 않는 첫날입니다. 퇴사일 공란은 기록된 퇴사일이 없음을 뜻합니다. 실제 인사 원장에서는 공란이 입력 누락인지도 확인해야 합니다. 만족도는 숫자로 저장하지만 순서가 있는 응답값입니다. 숫자로 저장된다는 사실만으로 응답 간 간격이 같다고 단정할 수는 없습니다.</p>
+</section>
+<section id="작동-원리-csv와-excel의-데이터-유형" class="level2">
+<h2 class="anchored" data-anchor-id="작동-원리-csv와-excel의-데이터-유형">04. 작동 원리 — CSV와 Excel의 데이터 유형</h2>
+<p>CSV(Comma-Separated Values)는 값을 쉼표로 구분하여 저장한 텍스트 파일입니다. 첫 줄에는 변수명이, 이후 줄에는 직원별 값이 들어 있습니다. CSV 자체에는 Excel의 셀 서식이나 표 이름이 저장되지 않습니다. 따라서 파일을 가져오는 프로그램이 각 값의 유형을 해석해야 합니다.</p>
+<p>Excel은 일반적인 1900 날짜 시스템에서 2025년 1월 1일을 숫자 45658로 저장합니다. 날짜 표시 형식은 이 숫자를 읽기 쉬운 날짜로 보여주는 방식입니다. 반면 문자로 저장된 <code>2025-01-01</code>은 숫자 45658과 같은 값이 아닙니다.</p>
+<figure class="tg-figure figure"><figcaption>같은 날짜 표시, 다른 내부 값</figcaption><div class="tg-tiles"><div><strong>날짜형 · 2025-01-01</strong><span>45658 · ISNUMBER → TRUE</span></div><div><strong>문자형 · 2025-01-01</strong><span>문자열 · ISNUMBER → FALSE</span></div></div><p class="tg-caption">Excel 1900 날짜 시스템 기준. 표시 형식만 바꿔서는 문자가 날짜로 변환되지 않습니다.</p></figure>
+<p><code>ISNUMBER</code>는 값이 숫자인지 확인하는 함수입니다. Excel 날짜는 숫자로 저장되므로 정상적인 날짜 셀에서도 TRUE가 반환됩니다. 다만 아무 숫자나 TRUE가 될 수 있으므로 원본 날짜와의 대조도 필요합니다.</p>
+<p>Excel 표(Table)는 제목과 데이터 범위를 하나의 구조로 관리하는 기능입니다. 표 이름을 HR로 지정하면 이후 <code>HR[hire_date]</code>처럼 열 이름으로 데이터를 참조할 수 있습니다. 행이 추가될 때 표가 확장되면 해당 참조도 함께 확장됩니다.</p>
+</section>
+<section id="단계별-실습" class="level2">
+<h2 class="anchored" data-anchor-id="단계별-실습">05. 단계별 실습</h2>
+<section id="step-1.-csv-가져오기" class="level3">
+<h3 class="anchored" data-anchor-id="step-1.-csv-가져오기">Step 1. CSV 가져오기</h3>
+<p>새 통합 문서를 열고 데이터 탭 → 텍스트/CSV에서를 선택합니다. 다운로드한 saebom.csv를 지정합니다. 미리 보기에서 파일 원본을 UTF-8(65001), 구분 기호를 쉼표로 설정합니다. 한글 조직명과 퇴직 유형이 정상적으로 보이고 열이 6개인지 확인합니다.</p>
+</section>
+<section id="step-2.-데이터-유형-지정하기" class="level3">
+<h3 class="anchored" data-anchor-id="step-2.-데이터-유형-지정하기">Step 2. 데이터 유형 지정하기</h3>
+<p>미리 보기에서 데이터 변환을 선택하여 Power Query 편집기를 엽니다. 자동 생성된 ‘변경된 유형’ 단계가 있다면 제거한 후 각 열의 유형을 직접 지정합니다. employee_id, exit_type, department는 텍스트, hire_date와 termination_date는 날짜, comp_satisfaction은 정수로 설정합니다. 날짜 변환 오류가 나타나면 로캘을 사용한 유형 변경에서 원본 날짜 형식에 맞는 설정을 선택합니다. 퇴사일의 null은 그대로 유지합니다.</p>
+</section>
+<section id="step-3.-excel-표로-불러오기" class="level3">
+<h3 class="anchored" data-anchor-id="step-3.-excel-표로-불러오기">Step 3. Excel 표로 불러오기</h3>
+<p>닫기 및 로드 대상에서 표, 기존 워크시트의 A1을 선택합니다. 데이터가 이미 표로 로드되었다면 다시 표를 만들 필요가 없습니다. 표가 아니라면 A1:F13을 선택하고 Ctrl+T를 눌러 머리글 포함을 확인합니다. 표 내부를 클릭하고 표 디자인 탭의 표 이름을 HR로 변경합니다. 시트 이름은 HR_Data로 지정합니다.</p>
+<figure class="tg-figure figure"><figcaption>실습용 Excel 표 구성</figcaption><div class="tg-tiles"><div><strong>A1:F13</strong><span>머리글 1행 + 직원 12행</span></div><div><strong>표 이름 HR</strong><span>표 디자인에서 이름 지정</span></div><div><strong>HR_Data</strong><span>워크시트 이름</span></div></div><p class="tg-caption">실제 화면 캡처가 아닌 셀 배치 개념도입니다.</p></figure>
+<p>B열과 C열의 표시 형식은 사용자 지정 <code>yyyy-mm-dd</code>로 설정합니다. 표시 형식 변경만으로 문자가 날짜로 변환되지는 않는다는 점에 유의합니다.</p>
+</section>
+<section id="step-4.-데이터-유형-확인하기" class="level3">
+<h3 class="anchored" data-anchor-id="step-4.-데이터-유형-확인하기">Step 4. 데이터 유형 확인하기</h3>
+<p>H1에 입사일 확인, I1에 퇴사일 확인, J1에 만족도 확인을 입력합니다. H2, I2, J2에 각각 다음 수식을 입력하고 13행까지 복사합니다.</p>
+<pre class="excel"><code>=ISNUMBER(B2)</code></pre>
+<pre class="excel"><code>=IF(C2="","공란",ISNUMBER(C2))</code></pre>
+<pre class="excel"><code>=ISNUMBER(F2)</code></pre>
+<p>H열과 J열은 모두 TRUE여야 합니다. I열은 TRUE 또는 공란이라는 문자열을 반환합니다. FALSE가 나타나면 해당 원본 값을 확인하고 가져오기 단계의 유형을 수정합니다.</p>
+</section>
+<section id="step-5.-원본과-대조하고-저장하기" class="level3">
+<h3 class="anchored" data-anchor-id="step-5.-원본과-대조하고-저장하기">Step 5. 원본과 대조하고 저장하기</h3>
+<p>다음 검산표를 이용해 데이터가 빠짐없이 들어왔는지 확인합니다. 검산이 끝나면 H1:J13의 임시 확인 수식과 제목만 지웁니다. HR 표는 유지합니다. 파일 → 다른 이름으로 저장에서 Excel 통합 문서(.xlsx)를 선택하고 <code>saebom_workbook.xlsx</code>로 저장합니다. CSV로 다시 저장하면 표 이름과 수식 등의 Excel 기능이 보존되지 않습니다.</p>
+</section>
+</section>
+<section id="결과-검산" class="level2">
+<h2 class="anchored" data-anchor-id="결과-검산">06. 결과 검산</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>확인 항목</th>
+<th style="text-align: right;">기대 결과</th>
+<th>확인 방법</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>직원 수</td>
+<td style="text-align: right;">12</td>
+<td><code>=ROWS(HR[employee_id])</code></td>
+</tr>
+<tr class="even">
+<td>변수 수</td>
+<td style="text-align: right;">6</td>
+<td><code>=COLUMNS(HR[#Headers])</code></td>
+</tr>
+<tr class="odd">
+<td>숫자로 저장된 입사일</td>
+<td style="text-align: right;">12</td>
+<td><code>=COUNT(HR[hire_date])</code></td>
+</tr>
+<tr class="even">
+<td>숫자로 저장된 퇴사일</td>
+<td style="text-align: right;">6</td>
+<td><code>=COUNT(HR[termination_date])</code></td>
+</tr>
+<tr class="odd">
+<td>퇴사일 공란</td>
+<td style="text-align: right;">6</td>
+<td><code>=COUNTBLANK(HR[termination_date])</code></td>
+</tr>
+<tr class="even">
+<td>만족도 숫자</td>
+<td style="text-align: right;">12</td>
+<td><code>=COUNT(HR[comp_satisfaction])</code></td>
+</tr>
+<tr class="odd">
+<td>물류 / 영업</td>
+<td style="text-align: right;">7 / 5</td>
+<td><code>=COUNTIF(HR[department],"물류")</code> 및 영업 조건</td>
+</tr>
+</tbody>
+</table>
+<p>직원 ID S01~S12가 각각 한 번씩 나타나는지도 확인합니다. S01의 입사일은 2022-01-01이고 퇴사일은 공란입니다. S05의 퇴사일은 2025-01-01입니다. 날짜형 여부뿐 아니라 실제 날짜가 원본과 같은지도 대조합니다.</p>
+</section>
+<section id="결과-해석" class="level2">
+<h2 class="anchored" data-anchor-id="결과-해석">07. 결과 해석</h2>
+<p>지금까지 수행한 작업은 분석 결과를 산출한 것이 아니라 분석에 필요한 데이터의 구조와 유형을 확인한 것입니다. 직원 수와 날짜 유형이 맞더라도 실제 기업 데이터의 누락, 중복, 재입사 이력, 조직 이동 이력까지 자동으로 해결되는 것은 아닙니다. 분석 목적에 맞는 추가 품질 점검이 필요합니다.</p>
+</section>
+<section id="오류-진단" class="level2">
+<h2 class="anchored" data-anchor-id="오류-진단">08. 오류 진단</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>증상</th>
+<th>확인할 원인과 해결 방법</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>한글이 깨짐</td>
+<td>UTF-8로 다시 가져옵니다.</td>
+</tr>
+<tr class="even">
+<td>모든 값이 한 열에 표시됨</td>
+<td>구분 기호를 쉼표로 설정합니다.</td>
+</tr>
+<tr class="odd">
+<td>날짜처럼 보이지만 FALSE</td>
+<td>표시 형식이 아니라 데이터 유형을 다시 지정합니다.</td>
+</tr>
+<tr class="even">
+<td>퇴사일 공란이 0으로 표시됨</td>
+<td>원본 공란을 숫자 0으로 대체했는지 확인합니다.</td>
+</tr>
+<tr class="odd">
+<td>HR 참조 오류</td>
+<td>표 디자인에서 표 이름과 영문 열 제목을 확인합니다.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="직접-해보기" class="level2">
+<h2 class="anchored" data-anchor-id="직접-해보기">09. 직접 해보기</h2>
+<p>새 시트의 A1에 <code>=DATE(2025,1,1)</code>을 입력하고 날짜 형식으로 표시합니다. A2에는 작은따옴표를 앞에 붙여 <code>'2025-01-01</code>을 입력합니다. B1과 B2에서 각각 <code>=ISNUMBER(A1)</code>, <code>=ISNUMBER(A2)</code>를 실행해 보세요.</p>
+<details class="tg-answer"><summary>정답 및 해설 확인</summary><p>TRUE, FALSE입니다. A3에 `=DATE(VALUE(LEFT(A2,4)),VALUE(MID(A2,6,2)),VALUE(RIGHT(A2,2)))`를 입력하고 날짜 형식으로 표시하면 이 예시의 ISO 날짜 문자열을 날짜 값으로 변환할 수 있습니다. 이 수식은 형식이 일정하고 유효한 날짜라는 전제에서 사용합니다. 실습용 HR 표는 수정하지 않습니다.</p></details>
+</section>
+<section id="연결-학습" class="level2">
+<h2 class="anchored" data-anchor-id="연결-학습">10. 연결 학습</h2>
+<p>다음 편 T002에서는 방금 만든 HR 표로 특정 기준일의 재직 인원을 계산합니다.</p>
+<p><strong>Concepts · 개념과 원리</strong></p>
+<ul>
+<li><a href="../../toolkit/concepts/c001.html">C001 자발적 이직률의 정의와 측정 기준</a></li>
+</ul>
+<p><strong>Tool Guides · 도구와 분석 방법</strong></p>
+<ul>
+<li><a href="../../toolkit/guides/t002.html">T002 특정 기준일의 재직 인원 집계</a></li>
+</ul>
+<p><strong>Practice · 실전 분석 연습</strong></p>
+<ul>
+<li><a href="../../toolkit/practice/p001.html">P001 우리 회사의 이직은 정말 심각해지고 있는가?</a></li>
+</ul>
+<p><strong>Cases · 관련 사례</strong></p>
+<ul>
+<li><a href="../../cases/season-01/ep01.html">EP01</a></li>
+</ul>
+<p><a href="../../toolkit/guides/index.html">← Tool Guides 전체 목록</a></p>
+</section>
+</div>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

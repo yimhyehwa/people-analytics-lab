@@ -1,0 +1,92 @@
+---
+title: "HR 프로그램 시행 전후 변화 비교"
+toc: true
+format:
+  html:
+    css: [../../styles/palab.css, ../../styles/palab-toolkit.css, ../../styles/palab-tool-guides.css]
+---
+
+[← Tool Guides](index.qmd) · [Toolkit](../index.qmd)
+
+::: {.ptk}
+Season 01 · EP 04 · Excel · 중급
+
+## 01. 학습 안내
+
+이번 편에서는 다음 과제를 실습합니다: 비교집단을 활용해 프로그램 전후 변화 읽기. Windows용 Microsoft 365 Excel을 기준으로 실습합니다. 새 Excel 통합 문서를 사용합니다. 원본 CSV의 열 순서를 유지하세요.
+
+## 02. 분석 질문
+
+인재 유지 프로그램 이후 퇴직 비율이 감소했습니다. 감소분 전체를 프로그램의 성과라고 말할 수 있을까요?
+
+## 03. 실습 데이터
+
+[effect.csv 다운로드](../data/effect.csv){download="effect.csv"} — PALab 합성 자료. 원본에 기록된 집단별 수치를 사용합니다.
+
+## 04. 작동 원리
+
+이중차분(Difference-in-Differences, DiD)은 시범집단의 전후 변화에서 비교집단의 전후 변화를 빼는 방법입니다. 비율의 차이는 퍼센트포인트(%p)로 표현합니다.
+
+## 05. 단계별 실습
+
+effect.csv를 새 통합 문서 A1:E3에 가져옵니다. F1:H1에 시행 전 비율, 시행 후 비율, 변화량을 입력합니다. F2에 아래 수식, G2에 `=IF(D2=0,NA(),E2/D2)`, H2에 `=G2-F2`를 입력하고 3행까지 복사합니다. H5에 `=H2-H3`을 입력합니다. F:H는 백분율 서식을 사용하되 변화량의 단위는 %p로 해석합니다.
+
+**F2 입력 수식**
+
+```excel
+=IF(B2=0,NA(),C2/B2)
+```
+
+## 06. 결과 검산
+
+시범집단 -6%p, 비교집단 -1%p, 두 변화의 차이 -5%p입니다.
+
+::: {.tg-figure}
+**비교집단을 활용해 프로그램 전후 변화 읽기**
+
+| 집단 | 시행 전 | 시행 후 | 변화 |
+|---|---:|---:|---:|
+| 시범 | 18% | 12% | -6%p |
+| 비교 | 14% | 13% | -1%p |
+
+*PALab 합성 자료 기반 검산표*
+:::
+
+```{=html}
+<figure class="tg-figure"><figcaption>결과 비교</figcaption><div class="tg-bar"><span>시범 · 전</span><div><i style="width:90.0000%"></i></div><b>18%</b></div><div class="tg-bar"><span>시범 · 후</span><div><i style="width:60.0000%"></i></div><b>12%</b></div><div class="tg-bar"><span>비교 · 전</span><div><i style="width:70.0000%"></i></div><b>14%</b></div><div class="tg-bar"><span>비교 · 후</span><div><i style="width:65.0000%"></i></div><b>13%</b></div><p class="tg-caption">막대 기준: 0~20%</p></figure>
+```
+
+## 07. 결과 해석
+
+프로그램이 없었다면 시범집단도 비교집단과 같은 변화 추세를 보였을 것이라는 평행추세 가정이 중요합니다. 현재 자료는 시행 전 시점이 하나뿐이어서 그 가정을 점검할 수 없습니다. 집단 구성 변화와 다른 개입도 확인해야 합니다. -5%p는 관찰된 변화의 차이이며 확정적인 인과효과가 아닙니다.
+
+## 08. 오류 진단
+
+18%에서 12%로의 변화는 -6%p이고 상대 변화율은 약 -33.3%입니다. 두 표현을 혼용하지 마세요.
+
+## 09. 직접 해보기
+
+비교집단도 6%p 감소했다면 두 변화의 차이는?
+
+```{=html}
+<details class="tg-answer"><summary>정답 및 해설 확인</summary><p>0%p입니다. 시범집단의 감소만으로 추가적인 프로그램 효과를 주장할 수 없습니다.</p></details>
+```
+
+## 10. 연결 학습
+
+**Concepts · 개념과 원리**
+
+- [C009 HR 개입의 논리와 성과지표](../concepts/c009.qmd)
+- [C010 전후 비교와 비교집단의 필요성](../concepts/c010.qmd)
+
+**Practice · 실전 분석 연습**
+
+- [P005 우리의 인재 유지 전략은 효과가 있었는가?](../practice/p005.qmd)
+
+**Cases · 관련 사례**
+
+- [EP04](../../cases/season-01/ep04.qmd)
+
+[← Tool Guides 전체 목록](index.qmd)
+
+:::

@@ -1,0 +1,5 @@
+﻿group,period,start_headcount,end_headcount,voluntary_exits,rate_percent
+시범,시행 전,100,100,18,18.0
+시범,시행 후,100,100,12,12.0
+비교,시행 전,100,100,14,14.0
+비교,시행 후,100,100,13,13.0

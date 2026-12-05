@@ -1,0 +1,31 @@
+/* Concepts 목록 전용: 공통 글꼴과 기본 크기를 상속 */
+.palab-guides {font:inherit;color:inherit;}
+.palab-guides .pg-intro {background:#f3f6f9;border:1px solid #dce5ed;border-radius:10px;padding:1.25rem;margin:1rem 0 1.5rem;}
+.palab-guides .pg-intro span,.palab-guides .pg-meta {color:#426e95;font-size:.85em;font-weight:600;}
+.palab-guides .pg-intro p {margin:.5rem 0 0;}
+.palab-guides .pg-filter {display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:.75rem;align-items:end;}
+.palab-guides .pg-filter label {display:grid;gap:.35rem;min-width:0;}
+.palab-guides .pg-filter input,.palab-guides .pg-filter select,.palab-guides .pg-filter button {font:inherit;border:1px solid #aebfd0;border-radius:6px;background:white;color:inherit;padding:.55rem .7rem;min-width:0;}
+.palab-guides #pg-count {margin:1rem 0;color:#53677b;}
+.palab-guides .pg-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;}
+.palab-guides .pg-item {position:relative;border:1px solid #d3dfe9;border-radius:9px;padding:1.1rem;min-width:0;word-break:keep-all;overflow-wrap:anywhere;}
+.palab-guides .pg-item[hidden] {display:none!important;}
+.palab-guides .pg-item:hover,.palab-guides .pg-item:focus-within {border-color:#426e95;background:#f5f8fb;}
+.palab-guides .pg-title {display:block;color:#203c59;font-size:1.1em;font-weight:700;text-decoration:none;margin:.35rem 0;}
+.palab-guides .pg-title::after {content:"";position:absolute;inset:0;}
+.palab-guides .pg-item p {margin:.4rem 0;}
+@media(max-width:650px){.palab-guides .pg-grid,.palab-guides .pg-filter{grid-template-columns:1fr;}}
+
+/* PALab typography: only Concepts pages. */
+body:has(.palab-guides) #title-block-header h1, body:has(.ptk) #title-block-header h1 {font-family:var(--palab-font, 'Noto Sans KR', sans-serif);}
+.palab-guides,.palab-guides h2,.palab-guides h3,.palab-guides select {font-family:var(--palab-font, 'Noto Sans KR', sans-serif);line-height:1.75;}
+.palab-guides .pg-title {font-size:1rem;line-height:1.5;color:var(--palab-navy);}
+.palab-guides .pg-meta {font-size:.8rem;}
+.palab-guides .pg-item p {font-size:1rem;}
+.palab-guides .pg-title:focus-visible {outline:2px solid #426e95;outline-offset:3px;}
+
+.palab-guides .pg-status{font-size:.85rem;color:#66778b;}
+.palab-guides .pg-item:not(:has(a)){background:#f8fafc;}
+.palab-guides .pg-item:not(:has(a)) .pg-title{color:#53677b;}
+@media(max-width:850px){.palab-guides .pg-filter{grid-template-columns:1fr 1fr;}}
+@media(max-width:650px){.palab-guides .pg-filter{grid-template-columns:1fr;}}

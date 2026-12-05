@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>HR 분석 보고서의 구조와 핵심 메시지 설계 – PALab</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-fc5fed0ccfc3ec459a7a3b3f577f4b63.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../../styles/palab.css">
+<link rel="stylesheet" href="../../styles/palab-reporting.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">PALab</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../cases/index.html"> 
+<span class="menu-text">Cases</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../toolkit/index.html"> 
+<span class="menu-text">Toolkit</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about/index.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content column-page" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">HR 분석 보고서의 구조와 핵심 메시지 설계</h1>
+</div>
+
+
+
+<div class="quarto-title-meta column-page">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="rl rr"><a href="index.html?season=01">← Reporting Library</a><p class="rl-kicker">F001 · SEASON 01</p><div class="rr-section"><h2 class="anchored">01. Learning Overview</h2><p>분석을 끝냈다는 것과 보고를 끝냈다는 것은 다릅니다. 분석가는 결과를 설명하지만, 경영진은 그 결과를 바탕으로 판단해야 합니다. 이번 학습에서는 채용, 보상, 성과관리, 육성 등 다양한 HR 업무에 적용할 수 있는 보고 설계 원리를 익힙니다.</p><div class="rr-kpis"><div><small>학습 목표</small><strong>메시지 설계</strong></div><div><small>핵심 역량</small><strong>경영진 소통</strong></div><div><small>산출물</small><strong>범용 보고 양식</strong></div></div></div>
+<div class="rr-section"><h2 class="anchored">02. Reporting Context</h2><p>보고서를 작성하기 전에 먼저 이번 회의에서 필요한 판단을 정의합니다. 현황 공유인지, 문제 진단인지, 투자 승인인지에 따라 같은 데이터도 다른 방식으로 전달해야 합니다.</p><div class="rr-table">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">보고 목적</th>
+<th data-quarto-table-cell-role="th">경영진의 질문</th>
+<th data-quarto-table-cell-role="th">적합한 형식</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>현황 공유</td>
+<td>무엇이 달라졌는가?</td>
+<td>추이 보고서</td>
+</tr>
+<tr class="even">
+<td>문제 진단</td>
+<td>어디에 주목해야 하는가?</td>
+<td>비교·심층 분석</td>
+</tr>
+<tr class="odd">
+<td>의사결정</td>
+<td>어떤 대안을 선택할 것인가?</td>
+<td>대안 비교 및 제안서</td>
+</tr>
+<tr class="even">
+<td>효과 평가</td>
+<td>투자가 성과로 이어졌는가?</td>
+<td>효과 평가 보고서</td>
+</tr>
+</tbody>
+</table>
+</div><p>보고 대상의 직급만으로 필요한 정보를 단정하지 않습니다. 회의의 목적과 결정 권한, 사전 지식을 확인하는 것이 출발점입니다.</p></div>
+<div class="rr-section"><h2 class="anchored">03. Evidence &amp; Data</h2><p>보고의 설득력은 자료의 양이 아니라 근거의 적절성에서 나옵니다. 아래 수치는 원리 설명을 위한 별도의 가상 사례이며 실제 기업 자료가 아닙니다.</p><div class="rr-table">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">업무</th>
+<th data-quarto-table-cell-role="th">관찰된 사실</th>
+<th data-quarto-table-cell-role="th">추가 확인 사항</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>채용</td>
+<td>평균 채용 소요일 40일 → 50일</td>
+<td>동일 직군·기간·완료 건 기준인지</td>
+</tr>
+<tr class="even">
+<td>보상</td>
+<td>시장 중위값 대비 보상 95%</td>
+<td>직무·직급·보상 항목의 비교 가능성</td>
+</tr>
+<tr class="odd">
+<td>성과관리</td>
+<td>상위 등급 비중 20% → 30%</td>
+<td>평가 기준 및 대상 변화</td>
+</tr>
+<tr class="even">
+<td>육성</td>
+<td>교육 수료율 90%</td>
+<td>실제 업무 적용과 성과 변화</td>
+</tr>
+</tbody>
+</table>
+</div><p>측정 기준, 분모, 기간, 누락 자료를 먼저 확인합니다. 수료율은 참여 결과이지 교육 효과 자체가 아니며, 등급 비중 변화도 성과 향상을 곧바로 의미하지 않습니다.</p></div>
+<div class="rr-section"><h2 class="anchored">04. Message Design</h2><p>핵심 메시지(Governing Message)는 보고서 전체에서 기억해야 할 결론을 한 문장으로 표현한 것입니다. Executive Summary는 그 결론을 지지하는 핵심 근거, 시사점, 요청 사항을 함께 담는 요약 보고서입니다.</p><div class="rr-flow"><div>What?<br>관찰된 사실</div><div>So what?<br>비즈니스 의미</div><div>How sure?<br>근거와 한계</div><div>Now what?<br>다음 판단</div></div><h3 class="anchored">채용 사례로 연습하기</h3><p>40일에서 50일로 늘어난 채용 소요일은 10일 증가, 상대적으로 25% 증가입니다. 그러나 채용 지연의 원인은 아직 확인되지 않았습니다. 따라서 “채용 프로세스가 비효율적이다”보다 “채용 소요일이 10일 늘어 단계별 지연 구간 확인이 필요하다”가 근거에 충실한 메시지입니다.</p></div>
+<div class="rr-section"><h2 class="anchored">05. Visualization Design</h2><p>그래프는 질문에 답하는 도구입니다. 시간의 변화에는 선, 집단 비교에는 막대, 전체 구성에는 누적 막대, 두 수치형 변수의 관계에는 산점도가 유용합니다.</p><div class="rr-example-grid"><div><h3 class="anchored">추이</h3><svg viewbox="0 0 170 90" role="img" aria-label="채용 소요일의 월별 변화의 개념 도식"><path d="M15 10V80H160" fill="none" stroke="#a4bbd0"></path><polyline points="25,65 65,50 105,55 145,25" fill="none" stroke="#345778" stroke-width="3"></polyline></svg><p>채용 소요일의 월별 변화</p></div><div><h3 class="anchored">집단 비교</h3><svg viewbox="0 0 170 90" role="img" aria-label="직군별 시장 대비 보상의 개념 도식"><path d="M15 10V80H160" fill="none" stroke="#a4bbd0"></path><rect x="30" y="20" width="85" height="12" fill="#345778"></rect><rect x="30" y="40" width="65" height="12" fill="#8ca9c3"></rect><rect x="30" y="60" width="105" height="12" fill="#8ca9c3"></rect></svg><p>직군별 시장 대비 보상</p></div><div><h3 class="anchored">구성</h3><svg viewbox="0 0 170 90" role="img" aria-label="성과등급 구성 비중의 개념 도식"><path d="M15 10V80H160" fill="none" stroke="#a4bbd0"></path><rect x="20" y="30" width="30" height="22" fill="#345778"></rect><rect x="50" y="30" width="70" height="22" fill="#8ca9c3"></rect><rect x="120" y="30" width="30" height="22" fill="#cbdbe8"></rect></svg><p>성과등급 구성 비중</p></div><div><h3 class="anchored">관련성</h3><svg viewbox="0 0 170 90" role="img" aria-label="교육시간과 업무 적용 점수의 개념 도식"><path d="M15 10V80H160" fill="none" stroke="#a4bbd0"></path><circle cx="25" cy="65" r="3" fill="#345778"></circle><circle cx="40" cy="55" r="3" fill="#345778"></circle><circle cx="55" cy="65" r="3" fill="#345778"></circle><circle cx="70" cy="42" r="3" fill="#345778"></circle><circle cx="85" cy="48" r="3" fill="#345778"></circle><circle cx="100" cy="30" r="3" fill="#345778"></circle><circle cx="120" cy="38" r="3" fill="#345778"></circle><circle cx="140" cy="20" r="3" fill="#345778"></circle></svg><p>교육시간과 업무 적용 점수</p></div></div><p class="rl-note">위 그림은 그래프 선택 원리를 보여주는 개념 도식으로 실제 측정값이나 축 단위를 나타내지 않습니다.</p><p>실제 보고에서는 막대의 기준선을 0으로 두고, 선 그래프의 축 범위와 단위를 명시합니다. 색은 의미를 구분할 때만 사용하며, 관련성을 인과관계로 표현하지 않습니다.</p></div>
+<div class="rr-section"><h2 class="anchored">06. Report Anatomy</h2><p>첫 장은 경영진이 결론과 요청을 빠르게 파악하도록 구성하고, 상세 근거는 뒤에 배치합니다.</p><div class="rr-anatomy"><div><strong>01 결론형 제목</strong> — 가장 중요한 발견과 비교 기준</div><div><strong>02 핵심 지표</strong> — 결론을 뒷받침하는 최소한의 숫자</div><div><strong>03 분석 근거</strong> — 질문에 맞는 그래프 또는 표</div><div><strong>04 판단 및 요청</strong> — 실행, 추가 진단 또는 모니터링</div><div><strong>05 출처와 한계</strong> — 측정 기준과 확인하지 못한 사항</div></div><p>모든 장표에 모든 요소를 넣을 필요는 없습니다. 첫 장의 결론을 상세 장표가 뒷받침하도록 설계합니다.</p></div>
+<div class="rr-section"><h2 class="anchored">07. Before &amp; After</h2><div class="rr-compare"><div><small>BEFORE · 보상 보고</small><h3 class="anchored">시장 보상 비교 결과</h3><p>시장 중위값 대비 95%입니다. 보상 경쟁력 개선이 필요합니다.</p></div><div><small>AFTER · 보상 보고</small><h3 class="anchored">시장 중위값 대비 95%로, 직급별 격차 확인이 필요</h3><p>동일 기준으로 비교한 가상 집계값입니다. 전체 수치만으로 특정 직급의 보상 조정 필요성을 확정할 수 없습니다.</p><p><strong>검토 요청:</strong> 직급별 비교 후 조정 대상과 비용을 검토합니다.</p></div></div><p>개선 후에는 관찰된 사실과 판단의 한계를 구분하고, 다음 회의에서 필요한 근거를 명확히 합니다.</p></div>
+<div class="rr-section"><h2 class="anchored">08. Reference Report</h2><div class="rr-report"><small>PALAB · EXECUTIVE SUMMARY · 가상 채용 사례</small><h3 class="anchored">채용 소요일 10일 증가, 단계별 지연 구간 진단 필요</h3><div class="rr-kpis"><div><small>이전 기간</small><strong>40일</strong></div><div><small>최근 기간</small><strong>50일</strong></div><div><small>변화</small><strong>+10일</strong><small>+25%</small></div></div><div class="rr-split"><figure class="figure"><figcaption>평균 채용 소요일 (일)</figcaption><svg viewbox="0 0 640 220" role="img" aria-label="이전 40일, 최근 50일"><line x1="100" y1="180" x2="600" y2="180" stroke="#a4bbd0"></line><text x="90" y="65" text-anchor="end" font-size="16">이전</text><rect x="100" y="40" width="320" height="38" fill="#8ca9c3"></rect><text x="430" y="65" font-size="18">40일</text><text x="90" y="125" text-anchor="end" font-size="16">최근</text><rect x="100" y="100" width="400" height="38" fill="#345778"></rect><text x="510" y="125" font-size="18">50일</text><text x="100" y="200" font-size="14">0</text></svg></figure><div class="rr-insight"><h4 class="anchored">판단 및 검토 요청</h4><p>직군 구성과 채용 단계별 소요일을 확인한 뒤 개선 대상을 결정합니다. 현 단계에서 추가 인력이나 예산 승인을 요청하지 않습니다.</p></div></div><footer>교육용 가상 수치 · 동일 측정 기준을 가정한 예시 · 실제 기업 자료 아님</footer></div><h3 class="anchored">경영진 예상 질문과 답변</h3><details><summary>채용 담당자의 생산성이 떨어진 것인가?</summary><p>현재 자료는 평균 소요일만 보여줍니다. 직군 난이도, 승인 대기, 지원자 수 등 추가 자료가 필요합니다.</p></details><details><summary>오늘 무엇을 결정해야 하는가?</summary><p>단계별 진단의 범위와 담당자를 정하는 것입니다. 개선 투자 결정은 진단 이후에 검토합니다.</p></details></div>
+<div class="rr-section"><h2 class="anchored">09. Reporting Checklist &amp; Resources</h2><p>자신의 보고서를 다음 기준으로 점검하세요.</p><div class="rr-check"><label><input type="checkbox"> 보고 목적과 요청 사항이 분명하다.</label><label><input type="checkbox"> 제목의 결론을 데이터가 지지한다.</label><label><input type="checkbox"> 비교 기준과 측정 단위가 명확하다.</label><label><input type="checkbox"> 그래프가 질문에 적합하다.</label><label><input type="checkbox"> 사실과 해석 및 권고가 구분된다.</label><label><input type="checkbox"> 예상 질문에 답할 근거와 한계를 준비했다.</label></div><p>범용 보고 양식은 아래 구조를 복사해 자신의 업무에 적용할 수 있습니다.</p><div class="rr-anatomy"><div>결론: [핵심 발견과 비교 기준]</div><div>근거: [핵심 지표 및 그래프]</div><div>시사점: [업무상 의미와 한계]</div><div>요청: [판단 사항·담당자·시점]</div></div><p><a class="rr-download" href="../data/reporting/F001_Executive_Summary.pptx" download="">편집용 PPTX 다운로드</a></p></div>
+<div class="rr-section"><h2 class="anchored">10. Related Learning</h2><ul><li><a href="../concepts/c007.html">C007 관련성과 인과관계의 차이</a></li><li><a href="../concepts/c008.html">C008 근거 기반 의사결정과 우선순위</a></li><li><a href="../guides/t008.html">T008 HR 지표 비교 및 시각화</a></li><li><a href="f002.html">F002 전사 이직 현황 보고서</a></li></ul></div></div>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

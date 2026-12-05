@@ -1,0 +1,84 @@
+---
+title: "절대적 규모와 상대적 비율"
+toc: false
+format:
+  html:
+    css: [../../styles/palab.css, ../../styles/palab-toolkit.css, ../../styles/palab-concepts-index.css]
+---
+
+::: {.ptk}
+
+[Toolkit](../index.qmd) / [Concepts](index.qmd) / C004
+
+
+```{=html}
+<div class="ptk-lead"><span>SEASON 01 · EP 02 · 20분</span><p>퇴직 규모와 상대적 위험을 함께 비교하여 서로 다른 대응 과제를 도출한다.</p></div>
+```
+## 왜 두 개의 순위가 필요한가
+
+최고인사책임자(CHRO)가 “이직 문제가 가장 심각한 조직”을 묻는다면 먼저 심각함의 기준을 확인해야 한다. 이직률이 높다면 조직의 인력 유지에 어려움이 있는지 살펴볼 필요가 있다. 퇴직자가 많다면 충원과 업무 공백에 따른 부담을 확인해야 한다.
+
+| 조직 | 평균 인원 | 퇴직 | 비율 |
+| --- | --- | --- | --- |
+| 고객지원 | 50 | 10 | 20% |
+| 생산 | 500 | 40 | 8% |
+| 기획 | 100 | 5 | 5% |
+
+
+```{=html}
+<figure class="ptk-figure"><div class="barrow"><span>고객지원</span><div class="track"><div class="bar" style="width:100.00%"></div></div><b>20%</b></div><div class="barrow"><span>생산</span><div class="track"><div class="bar" style="width:40.00%"></div></div><b>8%</b></div><div class="barrow"><span>기획</span><div class="track"><div class="bar" style="width:25.00%"></div></div><b>5%</b></div><figcaption>조직별 이직률 · 가상 수치 · 막대는 0부터 시작</figcaption></figure>
+```
+
+```{=html}
+<figure class="ptk-figure"><div class="barrow"><span>고객지원</span><div class="track"><div class="bar" style="width:25.00%"></div></div><b>10명</b></div><div class="barrow"><span>생산</span><div class="track"><div class="bar" style="width:100.00%"></div></div><b>40명</b></div><div class="barrow"><span>기획</span><div class="track"><div class="bar" style="width:12.50%"></div></div><b>5명</b></div><figcaption>조직별 퇴직 건수 · 가상 수치 · 막대는 0부터 시작</figcaption></figure>
+```
+## 계산과 판단
+
+고객지원은 10/50=20%로 인원 규모 대비 퇴직 건수가 가장 많다. 생산은 40/500=8%지만 전체 55명 중 40명(72.7%)을 차지한다. 고객지원은 관리자와 업무 부담 등 퇴직 원인을 조사하고, 생산은 충원에 걸리는 시간과 업무 공백을 먼저 살펴볼 수 있다. 어느 쪽에 예산을 먼저 배정할지는 추가적인 사업 영향 자료가 필요하다.
+
+## 작은 집단의 변동성
+
+평균 재직 인원이 5명으로 같다면 퇴직 1건은 이직률 20%, 2건은 40%에 해당한다. 한 명이 추가로 퇴직하면 이직률이 20%p 높아진다. 소규모 집단을 순위표에서 단정적으로 평가하지 말고 인원 수와 관찰 기간을 표시한다. 개인정보 노출 가능성이 있는 세부 집단은 통합하거나 숨긴다.
+## 규모와 비율은 서로 다른 의사결정을 돕는다
+
+절대적 규모(Absolute count)는 사건 자체의 개수다. 상대적 비율(Relative proportion)은 기준이 되는 규모에 비해 사건이 얼마나 많이 발생했는지 나타낸다. 생산 조직의 퇴직 40건은 고객지원의 10건보다 네 배 많지만 평균 인원은 열 배 크다. 따라서 생산의 이직률은 오히려 낮다.
+
+| 질문 | 고객지원 | 생산 |
+|---|---:|---:|
+| 평균 인원 100명당 퇴직 건수 | 20 | 8 |
+| 전체 퇴직 55건 중 비중 | 18.2% | 72.7% |
+
+첫 번째 행은 조직 규모 차이를 고려한 비교이고 두 번째 행은 전사 퇴직의 구성이다. 이직률은 개인이 퇴직할 확률과 동일하지 않다. 평균 인원을 분모로 사용하는 기간 지표이기 때문이다.
+
+## 우선순위를 정하기 전에 확인할 정보
+
+생산의 40건 중 대체하기 어려운 숙련직이 얼마나 되는지, 고객지원의 높은 이직률이 특정 관리자나 근무시간대에 집중되는지 확인한다. 공백 비용, 채용 소요 기간, 서비스 품질 등은 별도 자료로 확인해야 한다. 높은 비율만으로 관리자의 책임을 단정하지 않는다.
+
+변동성(Variability)은 값이 얼마나 쉽게 달라지는지를 뜻한다. 평균 재직 인원이 일정하다고 가정하면 퇴직 한 건이 추가될 때 5명 팀의 이직률은 20%p, 500명 팀의 이직률은 0.2%p 상승한다. 작은 팀의 수치가 반드시 틀린 것은 아니지만 한 사건의 영향이 크므로 여러 기간과 실제 건수를 함께 확인한다.
+
+## 이해 확인
+
+A 20명 중 4명, B 200명 중 20명. 어디가 가장 심각한가?
+
+```{=html}
+<details><summary>해설 확인</summary><p>A의 비율 20%가 높고 B의 규모 20명이 크다. 판단 목적에 따라 우선순위가 다르다.</p></details>
+```
+
+
+## 연결 학습
+
+**Tool Guides · 도구와 분석 방법**
+
+- [T008 HR 지표 비교 및 시각화](../guides/t008.qmd)
+- [T009 의사결정 매트릭스 작성](../guides/t009.qmd)
+
+**Practice · 실전 분석 연습**
+
+- [P002 어느 조직의 이직 문제에 주목해야 하는가?](../practice/p002.qmd)
+- [P004 한정된 예산을 어디에 투입해야 하는가?](../practice/p004.qmd)
+
+**Cases · 관련 사례**
+
+- [EP02](../../cases/season-01/ep02.qmd)
+
+:::

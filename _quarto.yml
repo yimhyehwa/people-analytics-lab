@@ -2,6 +2,9 @@
 project:
   type: website
   output-dir: docs
+  resources:
+    - toolkit/data/**
+    - scripts/palab-toolkit.js
 
 website:
   title: "PALab"

@@ -1,0 +1,77 @@
+/* Concepts 목록 전용: 공통 글꼴과 기본 크기를 상속 */
+.palab-concepts {font:inherit;color:inherit;}
+.palab-concepts .pc-intro {background:#f3f6f9;border:1px solid #dce5ed;border-radius:10px;padding:1.25rem;margin:1rem 0 1.5rem;}
+.palab-concepts .pc-intro span,.palab-concepts .pc-meta {color:#426e95;font-size:.85em;font-weight:600;}
+.palab-concepts .pc-intro p {margin:.5rem 0 0;}
+.palab-concepts .pc-filter {display:grid;grid-template-columns:2fr 1fr auto;gap:.75rem;align-items:end;}
+.palab-concepts .pc-filter label {display:grid;gap:.35rem;min-width:0;}
+.palab-concepts .pc-filter input,.palab-concepts .pc-filter select,.palab-concepts .pc-filter button {font:inherit;border:1px solid #aebfd0;border-radius:6px;background:white;color:inherit;padding:.55rem .7rem;min-width:0;}
+.palab-concepts #pc-count {margin:1rem 0;color:#53677b;}
+.palab-concepts .pc-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;}
+.palab-concepts .pc-item {position:relative;border:1px solid #d3dfe9;border-radius:9px;padding:1.1rem;min-width:0;word-break:keep-all;overflow-wrap:anywhere;}
+.palab-concepts .pc-item[hidden] {display:none!important;}
+.palab-concepts .pc-item:hover,.palab-concepts .pc-item:focus-within {border-color:#426e95;background:#f5f8fb;}
+.palab-concepts .pc-title {display:block;color:#203c59;font-size:1.1em;font-weight:700;text-decoration:none;margin:.35rem 0;}
+.palab-concepts .pc-title::after {content:"";position:absolute;inset:0;}
+.palab-concepts .pc-item p {margin:.4rem 0;}
+@media(max-width:650px){.palab-concepts .pc-grid,.palab-concepts .pc-filter{grid-template-columns:1fr;}}
+
+/* PALab typography: only Concepts pages. */
+body:has(.palab-concepts) #title-block-header h1, body:has(.ptk) #title-block-header h1 {font-family:var(--palab-font, 'Noto Sans KR', sans-serif);}
+.palab-concepts,.palab-concepts h2,.palab-concepts h3,.palab-concepts select {font-family:var(--palab-font, 'Noto Sans KR', sans-serif);line-height:1.75;}
+.palab-concepts .pc-title {font-size:1rem;line-height:1.5;color:var(--palab-navy);}
+.palab-concepts .pc-meta {font-size:.8rem;}
+.palab-concepts .pc-item p {font-size:1rem;}
+.palab-concepts .pc-title:focus-visible {outline:2px solid #426e95;outline-offset:3px;}
+/* Loaded after existing Toolkit CSS on Concepts articles only. */
+.ptk {font-family:var(--palab-font, 'Noto Sans KR', sans-serif);font-size:1rem;line-height:1.75;color:var(--palab-text);}
+.ptk h1,.ptk h2,.ptk h3,.ptk h4 {font-family:var(--palab-font, 'Noto Sans KR', sans-serif);font-weight:700;letter-spacing:-.025em;}
+.ptk h2 {font-size:clamp(1.5rem,2.5vw,2rem);line-height:1.35;}
+.ptk h3 {font-size:1.25rem;line-height:1.4;}
+.ptk p,.ptk .ptk-note p,.ptk .ptk-lead p {font-size:1rem;line-height:1.75;}
+.ptk table {font-size:.95rem;}
+.ptk .ptk-figure .barrow {font-size:.88rem;}
+.ptk .ptk-figure figcaption {font-size:.85rem;}
+.ptk .ptk-steps p {font-size:.85rem;}
+@media(max-width:650px){.ptk table {font-size:.85rem;}.ptk .ptk-figure .barrow {font-size:.8rem;}}
+
+/* Concepts visual components: scoped to article wrapper */
+.ptk .ptk-lead {background:#f3f6f9;border-left:4px solid #426e95;padding:1rem 1.25rem;margin:1rem 0 2rem;border-radius:6px;}
+.ptk .ptk-lead span {font-size:.8rem;color:#526b81;font-weight:700;}
+.ptk .ptk-lead p {margin:.4rem 0 0;}
+.ptk .ptk-figure {display:block;border:1px solid #d8e1eb;border-radius:12px;padding:1.1rem;margin:1.4rem 0;background:#fff;}
+.ptk .ptk-figure .barrow {display:grid;grid-template-columns:minmax(85px, 1fr) minmax(0,3fr) minmax(65px,auto);gap:.65rem;align-items:center;margin:.65rem 0;}
+.ptk .ptk-figure .track {height:24px;background:#edf2f6;border-radius:4px;overflow:hidden;}
+.ptk .ptk-figure .bar {height:100%;background:#426e95;border-radius:4px;}
+.ptk .ptk-figure .barrow b {text-align:right;color:#1b3453;white-space:nowrap;}
+.ptk .ptk-figure figcaption {margin-top:.9rem;color:#66778b;line-height:1.5;}
+.ptk .ptk-figure svg {display:block;width:100%;max-width:640px;height:auto;margin:auto;font-family:var(--palab-font, sans-serif);}
+.ptk .ptk-steps {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.65rem;margin:1.4rem 0;}
+.ptk .ptk-steps>div {background:#edf3f8;border:1px solid #d8e1eb;border-radius:8px;padding:.8rem;text-align:center;min-width:0;}
+.ptk .ptk-steps p {margin:.4rem 0 0;word-break:keep-all;}
+.ptk .ptk-flow p {margin:.4rem 0 0;}
+.ptk .ptk-note {padding:1rem 1.2rem;line-height:1.75;}
+.ptk details {margin:1rem 0;background:#f6f8fb;}
+.ptk details p {margin:.7rem 0 0;}
+@media(max-width:650px){.ptk .ptk-steps{grid-template-columns:1fr;}.ptk .ptk-figure .barrow{grid-template-columns:minmax(70px,1fr) minmax(0,2fr) auto;gap:.4rem;}.ptk .ptk-figure{padding:.75rem;}}
+
+
+/* Concepts: same section typography and vertical rhythm as Tool Guides */
+.ptk h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+}
+.ptk h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.45;
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+}
+@media (max-width: 600px) {
+  .ptk h2 { font-size: 1.35rem; margin-top: 2.25rem; }
+  .ptk h3 { font-size: 1.125rem; }
+}

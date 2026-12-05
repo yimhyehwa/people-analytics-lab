@@ -1,0 +1,139 @@
+---
+title: "Tool Guides"
+toc: false
+page-layout: full
+format:
+  html:
+    css: [../../styles/palab.css, ../../styles/palab-guides-index.css]
+---
+
+[← Toolkit](../index.qmd){#pg-back}
+
+::: {.palab-guides}
+
+```{=html}
+<div class="pg-intro"><span>SEASON 01 · 사라지는 인재들</span><p>Excel을 활용해 HR 데이터를 직접 분석하고, 계산 결과를 검증하는 방법을 단계별로 학습합니다.</p><p class="pg-status">Season 01 · 전체 10편</p></div>
+<div class="pg-filter"><label>콘텐츠 검색<input id="pg-search" type="search" placeholder="제목, ID 또는 키워드"></label><label>관련 EP<select id="pg-ep"><option value="">전체</option><option value="01">EP 01</option><option value="02">EP 02</option><option value="03">EP 03</option><option value="04">EP 04</option></select></label><label>난이도<select id="pg-level"><option value="">전체</option><option>입문</option><option>기초</option><option>중급</option></select></label><button type="button" id="pg-reset">초기화</button></div><p id="pg-count" aria-live="polite">10개 콘텐츠</p>
+```
+
+::: {.pg-grid}
+
+::: {.pg-item data-ep="01" data-level="입문"}
+<span class="pg-meta">T001 · EP 01 · Excel · 입문 · 20~30분</span>
+
+[인사 원장 불러오기 및 날짜 데이터 처리](t001.qmd){.pg-title}
+
+CSV를 가져오고 날짜 유형과 Excel 표를 확인합니다.
+
+<span class="pg-status">학습하기 →</span>
+
+:::
+
+::: {.pg-item data-ep="01,02,03" data-level="기초"}
+<span class="pg-meta">T002 · EP 01 / EP 02 / EP 03 · Excel · 기초 · 25~35분</span>
+
+[특정 기준일의 재직 인원 집계](t002.qmd){.pg-title}
+
+입사일과 퇴사일을 이용해 기준일의 재직 인원을 계산합니다.
+
+<span class="pg-status">학습하기 →</span>
+
+:::
+
+::: {.pg-item data-ep="01,02" data-level="기초"}
+<span class="pg-meta">T003 · EP 01 / EP 02 · Excel · 기초</span>
+
+[COUNTIFS를 활용한 다중 조건 집계](t003.qmd){.pg-title}
+
+기간과 퇴직 유형 등 여러 조건을 결합해 집계합니다.
+
+<span class="pg-status">학습하기 →</span>
+
+:::
+
+::: {.pg-item data-ep="01,03" data-level="기초"}
+<span class="pg-meta">T004 · EP 01 / EP 03 · Excel · 기초</span>
+
+[AND·OR 조건과 복합적인 재직 판정](t004.qmd){.pg-title}
+
+복합 조건으로 직원별 재직 여부를 판정합니다.
+
+<span class="pg-status">학습하기 →</span>
+
+:::
+
+::: {.pg-item data-ep="02" data-level="기초"}
+<span class="pg-meta">T005 · EP 02 · Excel · 기초</span>
+
+[Excel 표, 구조적 참조, 절대·혼합 참조](t005.qmd){.pg-title}
+
+표와 셀 참조를 활용해 반복 계산을 구성합니다.
+
+<span class="pg-status">학습하기 →</span>
+
+:::
+
+::: {.pg-item data-ep="03" data-level="중급"}
+<span class="pg-meta">T006 · EP 03 · Excel · 중급</span>
+
+[근속기간 계산 및 집단 분류](t006.qmd){.pg-title}
+
+근속기간을 계산하고 분석 집단을 구분합니다.
+
+<span class="pg-status">학습하기 →</span>
+
+:::
+
+::: {.pg-item data-ep="03" data-level="중급"}
+<span class="pg-meta">T007 · EP 03 · Excel · 중급</span>
+
+[피벗테이블을 활용한 교차분석](t007.qmd){.pg-title}
+
+피벗테이블로 집단별 지표를 비교합니다.
+
+<span class="pg-status">학습하기 →</span>
+
+:::
+
+::: {.pg-item data-ep="02" data-level="중급"}
+<span class="pg-meta">T008 · EP 02 · Excel · 중급</span>
+
+[HR 지표 비교 및 시각화](t008.qmd){.pg-title}
+
+HR 지표를 비교하고 시각화합니다.
+
+<span class="pg-status">학습하기 →</span>
+
+:::
+
+::: {.pg-item data-ep="04" data-level="중급"}
+<span class="pg-meta">T009 · EP 04 · Excel · 중급</span>
+
+[의사결정 매트릭스 작성](t009.qmd){.pg-title}
+
+여러 기준으로 개입 우선순위를 검토합니다.
+
+<span class="pg-status">학습하기 →</span>
+
+:::
+
+::: {.pg-item data-ep="04" data-level="중급"}
+<span class="pg-meta">T010 · EP 04 · Excel · 중급</span>
+
+[HR 프로그램 시행 전후 변화 비교](t010.qmd){.pg-title}
+
+프로그램 시행 전후의 지표 변화를 비교합니다.
+
+<span class="pg-status">학습하기 →</span>
+
+:::
+
+:::
+
+```{=html}
+<script>
+(()=>{const r=document.querySelector('.palab-guides');if(!r)return;const q=r.querySelector('#pg-search'),e=r.querySelector('#pg-ep'),l=r.querySelector('#pg-level'),items=[...r.querySelectorAll('.pg-item')];function filter(){let n=0;for(const a of items){const ok=a.textContent.toLowerCase().includes(q.value.trim().toLowerCase())&&(!e.value||a.dataset.ep.split(',').includes(e.value))&&(!l.value||a.dataset.level===l.value);a.hidden=!ok;if(ok)n++;}r.querySelector('#pg-count').textContent=n?`${n}개 콘텐츠`:'검색 결과가 없습니다.';}q.addEventListener('input',filter);e.addEventListener('change',filter);l.addEventListener('change',filter);r.querySelector('#pg-reset').addEventListener('click',()=>{q.value=e.value=l.value='';filter();});const b=document.querySelector('#pg-back');if(b){const u=new URL(b.href);u.searchParams.set('season','01');b.href=u.href;}filter();})();
+</script>
+```
+
+:::

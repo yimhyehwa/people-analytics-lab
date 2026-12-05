@@ -18,6 +18,16 @@ format:
 <a class="episode-card" href="ep02.html"><small>EP02 · EXPLORATION</small><strong>어디에서 사람들이 떠나고 있을까?</strong><p>조직별 이직률을 비교해 우선 확인할 집단을 찾습니다.</p><span class="go">EP02 살펴보기 →</span></a>
 <a class="episode-card" href="ep03.html"><small>EP03 · ANALYSIS</small><strong>어떤 직원들이 더 많이 떠나는가?</strong><p>직원 특성별 자발적 퇴직 비율을 비교하고, 관련성과 인과관계를 구분합니다.</p><span class="go">EP03 살펴보기 →</span></a>
 <a class="episode-card" href="ep04.html"><small>EP04 · SOLUTION</small><strong>이직을 줄이려면 무엇부터 해야 할까?</strong><p>분석 결과를 바탕으로 대응 우선순위를 정하고, HR 실행 방안과 효과 측정 방법을 설계합니다.</p><span class="go">EP04 살펴보기 →</span></a></div>
+<h2 class="section-heading">03 · Season 01 – Finale</h2>
+<a class="finale-feature" href="finale.html">
+<div class="finale-feature-copy"><small>SEASON 01 FINALE · FINAL REPORT</small><strong>미래리빙 인재 유지 전략 및 실행계획</strong><p>분석에서 전략으로, 전략에서 실행으로.</p><span class="finale-feature-link">최종 분석 보고서 보기 →</span></div>
+<div class="finale-feature-art"><img src="finale-cover.svg" alt="미래리빙 분석 보고서 표지: 2025년 이직률 12%, 고객서비스 17.29%, 24주 조건부 실행계획"></div></a>
+<style>
+.palab-story .finale-feature{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);border-radius:14px;overflow:hidden;background:#1b3453;color:white;text-decoration:none;margin:16px 0 24px;min-width:0;box-shadow:0 2px 8px #1b345314;transition:box-shadow .18s ease}
+.palab-story .finale-feature:hover,.palab-story .finale-feature:focus-visible{box-shadow:0 5px 18px #1b345333;color:white;text-decoration:none}.palab-story .finale-feature:focus-visible{outline:3px solid #557b9e;outline-offset:3px}
+.finale-feature-copy{padding:clamp(24px,4vw,44px);display:flex;flex-direction:column;justify-content:center;gap:12px;min-width:0}.finale-feature-copy small{font-size:.78rem;letter-spacing:.07em;font-weight:700;color:#c5d7e8}.finale-feature-copy strong{font-size:clamp(1.25rem,2.1vw,1.65rem);line-height:1.4;color:#fff}.finale-feature-copy p{margin:0;color:#dce6f0;font-size:.95rem;line-height:1.65}.finale-feature-link{font-size:.92rem;font-weight:700;color:white;margin-top:8px}.finale-feature-art{background:#e8eef4;display:flex;align-items:center;justify-content:center;padding:16px 24px;min-width:0}.finale-feature-art img{display:block;width:100%;max-width:360px;height:auto;margin:0;box-shadow:none;border:0;border-radius:0}
+@media(max-width:640px){.palab-story .finale-feature{grid-template-columns:1fr}.finale-feature-copy{padding:24px}.finale-feature-art{padding:12px 24px}.finale-feature-art img{max-width:300px}}
+</style>
 <div class="context-strip"><span>입문 → 초급 실무</span><span>Excel · jamovi/Python 선택</span><span>최종 산출물: 경영진 제안서</span></div><p class="footer-hint">※ 미래리빙과 데이터는 학습용 가상 설정입니다. 각 에피소드의 데이터와 결과는 동일한 합성 데이터에 기반합니다.</p>
 </div>
 <script src="../../scripts/palab-learning.js" defer></script>

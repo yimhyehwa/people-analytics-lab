@@ -1,0 +1,119 @@
+---
+title: "Concepts"
+toc: false
+page-layout: full
+format:
+  html:
+    css: [../../styles/palab.css, ../../styles/palab-concepts-index.css]
+---
+
+[← Toolkit](../index.qmd){#pc-back}
+
+::: {.palab-concepts}
+
+```{=html}
+<div class="pc-intro"><span>SEASON 01 · 사라지는 인재들</span><p>HR 분석에 필요한 핵심 개념과 통계적 원리를 사례와 수치로 이해합니다.</p></div>
+<div class="pc-filter"><label>콘텐츠 검색<input id="pc-search" type="search" placeholder="제목, ID 또는 키워드"></label><label>관련 EP<select id="pc-ep"><option value="">전체</option><option value="01">EP 01</option><option value="02">EP 02</option><option value="03">EP 03</option><option value="04">EP 04</option></select></label><button type="button" id="pc-reset">초기화</button></div><p id="pc-count" aria-live="polite">10개 콘텐츠</p>
+```
+
+::: {.pc-grid}
+
+::: {.pc-item data-ep="01"}
+<span class="pc-meta">C001 · EP 01 · 20분</span>
+
+[자발적 이직률의 정의와 측정 기준](c001.qmd){.pc-title}
+
+퇴직자가 늘었다고 이직률도 반드시 상승하는 것은 아니다. 인원 규모와 관찰 기간을 함께 정의해야 한다.
+
+:::
+
+::: {.pc-item data-ep="01"}
+<span class="pc-meta">C002 · EP 01 · 20분</span>
+
+[비율, 증감률, 퍼센트포인트의 차이](c002.qmd){.pc-title}
+
+비율의 차이와 상대적 증가율을 구별하고 보고서의 표현을 정확하게 선택한다.
+
+:::
+
+::: {.pc-item data-ep="02"}
+<span class="pc-meta">C003 · EP 02 · 20분</span>
+
+[가중평균과 전체 조직의 이직률](c003.qmd){.pc-title}
+
+조직 규모가 다를 때 전체 이직률을 정확히 집계하고 단순평균의 함정을 설명한다.
+
+:::
+
+::: {.pc-item data-ep="02"}
+<span class="pc-meta">C004 · EP 02 · 20분</span>
+
+[절대적 규모와 상대적 비율](c004.qmd){.pc-title}
+
+퇴직 규모와 상대적 위험을 함께 비교하여 서로 다른 대응 과제를 도출한다.
+
+:::
+
+::: {.pc-item data-ep="03"}
+<span class="pc-meta">C005 · EP 03 · 20분</span>
+
+[코호트와 분석 대상의 정의](c005.qmd){.pc-title}
+
+같은 출발점을 가진 직원 집단을 정의하고 기간 이직률과 코호트 비율을 구분한다.
+
+:::
+
+::: {.pc-item data-ep="03"}
+<span class="pc-meta">C006 · EP 03 · 20분</span>
+
+[조건부확률과 분모의 선택](c006.qmd){.pc-title}
+
+퇴직자 구성과 집단 내 퇴직 비율의 분모를 구별한다.
+
+:::
+
+::: {.pc-item data-ep="03"}
+<span class="pc-meta">C007 · EP 03 · 30분</span>
+
+[관련성과 인과관계의 차이](c007.qmd){.pc-title}
+
+관찰된 관련성을 인과적 주장과 분리하고 교란, 역인과, 측정 시점을 점검한다.
+
+:::
+
+::: {.pc-item data-ep="04"}
+<span class="pc-meta">C008 · EP 04 · 20분</span>
+
+[근거 기반 의사결정과 우선순위](c008.qmd){.pc-title}
+
+여러 판단 기준을 수치화하되 가중치와 평가 근거의 한계를 설명한다.
+
+:::
+
+::: {.pc-item data-ep="04"}
+<span class="pc-meta">C009 · EP 04 · 20분</span>
+
+[HR 개입의 논리와 성과지표](c009.qmd){.pc-title}
+
+HR 개입의 실행과 결과를 연결하는 논리 모델을 만들고 지표를 구분한다.
+
+:::
+
+::: {.pc-item data-ep="04"}
+<span class="pc-meta">C010 · EP 04 · 20분</span>
+
+[전후 비교와 비교집단의 필요성](c010.qmd){.pc-title}
+
+전후 변화에서 공통 변화를 차감하는 원리를 이해하고 인과적 한계를 설명한다.
+
+:::
+
+:::
+
+```{=html}
+<script>
+(()=>{const root=document.querySelector(".palab-concepts");if(!root)return;const q=root.querySelector("#pc-search"),ep=root.querySelector("#pc-ep"),items=[...root.querySelectorAll(".pc-item")];function filter(){let n=0;for(const item of items){const ok=item.textContent.toLowerCase().includes(q.value.trim().toLowerCase())&&(!ep.value||item.dataset.ep===ep.value);item.hidden=!ok;if(ok)n++;}root.querySelector("#pc-count").textContent=n+"개 콘텐츠";}q.addEventListener("input",filter);ep.addEventListener("change",filter);root.querySelector("#pc-reset").addEventListener("click",()=>{q.value="";ep.value="";filter();});filter();const back=document.querySelector("#pc-back");if(back){const u=new URL(back.href);u.searchParams.set("season","01");back.href=u.href;}})();
+</script>
+```
+
+:::
