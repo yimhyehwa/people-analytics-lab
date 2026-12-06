@@ -697,7 +697,7 @@ textarea,
   position: absolute;
   z-index: -2;
   inset: 0;
-  background-image: url('../assets/images/seasons/mirae-living-hq.png');
+  background-image: url('../assets/images/seasons/season01-editorial.webp');
   background-size: cover;
   background-position: 64% 48%;
 }
@@ -887,4 +887,115 @@ textarea,
   .palab-quick-icon { flex-basis: 58px; width: 58px; height: 58px; }
   .palab-quick-text strong { font-size: 18px; }
   .palab-quick-text small { font-size: 13px; }
+}
+
+/* 10 — Home Season Showcase (scoped; original cards unchanged) */
+.palab-showcase [hidden] { display: none !important; }
+.palab-showcase-stage { display:grid; }
+.palab-showcase-slide { grid-area:1/1; min-width:0; }
+.palab-showcase-slide .palab-feature-grid { height:100%; }
+.palab-showcase-slide.is-entering { animation:palab-showcase-in .5s ease both; }
+@keyframes palab-showcase-in { from { opacity:0; } to { opacity:1; } }
+.palab-season-art-02 { background-image:url('../assets/images/seasons/season02-editorial.webp'); background-position:right center; }
+.palab-showcase-controls { display:flex; align-items:center; justify-content:center; gap:8px; margin-top:10px; }
+.palab-showcase-controls button { display:inline-flex; align-items:center; justify-content:center; min-width:32px; min-height:32px; border:0; border-radius:8px; background:transparent; color:#526b85; font-size:19px; cursor:pointer; }
+.palab-showcase-controls button:hover { background:#e5eff9; }
+.palab-showcase-controls button:focus-visible { outline:2px solid #1676b9; outline-offset:2px; }
+.palab-showcase-dots { display:flex; gap:3px; }
+.palab-showcase-dots button::after { content:''; width:8px; height:8px; border-radius:10px; background:#aabdd0; }
+.palab-showcase-dots button[aria-current="true"]::after { width:22px; background:#1676b9; }
+.palab-episode-pending { cursor:default; }
+.palab-episode-pending:hover { background:transparent; }
+.palab-pending-label { font-size:11px; color:#66778b; white-space:nowrap; }
+@media(prefers-reduced-motion:reduce) { .palab-showcase-slide.is-entering { animation:none; } }
+
+/* 12 — Season Gateway */
+.palab-showcase .palab-season-art-gateway { background-image:url('../assets/images/seasons/mirae-living-hq.png'); }
+.palab-gateway-heading { padding:8px 13px; color:#5a7390; font-size:12px; font-weight:700; letter-spacing:.08em; }
+.palab-gateway-list .palab-episode-icon { font-size:22px; font-weight:800; }
+.palab-gateway-list .palab-episode-text strong { margin:4px 0; }
+.palab-gateway-list .palab-episode { min-height:110px; }
+@media(max-width:640px) { .palab-showcase .palab-season-art-gateway { background-size:auto 58%; background-position:right top; } }
+
+/* 13 — Showcase v1.3.2: seamless editorial composition */
+.palab-showcase .palab-season-card { background:#102337; }
+.palab-showcase .palab-season-art {
+  background-size:cover;
+  background-repeat:no-repeat;
+  background-position:center 54%;
+  background-color:transparent;
+}
+.palab-showcase [data-season="01"] .palab-season-art { background-position:center 55%; }
+.palab-showcase [data-season="02"] .palab-season-art { background-position:center 53%; }
+.palab-showcase .palab-season-card::before {
+  background:linear-gradient(90deg,rgba(5,19,33,.76) 0%,rgba(5,19,33,.60) 30%,rgba(5,19,33,.32) 49%,rgba(5,19,33,.04) 70%,transparent 82%);
+}
+.palab-showcase .palab-season-card:has(.palab-season-art-gateway) { background:#21659b; }
+.palab-showcase .palab-season-art-gateway { background-position:right 46%; }
+.palab-showcase .palab-season-card:has(.palab-season-art-gateway)::before {
+  background:linear-gradient(90deg,rgba(18,86,145,.94) 0%,rgba(20,94,154,.88) 24%,rgba(22,105,170,.66) 40%,rgba(24,112,180,.22) 53%,transparent 65%);
+}
+.palab-showcase .palab-season-copy {
+  box-sizing:border-box; width:60%; min-width:0; max-width:none;
+  display:flex; flex-direction:column; align-items:flex-start;
+  justify-content:center; min-height:306px; container-type:inline-size;
+}
+.palab-showcase .palab-season-copy h2 {
+  font-size:clamp(20px,8.1cqi,43px); white-space:nowrap; margin:12px 0 14px;
+}
+.palab-showcase .palab-season-copy p {
+  min-height:3.24em; margin:0 0 20px; overflow-wrap:normal; word-break:keep-all;
+}
+.palab-showcase .palab-season-card:has(.palab-season-art-gateway) h2 { color:#fff; }
+.palab-showcase .palab-season-card:has(.palab-season-art-gateway) p { color:#f0f7ff; }
+.palab-showcase .palab-season-card:has(.palab-season-art-gateway) .palab-season-tag { background:#d9edff; color:#194e79; }
+.palab-showcase .palab-season-card:has(.palab-season-art-gateway) .palab-season-button { background:#fff; color:#194e79; }
+.palab-showcase .palab-season-card:has(.palab-season-art-gateway) .palab-season-button:hover { background:#e8f4ff; color:#123e65; }
+.palab-showcase .palab-gateway-heading { font-size:13px; }
+.palab-showcase .palab-gateway-list .palab-episode-text strong { font-size:clamp(16px,1.1vw,20px); }
+.palab-showcase .palab-gateway-list .palab-episode-icon { font-size:24px; }
+@media (min-width:641px) and (max-width:1200px) {
+  .palab-showcase .palab-season-copy { width:65%; }
+  .palab-showcase .palab-season-copy p br { display:none; }
+}
+@media (max-width:640px) {
+  .palab-showcase .palab-season-card { min-height:350px; }
+  .palab-showcase .palab-season-art { background-size:cover; background-position:72% center; }
+  .palab-showcase [data-season="01"] .palab-season-art,
+  .palab-showcase [data-season="02"] .palab-season-art { background-position:75% center; }
+  .palab-showcase .palab-season-art-gateway { background-position:80% center; }
+  .palab-showcase .palab-season-card::before { background:linear-gradient(0deg,rgba(5,19,33,.97) 0%,rgba(5,19,33,.91) 36%,rgba(5,19,33,.60) 55%,transparent 88%); }
+  .palab-showcase .palab-season-card:has(.palab-season-art-gateway)::before { background:linear-gradient(0deg,rgba(18,78,130,.99) 0%,rgba(18,86,145,.96) 36%,rgba(20,94,154,.82) 55%,transparent 90%); }
+  .palab-showcase .palab-season-copy { width:100%; min-height:350px; padding:145px 20px 23px; justify-content:flex-end; }
+  .palab-showcase .palab-season-copy h2 { font-size:clamp(18px,7.5cqi,29px); white-space:normal; }
+  .palab-showcase .palab-season-copy p br { display:none; }
+}
+
+/* PALab Mobile Experience v1.0 — Toolkit pilot; desktop unchanged. */
+@media screen and (max-width: 767px) {
+  body:has(.ptk,.pp,.rl,.palab-tk-main,.palab-concepts,.palab-guides) main.content {
+    min-width: 0; max-width: 100%; box-sizing: border-box;
+    padding-inline: 16px; font-size: 16px; line-height: 1.8;
+  }
+  :is(.ptk,.pp,.rl,.palab-tk-main,.palab-concepts,.palab-guides) {
+    min-width: 0; max-width: 100%; overflow-wrap: anywhere;
+    font-size: 16px; line-height: 1.8;
+  }
+  :is(.ptk,.pp,.rl,.palab-tk-main,.palab-concepts,.palab-guides) :is(p,li) { overflow-wrap: anywhere; }
+  :is(.ptk,.pp,.rl,.palab-tk-main,.palab-concepts,.palab-guides) :is(img,figure,pre,details,input,select,textarea) { min-width: 0; max-width: 100%; }
+  :is(.ptk,.pp,.rl) img { height: auto; }
+  :is(.ptk,.pp,.rl) :is(pre,.math.display,.tg-scroll,.pp-table,.rr-table,.tablewrap) { max-width: 100%; overflow-x: auto; }
+  :is(.ptk,.pp,.rl) table { max-width: 100%; }
+  :is(.ptk,.pp,.rl) table:not(:is(.tg-scroll,.pp-table,.rr-table,.tablewrap) table) { display: block; overflow-x: auto; }
+  :is(.ptk,.pp,.rl) :is(th,td) { overflow-wrap: normal; }
+  :is(.ptk,.pp,.rl) :is(button,select,input:not([type=checkbox]):not([type=radio]),summary) { min-height: 44px; }
+  .ptk .ptk-steps,.ptk .ptk-flow,.pp .pp-steps,.pp .pp-compare,.rl.rr .rr-example-grid { grid-template-columns: minmax(0,1fr); }
+  .ptk .ptk-figure,.ptk .tg-figure,.pp .pp-follow-chart { padding: 12px; }
+  .ptk .ptk-figure .barrow,.ptk .tg-bar,.ptk-report .barrow,.pp-follow .pp-bar-row { grid-template-columns: minmax(0,1fr) minmax(0,auto); gap: 4px 8px; font-size: .9rem; }
+  .ptk .ptk-figure .barrow > .track,.ptk .tg-bar > div,.ptk-report .barrow > .track,.pp-follow .pp-bar-row > .pp-bar-track { grid-column: 1 / -1; grid-row: 2; }
+  .ptk .ptk-figure .barrow > b,.ptk .tg-bar > :last-child,.ptk-report .barrow > :last-child,.pp-follow .pp-bar-row > strong { grid-column: 2; grid-row: 1; text-align: right; }
+  .palab-tk-main .hero > *, .palab-tk-main .cards > *, .palab-tk-main .features > * { min-width: 0; }
+  .palab-tk-main .features { grid-template-columns: minmax(0,1fr); }
+  .palab-tk-main .feature { border-left: 0; padding-left: 0; }
+  .palab-tk-main .feature p,.palab-tk-main .intro { font-size: 1rem; line-height: 1.75; }
 }
