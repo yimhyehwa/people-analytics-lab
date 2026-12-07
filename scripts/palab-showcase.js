@@ -15,7 +15,7 @@
   });
   function schedule() {
     clearTimeout(timer);
-    if (!paused && !hover && !focused && !document.hidden) timer=setTimeout(()=>show(index+1),10000);
+    if (!paused && !hover && !focused && !document.hidden) timer=setTimeout(()=>show(index+1),7000);
   }
   function show(i, animate=true) {
     index=(i+slides.length)%slides.length;
