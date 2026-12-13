@@ -61,3 +61,30 @@ body:has(.pal-detail) #title-block-header .subtitle {font-family:inherit!importa
  .pal-detail h2 {margin-top:2.6rem!important;}
  .pal-detail h3 {margin-top:2.3rem!important;}
 }
+
+/* EP02 only: mobile reading layout; desktop unchanged. */
+@media (max-width: 767px) {
+  body:has(.pal-ep02) #quarto-content,
+  body:has(.pal-ep02) #quarto-document-content,
+  body:has(.pal-ep02) main.content {min-width:0;max-width:100%;}
+  .pal-ep02, .pal-ep02 section, .pal-ep02 .pal-player,
+  .pal-ep02 .pal-playlist, .pal-ep02 figure {min-width:0;max-width:100%;box-sizing:border-box;}
+  .pal-ep02 {font-size:16px;line-height:1.8;overflow-wrap:break-word;}
+  .pal-ep02 .pal-part {font-size:16px;min-height:44px;gap:.5rem;}
+  .pal-ep02 .pal-part span {min-width:0;white-space:normal;overflow-wrap:break-word;}
+  .pal-ep02 .pal-part small {flex-shrink:0;white-space:nowrap;}
+  .pal-ep02 .pal-question label {min-height:44px;align-items:center;}
+  .pal-ep02 .pal-question summary {min-height:44px;align-content:center;}
+  .pal-ep02 .pal-table-scroll {width:100%;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;margin:1.5rem 0 2rem;}
+  .pal-ep02 .pal-table-scroll table {display:table;width:100%;min-width:360px;max-width:none;table-layout:fixed;font-size:16px;margin:0;overflow:visible;}
+  .pal-ep02 .pal-table-scroll table:has(tr > :nth-child(4)) {min-width:640px;}
+  .pal-ep02 .pal-table-scroll table :is(th,td) {padding:.65rem .5rem!important;word-break:keep-all;overflow-wrap:break-word;line-height:1.65;}
+  .pal-ep02 .pal-table-scroll table tr {height:auto;}
+  .pal-ep02 .pal-table-scroll table:has(tr > :nth-child(4)) tr {height:5rem;}
+  .pal-ep02 p:has(> .math.display), .pal-ep02 mjx-container[display="true"], .pal-ep02 .katex-display {max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;padding-block:.25rem;}
+  .pal-ep02 .quarto-float, .pal-ep02 .quarto-float figure {min-width:0;max-width:100%;}
+  .pal-ep02 .quarto-float figure > div:has(> img) {max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;}
+  .pal-ep02 .quarto-float img {width:100%;min-width:480px;max-width:none;height:auto;}
+  .pal-ep02 #fig-skewness img {min-width:600px;}
+  .pal-ep02 .pal-nav a {min-height:44px;display:inline-flex;align-items:center;}
+}

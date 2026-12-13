@@ -6,7 +6,7 @@ toc: false
 css: learn.css
 ---
 
-::: {.pal-learn .pal-detail}
+:::: {.pal-learn .pal-detail .pal-ep02}
 
 ```{=html}
 <div class="pal-nav"><a href="index.html">← Learning Library</a></div><div class="pal-player"><video class="pal-video" controls playsinline preload="none" poster="images/02-1-poster.jpg" aria-label="평균과 중앙값"><source src="videos/02-1.mp4" type="video/mp4"></video><div class="pal-playlist"><button type="button" class="pal-part" data-src="videos/02-1.mp4" data-poster="images/02-1-poster.jpg" data-title="평균과 중앙값" aria-pressed="true"><span>PART 01 · 평균과 중앙값</span><small>55초</small></button><button type="button" class="pal-part" data-src="videos/02-2.mp4" data-poster="images/02-2-poster.jpg" data-title="평균은 언제 우리를 오해하게 할까?" aria-pressed="false"><span>PART 02 · 평균은 언제 우리를 오해하게 할까?</span><small>60초</small></button><button type="button" class="pal-part" data-src="videos/02-3.mp4" data-poster="images/02-3-poster.jpg" data-title="최빈값과 대표값의 선택" aria-pressed="false"><span>PART 03 · 최빈값과 대표값의 선택</span><small>55초</small></button></div></div>
@@ -133,6 +133,7 @@ $$\mathrm{Median}=\frac{4700+4800}{2}=4750$$
 
 가상의 회사에서 구성원 70명에게 가장 선호하는 복리후생 제도를 하나씩 선택하도록 했다고 가정해 봅시다.
 
+::: {.pal-table-scroll role="region" aria-label="데이터 표" tabindex="0"}
 | 복리후생 항목 | 응답자 수 | 응답 비율 |
 | :---: | :---: | :---: |
 | 재택근무 | 25명 | 35.7% |
@@ -140,6 +141,7 @@ $$\mathrm{Median}=\frac{4700+4800}{2}=4750$$
 | 건강검진 확대 | 15명 | 21.4% |
 | 교육비 지원 | 12명 | 17.1% |
 | 합계 | 70명 | 약 100% |
+:::
 
 *응답 비율은 소수 첫째 자리로 반올림했으므로 표시된 비율의 합은 99.9%입니다.*
 
@@ -157,6 +159,7 @@ HR 실무에서는 복리후생 선호 항목뿐 아니라 선호 교육 방식,
 
 세 측정값은 모두 데이터를 간결하게 요약하는 방법이지만 각각 답하려는 질문이 다릅니다.
 
+::: {.pal-table-scroll role="region" aria-label="데이터 표" tabindex="0"}
 | 구분 | 평균(Mean) | 중앙값(Median) | 최빈값(Mode) |
 | :---: | :---: | :---: | :---: |
 | 산출 기준 | 관측값의 합계 ÷ 개수 | 정렬된 값의 중앙 위치 | 가장 자주 나타나는 값·범주 |
@@ -164,6 +167,7 @@ HR 실무에서는 복리후생 선호 항목뿐 아니라 선호 교육 방식,
 | 적합한 데이터 | 수치형 | 수치형·순서형 | 수치형·범주형 |
 | HR 활용 | 평균 연봉, 근로시간 | 연봉, 근속연수의 전형적인 수준 | 복리후생 선호 항목 |
 | 유의사항 | 극단값에 민감 | 전체 분포를 설명하기 어려움 | 여러 개이거나 뚜렷하지 않을 수 있음 |
+:::
 
 순서형 데이터는 범주 사이에 순서가 있는 자료입니다. 예를 들어 만족도를 '매우 불만족–불만족–보통–만족–매우 만족'으로 조사했다면 응답을 순서대로 놓고 가운데 위치의 범주를 살펴볼 수 있습니다. 단, 짝수 개의 응답에서 가운데 두 범주가 서로 다르다면 두 범주를 숫자처럼 더해 나누는 것은 일반적으로 적절하지 않습니다. 이 경우 가운데 두 범주나 사전에 정한 중앙 범주 결정 기준을 명시하는 것이 좋습니다.
 
@@ -187,4 +191,4 @@ HR 실무에서는 복리후생 선호 항목뿐 아니라 선호 교육 방식,
 <nav class="pal-nav pal-bottom"><a href="index.html">← 전체 학습 목록</a> <a href="01-population-sample.html">이전: 모집단과 표본</a></nav><script src="learn.js" defer></script>
 ```
 
-:::
+::::
