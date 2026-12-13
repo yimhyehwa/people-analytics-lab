@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>모집단과 표본 – PALab</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-fc5fed0ccfc3ec459a7a3b3f577f4b63.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "일치 없음",
+    "search-matching-documents-text": "일치된 문서",
+    "search-copy-link-title": "검색 링크 복사",
+    "search-hide-matches-text": "추가 검색 결과 숨기기",
+    "search-more-match-text": "추가 검색결과",
+    "search-more-matches-text": "추가 검색결과",
+    "search-clear-button-title": "제거",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "취소",
+    "search-submit-button-title": "검색",
+    "search-label": "검색"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles/palab.css">
+<link rel="stylesheet" href="learn.css">
+</head>
+
+<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="웹사이트">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">PALab</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="탐색 전환" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../cases/index.html"> 
+<span class="menu-text">Cases</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../toolkit/index.html"> 
+<span class="menu-text">Toolkit</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../learn/index.html"> 
+<span class="menu-text">Learn</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about/index.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="검색"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">모집단과 표본</h1>
+<p class="subtitle lead">일부를 조사해 전체를 이해하는 방법</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="pal-learn pal-detail">
+<div class="pal-nav"><a href="index.html">← Learning Library</a></div><div class="pal-player"><video class="pal-video" controls="" playsinline="" preload="none" poster="images/01-poster.jpg" aria-label="모집단과 표본"><source src="videos/01.mp4" type="video/mp4"></video><div class="pal-playlist"></div></div>
+<section id="key-takeaways" class="level2">
+<h2 class="anchored" data-anchor-id="key-takeaways">Key Takeaways</h2>
+<div class="pal-takeaways">
+<p>모집단의 특성을 알고 싶을 때 우리는 표본을 조사하고, 표본통계량을 이용해 모수를 추정합니다. 그러나 어떤 표본을 뽑느냐에 따라 표본통계량은 달라질 수 있으며, 모집단의 실제 모수와 반드시 일치하지는 않습니다. 따라서 조사 결과를 해석할 때는 모집단이 누구인지, 표본을 어떻게 추출했는지, 그 표본이 모집단을 적절하게 대표하는지 함께 살펴봐야 합니다.</p>
+</div>
+</section>
+<section id="check-your-understanding" class="level2">
+<h2 class="anchored" data-anchor-id="check-your-understanding">Check Your Understanding</h2>
+<fieldset class="pal-question" data-answer="B"><legend>직원 1,000명의 HR 제도 만족도를 파악하려고 합니다. 다음 중 조사 설계에 대한 설명으로 가장 적절한 것은 무엇일까요?</legend><label><input type="radio" name="q0" value="A"> 제도에 관심이 많은 직원 500명을 조사하면 표본이 크므로 전체를 잘 대표한다.</label><label><input type="radio" name="q0" value="B"> 전체 직원 명단에서 100명을 무작위로 선정하고, 응답하지 않은 직원의 특성도 살펴본다.</label><label><input type="radio" name="q0" value="C"> 무작위로 선정한 직원 100명의 만족 비율은 전체 직원의 실제 만족 비율과 반드시 같다.</label><p class="pal-feedback" aria-live="polite"></p><details><summary>정답과 해설 확인하기</summary><p>정답: B. 전체 직원 명단을 활용한 무작위추출은 조사자의 자의적인 선정에서 비롯되는 편향을 줄이는 데 도움이 됩니다. 응답 여부에 따른 편향도 함께 점검해야 합니다. A는 표본 크기가 크더라도 선정 방식에 따른 편향이 발생할 수 있으며, C는 무작위추출을 하더라도 표본통계량과 모수가 다를 수 있다는 점을 놓쳤습니다.</p></details></fieldset>
+</section>
+<section id="read-explore" class="level2">
+<h2 class="anchored" data-anchor-id="read-explore">Read &amp; Explore</h2>
+<section id="모집단과-표본의-중요성" class="level3">
+<h3 class="anchored" data-anchor-id="모집단과-표본의-중요성">모집단과 표본의 중요성</h3>
+<p>설문조사 결과를 보고 “전체가 이런 경향을 보이는구나”라고 생각한 적이 있나요? 이때 먼저 확인해야 할 것이 있습니다. 우리가 알고 싶은 대상 전체를 조사한 것인지, 아니면 그중 일부를 조사한 것인지입니다.</p>
+<p>통계적 조사와 분석에는 알고 싶은 대상이 있습니다. 하지만 실제로 관찰하는 대상은 그 전체가 아니라 일부인 경우가 많습니다. 모집단과 표본의 차이를 이해하면 조사 결과가 전체를 직접 조사한 값인지, 일부의 정보를 이용해 전체의 특성을 추정한 값인지 구분할 수 있습니다. 통계적 추론은 바로 이 구분에서 시작합니다.</p>
+</section>
+<section id="모집단population" class="level3">
+<h3 class="anchored" data-anchor-id="모집단population">모집단(Population)</h3>
+<p>모집단은 <strong>우리가 알고 싶은 모든 대상의 집합</strong>입니다. 모집단을 정하는 기준은 조사 목적입니다.</p>
+<p>예를 들어 한국 성인의 하루 평균 커피 소비량을 알고 싶다면 모집단은 한국의 성인 전체입니다. 회사의 HR 제도에 대한 만족도를 알고 싶다면 해당 회사의 직원 전체가 모집단이 됩니다. 새로 출시한 냉장고의 불량률을 알고 싶다면 조사 대상으로 정한 기간과 제품 범위에 속하는 냉장고 전체가 모집단이 됩니다.</p>
+<p>조사 대상의 범위는 가능하면 구체적으로 정해야 합니다. 같은 회사라도 현재 재직 중인 직원의 만족도를 알고 싶은지, 최근 1년간 퇴직한 직원까지 포함하고 싶은지에 따라 모집단이 달라지기 때문입니다.</p>
+<p>모집단 전체를 조사하는 방법을 전수조사라고 합니다. 그러나 전수조사가 언제나 현실적인 것은 아닙니다. 전국 성인에게 커피 소비량을 조사하는 데는 많은 시간과 비용이 필요합니다. 직원 1,000명에게 분기마다 50개 문항의 설문을 실시한다면 한 분기에 최대 50,000개의 문항 응답을 요청하는 셈입니다. 냉장고의 불량 여부를 확인하는 검사도 제품의 특성과 검사 방법에 따라 시간과 비용이 들거나 제품을 훼손할 수 있습니다.</p>
+<p>이처럼 전체를 직접 관찰하기 어려울 때, 통계는 일부의 정보로 전체의 특성을 파악할 수 있도록 돕는 도구가 됩니다.</p>
+</section>
+<section id="표본sample" class="level3">
+<h3 class="anchored" data-anchor-id="표본sample">표본(Sample)</h3>
+<p>표본은 <strong>모집단에서 조사 또는 분석 대상으로 선택한 일부 관측 단위의 집합</strong>입니다.</p>
+<p>전국 성인 중 2만 명을 무작위로 뽑아 커피 소비량을 조사하거나, 직원 1,000명 중 100명을 선정해 HR 제도에 대한 만족도를 조사할 수 있습니다. 생산된 냉장고 중 일부를 뽑아 불량 여부를 검사하는 것도 표본조사의 사례입니다.</p>
+<p>우리가 알고 싶은 것은 전체의 특성이지만, 실제로 얻는 것은 표본의 정보입니다. 이렇게 수집한 정보를 바탕으로 모집단의 특성을 알아보는 과정을 추정(Estimation)이라고 합니다.</p>
+<p>예를 들어 직원 100명을 조사한 결과 만족한다고 응답한 사람이 65명이라면, 표본에서 관찰한 만족 비율은 65%입니다. 이 값을 전체 직원의 만족 비율을 추정하는 데 활용할 수 있지만, 전체 직원의 실제 만족 비율이 정확히 65%라는 뜻은 아닙니다. 어떤 직원들이 표본에 포함되었는지에 따라 조사 결과가 달라질 수 있기 때문입니다.</p>
+</section>
+<section id="모집단과-표본의-표기법" class="level3">
+<h3 class="anchored" data-anchor-id="모집단과-표본의-표기법">모집단과 표본의 표기법</h3>
+<p>모수(Parameter)는 모집단의 특성을 수치로 나타낸 값입니다. 모집단의 평균, 비율, 표준편차, 분산 등이 대표적입니다. 정해진 모집단의 특성이 변하지 않는다면 모수는 고정된 값입니다. 다만 모집단 전체를 조사하지 않는 한 그 값을 정확히 알기 어려운 경우가 많습니다.</p>
+<p>반면 표본통계량(Sample Statistic)은 추출된 표본의 특성을 나타내는 수치입니다. 표본을 관찰하면 실제로 계산할 수 있습니다.</p>
+<p>두 개념의 중요한 차이는 <strong>표본추출에 따른 변동 가능성</strong>입니다.</p>
+<p>같은 회사에서 같은 방법으로 직원 100명을 반복해서 뽑는다고 생각해 봅시다. 첫 번째 표본에는 만족도가 높은 직원들이 상대적으로 많이 포함될 수 있고, 두 번째 표본에는 그렇지 않을 수 있습니다. 따라서 각 표본의 평균이나 비율은 달라질 수 있습니다. 그동안 모집단 자체가 변하지 않았다면 우리가 추정하려는 모수는 그대로입니다.</p>
+<p>표본을 뽑기 전에는 어떤 표본이 선택될지 알 수 없으므로, 그 표본에서 계산할 통계량 역시 어떤 값을 가질지 확정할 수 없습니다. 이처럼 확률적인 결과에 따라 값이 결정되는 변수를 확률변수(Random Variable)라고 합니다. 정해진 모집단에서 같은 표본 크기와 추출 방법을 사용한다고 할 때, 표본통계량이 가질 수 있는 값과 그 확률을 나타내는 분포를 표집분포(Sampling Distribution)라고 합니다.</p>
+<p>표집분포는 직원 개인의 만족도 점수들이 어떻게 분포하는지를 보여주는 것과 다릅니다. 반복해서 뽑을 수 있는 표본마다 계산한 평균이나 비율이 어떻게 분포하는지를 보여줍니다. 실제로 하나의 표본을 뽑고 나면 그 표본에서 계산한 통계량은 하나의 관측된 수치가 됩니다.</p>
+<p>모수와 표본통계량은 성질이 다르므로 표기하는 기호도 구분합니다.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">구분</th>
+<th style="text-align: center;">모수 (Population Parameter)</th>
+<th style="text-align: center;">표본통계량 (Sample Statistic)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">평균(Mean)</td>
+<td style="text-align: center;"><span class="math inline">\(\mu\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\bar{x}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">비율(Proportion)</td>
+<td style="text-align: center;"><span class="math inline">\(p\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\hat{p}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">표준편차(Standard Deviation)</td>
+<td style="text-align: center;"><span class="math inline">\(\sigma\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(s\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">분산(Variance)</td>
+<td style="text-align: center;"><span class="math inline">\(\sigma^2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(s^2\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>모집단의 평균은 뮤(<span class="math inline">\(\mu\)</span>), 표본평균은 엑스 바(<span class="math inline">\(\bar{x}\)</span>)라고 읽습니다. 모집단 비율은 <span class="math inline">\(p\)</span>, 표본비율은 피 햇(<span class="math inline">\(\hat{p}\)</span>)으로 표시합니다. 표준편차는 모집단의 경우 시그마(<span class="math inline">\(\sigma\)</span>), 표본의 경우 <span class="math inline">\(s\)</span>로 나타냅니다. 분산은 각각 표준편차의 제곱입니다. 일반적인 추론통계에서는 표본으로 모집단의 분산을 추정할 때 표본분산 <span class="math inline">\(s^2\)</span>의 분모에 표본 크기 <span class="math inline">\(n\)</span>이 아니라 <span class="math inline">\(n-1\)</span>을 사용합니다. 그 이유는 분산을 학습할 때 자세히 살펴보겠습니다. 모수에는 그리스 문자를 자주 사용하지만 모집단 비율 <span class="math inline">\(p\)</span>처럼 라틴 문자를 사용하는 경우도 있습니다.</p>
+<section id="커피-소비-습관으로-이해하는-모수와-표본통계량" class="level4">
+<h4 class="anchored" data-anchor-id="커피-소비-습관으로-이해하는-모수와-표본통계량">커피 소비 습관으로 이해하는 모수와 표본통계량</h4>
+<p>성인 10,000명으로 이루어진 가상의 모집단을 생각해 봅시다. 이 가운데 하루에 최소 한 잔의 커피를 마시는 사람이 6,800명이라고 가정하면 모집단 비율은 다음과 같습니다.</p>
+<p><span class="math display">\[p=\frac{6800}{10000}=0.68\]</span></p>
+<p>즉, 모집단의 68%가 하루에 최소 한 잔의 커피를 마십니다.</p>
+<p>이번에는 이 모집단에서 100명을 무작위로 추출했다고 가정해 봅시다. 그중 61명이 하루에 최소 한 잔의 커피를 마신다면 표본비율은 다음과 같습니다.</p>
+<p><span class="math display">\[\hat{p}=\frac{61}{100}=0.61\]</span></p>
+<p>표본비율은 61%로 실제 모집단 비율인 68%보다 7%p(퍼센트포인트) 낮습니다. 퍼센트포인트는 두 비율의 차이를 나타내는 단위입니다. 여기서는 68%에서 61%를 빼면 7%p가 됩니다.</p>
+<p>이 사례에서는 설명을 위해 실제 모집단 비율을 미리 알고 있다고 가정했습니다. 현실에서는 모집단의 모수를 모르는 경우가 많기 때문에 표본에서 계산한 값이 실제 모수와 얼마나 차이가 나는지 직접 확인하기 어렵습니다. 또한 무작위로 뽑았더라도 표본비율이 실제 비율과 다를 수 있습니다. 이러한 차이는 무작위추출 자체가 잘못되었다는 뜻은 아닙니다.</p>
+<p>표본을 이용한 추정에는 이처럼 불확실성(Uncertainty)이 존재합니다. 통계학에서는 표준오차(Standard Error)를 통해 표본통계량의 표집 변동 정도를 파악하고, 신뢰구간(Confidence Interval)을 통해 정해진 신뢰수준에서 모수를 추정하는 구간을 구성합니다. 가설검정(Hypothesis Testing)을 통해 모집단에 관한 특정 가설도 검토할 수 있습니다. 이러한 방법들은 이후 통계적 추론을 학습하면서 자세히 살펴보겠습니다.</p>
+</section>
+</section>
+<section id="표본-수집-시-고려해야-할-세-가지-사항" class="level3">
+<h3 class="anchored" data-anchor-id="표본-수집-시-고려해야-할-세-가지-사항">표본 수집 시 고려해야 할 세 가지 사항</h3>
+<p>모집단의 특성을 적절하게 추정하려면 표본의 수뿐 아니라 표본을 선정하는 방법도 중요합니다.</p>
+<section id="무작위추출random-sampling" class="level4">
+<h4 class="anchored" data-anchor-id="무작위추출random-sampling">1. 무작위추출(Random Sampling)</h4>
+<p>무작위추출은 조사자의 주관적인 판단에만 의존하지 않고 확률적인 절차에 따라 표본을 선정하는 방법입니다. 모집단의 각 구성원이 표본에 포함될 가능성을 확률로 설명할 수 있도록 설계하면 표본추출에 따른 불확실성을 분석하는 데 도움이 됩니다.</p>
+<p>직원 1,000명 중 100명을 대상으로 HR 제도 만족도를 조사한다고 가정해 봅시다. 전체 직원 명단을 확보하고 각 직원에게 1부터 1,000까지 고유번호를 부여합니다. 컴퓨터의 난수 생성 기능을 이용해 중복되지 않는 번호 100개를 무작위로 선택합니다. 선정된 번호에 해당하는 직원 100명이 조사 대상 표본이 됩니다.</p>
+<p>이를 단순무작위추출(Simple Random Sampling)이라고 합니다. 이 사례에서는 가능한 100명 조합마다 선택될 확률이 같고, 개별 직원이 포함될 확률도 모두 10%(100/1,000)로 동일합니다. 반면 설문에 적극적으로 참여할 것 같은 직원이나 HR 담당자와 친숙한 직원만 임의로 선정하는 것은 무작위추출이 아닙니다.</p>
+<p>모든 조사에서 단순무작위추출을 사용하는 것은 아닙니다. 조사 목적에 따라 다른 확률표집 방법을 사용할 수도 있습니다. 또한 무작위로 표본을 선정했다고 해서 개별 표본이 모집단의 모든 특성을 정확하게 반영하거나 모든 선정자가 응답한다는 보장은 없습니다.</p>
+</section>
+<section id="적절한-표본-크기sample-size" class="level4">
+<h4 class="anchored" data-anchor-id="적절한-표본-크기sample-size">2. 적절한 표본 크기(Sample Size)</h4>
+<p>표본이 지나치게 작으면 추정 결과가 표본마다 크게 달라질 수 있습니다. 일반적으로 같은 모집단에서 같은 추출 방법을 사용하고 다른 조건이 같다면, 표본 크기가 커질수록 표본추출에 따른 불확실성은 줄어듭니다.</p>
+<p>그렇다고 모든 조사에 적용할 수 있는 하나의 적정 표본 크기가 있는 것은 아닙니다. 모집단의 특성, 분석 목적, 요구되는 추정의 정밀도, 조사 설계 등에 따라 필요한 크기는 달라집니다. 표본이 커져도 특정 집단을 과도하게 선정하는 편향은 저절로 해결되지 않습니다.</p>
+</section>
+<section id="대표성representativeness" class="level4">
+<h4 class="anchored" data-anchor-id="대표성representativeness">3. 대표성(Representativeness)</h4>
+<p>대표성이란 표본이 우리가 알고자 하는 모집단의 관련 특성을 얼마나 적절하게 반영하는지를 의미합니다. <strong>표본이 아무리 많아도 특정 집단에 편중되어 있다면 조사 결과가 왜곡될 수 있습니다.</strong></p>
+<p>예를 들어 커피 애호가 커뮤니티에서 하루 평균 커피 소비량을 조사한 결과를 전체 성인의 소비량으로 일반화하기는 어렵습니다. IT 분야 종사자가 많은 커뮤니티에서 조사한 AI 활용도나 대기업 직원만 대상으로 조사한 연봉 만족도를 각각 전체 국민이나 전체 근로자의 특성으로 해석하는 것도 마찬가지입니다.</p>
+<p>대표성은 단순히 다양한 사람을 포함하는 것만으로 확보되지 않습니다. 조사 대상 모집단을 명확하게 정의하고, 표본 선정 과정에서 특정 집단이 과도하게 포함되거나 배제되지 않도록 설계해야 합니다. 선정된 사람 중 누가 응답하지 않았는지도 중요합니다. 예를 들어 만족도가 낮은 직원들이 설문에 덜 응답한다면 무작위로 조사 대상을 선정했더라도 실제 응답 결과는 편향될 수 있습니다.</p>
+<p>좋은 표본조사는 충분한 표본을 확보하는 것과 함께, 모집단을 적절히 반영하도록 표본을 설계하고 수집하는 데서 시작합니다.</p>
+</section>
+</section>
+<section id="모집단과-표본을-이해한다는-것" class="level3">
+<h3 class="anchored" data-anchor-id="모집단과-표본을-이해한다는-것">모집단과 표본을 이해한다는 것</h3>
+<p>어떤 조사 결과를 접했을 때 세 가지 질문을 떠올려 보세요. 누구에 대해 알고 싶은가? 누구를 어떤 방법으로 조사했는가? 그 결과로 어디까지 이야기할 수 있는가?</p>
+<p>이 질문들은 단순히 통계 용어를 익히는 것을 넘어, 조사 결과를 지나치게 일반화하지 않고 근거에 맞게 해석하는 데 도움이 됩니다. 다음 편에서는 이렇게 수집한 데이터를 평균, 중앙값, 최빈값과 같은 대표값으로 요약하는 방법을 살펴봅니다.</p>
+<nav class="pal-nav pal-bottom"><a href="index.html">← 전체 학습 목록</a> <a href="02-central-tendency.html">다음: 데이터의 중심 경향 →</a></nav><script src="learn.js" defer=""></script>
+</section>
+</section>
+</div>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "복사완료!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "복사완료!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"스크롤 가능한 코드","output":"스크롤 가능한 출력"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -27,7 +27,7 @@ format:
 <div class="pm-reference-actions"><a class="pm-open" href="resources/performance-management-manual.pdf" target="_blank" rel="noopener">매뉴얼 열람 <span aria-hidden="true">↗</span></a><a class="pm-download" href="resources/performance-management-manual.pdf" download="performance-management-manual.pdf">PDF 다운로드</a></div>
 <p class="pm-reference-meta">※ PALab의 사례 학습을 위해 설계된 가상 기업의 인사제도 문서입니다.</p></div></section>
 <h2 class="section-heading">02 · 네 가지 질문을 순서대로 해결하세요</h2><div class="episode-grid">
-<article class="episode-card"><small>EP01 · FOUNDATION</small><strong>평균 너머의 평가 결과</strong><p>평가 대상과 측정 기준을 확인하고, 등급 분포와 수치형 성과지표의 평균 및 산포를 분석합니다.</p><a class="go" href="ep01.html">학습 시작 →</a></article>
+<article class="episode-card"><small>EP01 · FOUNDATION</small><strong>평균 너머의 평가 결과</strong><p>평가 기준을 확인하고, 등급 분포와 성과지표의 평균 및 산포를 분석합니다.</p><a class="go" href="ep01.html">학습 시작 →</a></article>
 <article class="episode-card"><small>EP02 · EXPLORATION</small><strong>평가의 차이는 어디에서 오는가?</strong><p>직무와 직급 등 비교 조건을 고려해 조직별 평가 결과의 차이를 살펴봅니다.</p><a class="go" href="ep02.html">학습 시작 →</a></article>
 <article class="episode-card"><small>EP03 · ANALYSIS</small><strong>평가등급은 성과를 말해주는가?</strong><p>독립적인 성과지표와 평가 결과의 관계를 분석하고 측정의 타당성을 검토합니다.</p><span class="go" style="color:#66778b">개발 예정</span></article>
 <article class="episode-card"><small>EP04 · SOLUTION</small><strong>신뢰할 수 있는 평가를 설계하다</strong><p>분석 근거를 바탕으로 평가제도 개선 방안과 효과 검증 방법을 설계합니다.</p><span class="go" style="color:#66778b">개발 예정</span></article></div>

@@ -8,6 +8,9 @@ project:
   resources:
     - toolkit/data/**
     - scripts/palab-toolkit.js
+    - learn/images/**
+    - learn/videos/**
+    - learn/learn.js
 
 website:
   title: "PALab"
@@ -22,6 +25,8 @@ website:
         href: cases/index.qmd
       - text: "Toolkit"
         href: toolkit/index.qmd
+      - text: "Learn"
+        href: learn/index.qmd
       - text: "About"
         href: about/index.qmd
 
