@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>데이터의 산포 – PALab</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-fc5fed0ccfc3ec459a7a3b3f577f4b63.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "일치 없음",
+    "search-matching-documents-text": "일치된 문서",
+    "search-copy-link-title": "검색 링크 복사",
+    "search-hide-matches-text": "추가 검색 결과 숨기기",
+    "search-more-match-text": "추가 검색결과",
+    "search-more-matches-text": "추가 검색결과",
+    "search-clear-button-title": "제거",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "취소",
+    "search-submit-button-title": "검색",
+    "search-label": "검색"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles/palab.css">
+<link rel="stylesheet" href="learn.css">
+<link rel="stylesheet" href="ep03.css">
+</head>
+
+<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="웹사이트">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">PALab</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="탐색 전환" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../cases/index.html"> 
+<span class="menu-text">Cases</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../toolkit/index.html"> 
+<span class="menu-text">Toolkit</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../learn/index.html"> 
+<span class="menu-text">Learn</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about/index.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="검색"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">데이터의 산포</h1>
+<p class="subtitle lead">평균이 같더라도 데이터의 흩어짐은 다를 수 있습니다. 범위와 사분위 범위를 통해 산포의 의미와 해석 방법을 살펴봅니다.</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="pal-learn pal-detail pal-ep03">
+<div class="pal-nav"><a href="index.html">← Learning Library</a></div>
+<div class="pal-player"><video class="pal-video" controls="" playsinline="" preload="none" poster="images/03-1-poster.jpg" aria-label="평균이 같으면 같은 데이터일까?"><source src="videos/03-1.mp4" type="video/mp4"></video>
+<div class="pal-playlist">
+<button type="button" class="pal-part" data-src="videos/03-1.mp4" data-poster="images/03-1-poster.jpg" data-title="평균이 같으면 같은 데이터일까?" aria-pressed="true"><span>PART 01 · 평균이 같으면 같은 데이터일까?</span><small>55초</small></button>
+<button type="button" class="pal-part" data-src="videos/03-2.mp4" data-poster="images/03-2-poster.jpg" data-title="데이터의 가운데 50%를 살펴보다" aria-pressed="false"><span>PART 02 · 데이터의 가운데 50%를 살펴보다</span><small>60초</small></button>
+<button type="button" class="pal-part" data-src="videos/03-3.mp4" data-poster="images/03-3-poster.jpg" data-title="상자수염그림은 무엇을 알려줄까?" aria-pressed="false"><span>PART 03 · 상자수염그림은 무엇을 알려줄까?</span><small>60초</small></button>
+</div></div>
+<section id="key-takeaways" class="level2">
+<h2 class="anchored" data-anchor-id="key-takeaways">Key Takeaways</h2>
+<div class="pal-takeaways">
+<p>산포(Dispersion)는 관측값이 얼마나 흩어져 있는지를 나타냅니다. 범위(Range)는 최댓값과 최솟값의 차이로 데이터의 전체 폭을, 사분위 범위(Interquartile Range, IQR)는 제3사분위수와 제1사분위수의 차이로 중앙 50%에 해당하는 구간의 폭을 보여줍니다. 상자수염그림(Box Plot)은 중앙값, 사분위수, 수염과 잠재적 이상치를 한눈에 비교하는 데 유용합니다. 평균이 같아도 산포는 다를 수 있으며, 산포가 크다는 사실만으로 조직 운영상의 문제를 단정할 수는 없습니다.</p>
+</div>
+</section>
+<section id="check-your-understanding" class="level2">
+<h2 class="anchored" data-anchor-id="check-your-understanding">Check Your Understanding</h2>
+<fieldset class="pal-question" data-answer="B"><legend>두 팀의 월 초과근로시간이 각각 A팀 [8, 9, 10, 11, 12], B팀 [0, 5, 10, 15, 20]시간입니다. 어떤 해석이 적절할까요?</legend>
+<label><input type="radio" name="q03-0" value="A"> 평균이 같으므로 두 팀의 근로시간 분포도 같다.</label>
+<label><input type="radio" name="q03-0" value="B"> 평균과 중앙값은 같지만 B팀의 범위가 더 넓다.</label>
+<label><input type="radio" name="q03-0" value="C"> B팀의 범위는 A팀보다 5시간 넓다.</label>
+<p class="pal-feedback" aria-live="polite"></p><details><summary>정답과 해설 확인하기</summary><p>정답: B. 두 팀의 평균과 중앙값은 모두 10시간입니다. A팀의 범위는 12 − 8 = 4시간, B팀은 20 − 0 = 20시간입니다. B팀의 범위는 A팀보다 16시간 넓고 5배입니다. 대표값이 같아도 개별 구성원의 경험은 다를 수 있습니다.</p></details></fieldset>
+<fieldset class="pal-question" data-answer="A"><legend>직원 8명의 근속연수를 정렬한 값은 [1, 2, 3, 4, 5, 7, 8, 10]년입니다. 절반의 중앙값 방식으로 구한 IQR은 얼마일까요?</legend>
+<label><input type="radio" name="q03-1" value="A"> 5년</label>
+<label><input type="radio" name="q03-1" value="B"> 9년</label>
+<label><input type="radio" name="q03-1" value="C"> 4.5년</label>
+<p class="pal-feedback" aria-live="polite"></p><details><summary>정답과 해설 확인하기</summary><p>정답: A. 하위 절반 [1, 2, 3, 4]의 중앙값 Q1 = (2 + 3) ÷ 2 = 2.5년입니다. 상위 절반 [5, 7, 8, 10]의 중앙값 Q3 = (7 + 8) ÷ 2 = 7.5년입니다. IQR은 7.5 − 2.5 = 5년입니다. 전체 범위인 9년과는 다른 값입니다.</p></details></fieldset>
+<fieldset class="pal-question" data-answer="C"><legend>어떤 부서의 월 초과근로시간 분포에서 Q1 = 4시간, Q3 = 10시간이고 실제 최댓값은 25시간입니다. Tukey 방식의 해석으로 옳은 것은 무엇일까요?</legend>
+<label><input type="radio" name="q03-2" value="A"> 오른쪽 수염의 끝은 반드시 19시간이다.</label>
+<label><input type="radio" name="q03-2" value="B"> 25시간은 반드시 측정 오류이므로 삭제한다.</label>
+<label><input type="radio" name="q03-2" value="C"> 상한 경계는 19시간이며, 25시간은 원인을 확인할 잠재적 이상치다.</label>
+<p class="pal-feedback" aria-live="polite"></p><details><summary>정답과 해설 확인하기</summary><p>정답: C. IQR은 10 − 4 = 6시간, 상한 경계는 10 + 1.5 × 6 = 19시간입니다. 25시간은 이 경계를 벗어납니다. 오른쪽 수염은 19시간 이하인 실제 관측값 중 가장 큰 값까지 이어집니다. 개별 기록이 주어지지 않았으므로 수염의 끝은 확정할 수 없습니다. 25시간은 실제 업무량이나 프로젝트 특성 때문일 수도 있으므로 자동으로 삭제하지 않습니다.</p></details></fieldset>
+</section>
+<section id="read-explore" class="level2">
+<h2 class="anchored" data-anchor-id="read-explore">Read &amp; Explore</h2>
+<section id="데이터의-중심만으로-충분할까" class="level3">
+<h3 class="anchored" data-anchor-id="데이터의-중심만으로-충분할까">데이터의 중심만으로 충분할까?</h3>
+<p>앞선 02편에서는 평균(Mean), 중앙값(Median), 최빈값(Mode)을 살펴봤습니다. 이러한 대표값은 관측값이 대체로 어느 수준에 위치하는지 알려주지만, 데이터가 얼마나 흩어져 있는지까지 충분히 설명하지는 못합니다.</p>
+<p>두 팀에 속한 구성원 다섯 명의 월 초과근로시간을 조사했다고 가정해 봅시다.</p>
+<div class="pal-table-scroll" role="region" aria-label="두 팀의 초과근로시간" tabindex="0">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">구성원</th>
+<th style="text-align: center;">A팀</th>
+<th style="text-align: center;">B팀</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">8시간</td>
+<td style="text-align: center;">0시간</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">9시간</td>
+<td style="text-align: center;">5시간</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">10시간</td>
+<td style="text-align: center;">10시간</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">11시간</td>
+<td style="text-align: center;">15시간</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">12시간</td>
+<td style="text-align: center;">20시간</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">평균</td>
+<td style="text-align: center;">10시간</td>
+<td style="text-align: center;">10시간</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>두 팀의 초과근로시간 합계는 각각 50시간이므로 평균은 모두 10시간입니다. 정렬된 다섯 값 중 가운데 값도 10시간이므로 중앙값 역시 같습니다. 그렇다면 두 팀 구성원들의 근로시간 경험도 같을까요?</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/03-team-spread.png" class="img-fluid figure-img" alt="A팀의 다섯 값은 8, 9, 10, 11, 12시간, B팀은 0, 5, 10, 15, 20시간이다. 공통 평균은 10시간이며 범위는 각각 4시간과 20시간이다."></p>
+<figcaption>Figure 01. 평균은 같지만 산포가 다른 두 팀의 초과근로시간. 학습을 위해 구성한 가상 데이터입니다.</figcaption>
+</figure>
+</div>
+<p>A팀의 초과근로시간은 8~12시간 사이에 모여 있습니다. 반면 B팀은 초과근로가 없는 구성원부터 20시간을 기록한 구성원까지 넓게 분포합니다. <strong>평균이 같다고 해서 구성원들이 경험하는 초과근로시간의 차이까지 같은 것은 아닙니다.</strong></p>
+</section>
+<section id="데이터의-산포dispersion" class="level3">
+<h3 class="anchored" data-anchor-id="데이터의-산포dispersion">데이터의 산포(Dispersion)</h3>
+<p>데이터 포인트(Data Point)는 관측하거나 측정한 개별 값을 뜻합니다. 구성원 100명의 연봉을 수집했다면 각 구성원의 연봉이 하나의 관측값입니다.</p>
+<p>산포는 이러한 관측값이 서로 얼마나 흩어져 있는지, 또는 중심값에서 얼마나 떨어져 있는지를 설명하는 특성입니다. 산포가 작으면 관측값들이 상대적으로 좁은 구간에 모여 있고, 크면 넓게 퍼져 있다는 의미입니다. 다만 어떤 산포 지표를 사용하는지에 따라 비교하는 대상은 달라집니다.</p>
+<p>산포를 측정하는 방법에는 여러 가지가 있습니다. 범위(Range)는 관측된 값들의 전체 폭을, 사분위 범위(Interquartile Range)는 중앙 50%에 해당하는 구간의 폭을 측정합니다. 다음 04편에서 다룰 분산(Variance)과 표준편차(Standard Deviation)는 각 관측값과 평균의 차이를 이용합니다. 이번 편에서는 범위와 사분위 범위를 중심으로 살펴보겠습니다.</p>
+</section>
+<section id="범위range" class="level3">
+<h3 class="anchored" data-anchor-id="범위range">범위(Range)</h3>
+<p>범위는 데이터의 최댓값에서 최솟값을 뺀 값입니다.</p>
+<p><span class="math display">\[R=x_{\max}-x_{\min}\]</span></p>
+<p>여기서 <span class="math inline">\(R\)</span>은 범위, <span class="math inline">\(x_{\max}\)</span>는 최댓값, <span class="math inline">\(x_{\min}\)</span>은 최솟값입니다. 앞서 두 팀의 초과근로시간에 적용하면 다음과 같습니다.</p>
+<p><span class="math display">\[R_A=12-8=4\]</span></p>
+<p><span class="math display">\[R_B=20-0=20\]</span></p>
+<div class="pal-table-scroll" role="region" aria-label="두 팀의 범위 비교" tabindex="0">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">구분</th>
+<th style="text-align: center;">A팀</th>
+<th style="text-align: center;">B팀</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">평균</td>
+<td style="text-align: center;">10시간</td>
+<td style="text-align: center;">10시간</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">최솟값</td>
+<td style="text-align: center;">8시간</td>
+<td style="text-align: center;">0시간</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">최댓값</td>
+<td style="text-align: center;">12시간</td>
+<td style="text-align: center;">20시간</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">범위</td>
+<td style="text-align: center;">4시간</td>
+<td style="text-align: center;">20시간</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>B팀에서 관측된 초과근로시간의 전체 폭은 A팀의 다섯 배입니다. 범위는 원래 관측값과 단위가 같으므로 이 사례에서는 시간으로 해석합니다.</p>
+<section id="범위의-장점과-한계" class="level4">
+<h4 class="anchored" data-anchor-id="범위의-장점과-한계">범위의 장점과 한계</h4>
+<p>범위는 계산이 간단하고 분포의 전체 폭을 직관적으로 보여줍니다. 그러나 최댓값과 최솟값만 사용하므로 그 사이에 있는 관측값들이 어디에 집중되어 있는지는 알 수 없습니다.</p>
+<p>예를 들어 A팀에 월 초과근로시간이 30시간인 구성원 한 명이 추가되면 기존 다섯 명의 기록은 그대로지만 범위는 4시간에서 22시간으로 늘어납니다. 새 평균은 80 ÷ 6, 약 13.3시간이므로 평균 역시 변합니다. 이때 범위가 크게 늘어난 이유는 기존 구성원들의 기록이 모두 넓게 퍼졌기 때문이 아니라 새로운 최댓값이 생겼기 때문입니다.</p>
+<p>따라서 <strong>범위가 크다는 사실만으로 다수의 관측값이 고르게 넓게 퍼져 있다고 해석해서는 안 됩니다.</strong> 중앙에 위치한 관측값들의 폭을 살펴보는 방법 중 하나가 사분위 범위입니다.</p>
+</section>
+</section>
+<section id="사분위수quartile" class="level3">
+<h3 class="anchored" data-anchor-id="사분위수quartile">사분위수(Quartile)</h3>
+<p>사분위 범위를 이해하려면 먼저 사분위수를 알아야 합니다. 사분위수는 관측값을 작은 값부터 큰 값 순서로 정렬했을 때 분포를 네 부분으로 구분하는 기준값입니다. 여기서 네 부분은 관측값의 순서상 위치를 기준으로 구분하는 것이지, 수치의 간격을 똑같은 길이로 나눈다는 뜻은 아닙니다.</p>
+<ul>
+<li>제1사분위수(Q1): 분포의 하위 25% 지점에 대응하는 값</li>
+<li>제2사분위수(Q2): 중앙값, 즉 하위 50% 지점에 대응하는 값</li>
+<li>제3사분위수(Q3): 분포의 하위 75% 지점에 대응하는 값</li>
+</ul>
+<p>사분위수는 반드시 실제 관측값과 일치하지 않습니다. 또한 계산 규칙이 여러 가지이므로 특히 표본이 작을 때는 사용한 소프트웨어나 방법에 따라 값이 달라질 수 있습니다. 이번 편에서는 영상과 동일하게 <strong>절반의 중앙값(Median of Halves)</strong> 방식을 사용합니다.</p>
+<section id="사분위수-계산" class="level4">
+<h4 class="anchored" data-anchor-id="사분위수-계산">사분위수 계산</h4>
+<p>다음 여덟 개의 관측값을 살펴봅시다.</p>
+<p><span class="math display">\[[4,\ 2,\ 6,\ 8,\ 3,\ 9,\ 5,\ 11]\]</span></p>
+<p>오름차순으로 정렬하면 다음과 같습니다.</p>
+<p><span class="math display">\[[2,\ 3,\ 4,\ 5,\ 6,\ 8,\ 9,\ 11]\]</span></p>
+<p>먼저 전체 관측값이 여덟 개이므로 가운데 두 값인 5와 6의 평균을 계산합니다. 이것이 제2사분위수(Q2), 즉 중앙값입니다.</p>
+<p><span class="math display">\[Q_2=\frac{5+6}{2}=5.5\]</span></p>
+<p>다음으로 정렬된 자료를 하위 절반 [2, 3, 4, 5]와 상위 절반 [6, 8, 9, 11]로 나눕니다. 하위 절반의 가운데 두 값은 3과 4이므로 Q1은 다음과 같습니다.</p>
+<p><span class="math display">\[Q_1=\frac{3+4}{2}=3.5\]</span></p>
+<p>상위 절반의 가운데 두 값은 8과 9이므로 Q3은 다음과 같습니다.</p>
+<p><span class="math display">\[Q_3=\frac{8+9}{2}=8.5\]</span></p>
+<div class="pal-table-scroll" role="region" aria-label="사분위수 계산 결과" tabindex="0">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">구분</th>
+<th style="text-align: center;">계산</th>
+<th style="text-align: center;">결과</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Q1</td>
+<td style="text-align: center;">(3 + 4) ÷ 2</td>
+<td style="text-align: center;">3.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Q2</td>
+<td style="text-align: center;">(5 + 6) ÷ 2</td>
+<td style="text-align: center;">5.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Q3</td>
+<td style="text-align: center;">(8 + 9) ÷ 2</td>
+<td style="text-align: center;">8.5</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="사분위-범위interquartile-range-iqr" class="level3">
+<h3 class="anchored" data-anchor-id="사분위-범위interquartile-range-iqr">사분위 범위(Interquartile Range, IQR)</h3>
+<p>사분위 범위는 제3사분위수에서 제1사분위수를 뺀 값입니다.</p>
+<p><span class="math display">\[IQR=Q_3-Q_1\]</span></p>
+<p>앞서 계산한 사분위수를 적용하면 다음과 같습니다.</p>
+<p><span class="math display">\[IQR=8.5-3.5=5\]</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/03-quartiles.png" class="img-fluid figure-img" alt="정렬된 관측값 2, 3, 4, 5, 6, 8, 9, 11의 수직 기준선은 Q1 3.5, Q2 5.5, Q3 8.5에 위치한다. Q1부터 Q3까지의 폭은 5이다."></p>
+<figcaption>Figure 02. 사분위수의 계산과 중앙 50% 구간. 절반의 중앙값 방식을 적용했습니다.</figcaption>
+</figure>
+</div>
+<p>IQR은 분포의 중앙 50%에 해당하는 구간의 폭입니다. 이 예에서는 3.5부터 8.5까지의 구간 안에 4, 5, 6, 8이라는 네 관측값이 위치합니다. 전체 여덟 값 중 네 값에 해당하지요. 다만 표본이 작거나 같은 값이 반복되는 경우 실제 포함되는 관측값의 비율은 정확히 50%가 아닐 수 있습니다.</p>
+<p>범위는 최솟값 2부터 최댓값 11까지의 거리인 9이고, IQR은 5입니다. 두 값은 서로 다른 구간의 폭을 측정합니다.</p>
+<section id="iqr은-왜-유용할까" class="level4">
+<h4 class="anchored" data-anchor-id="iqr은-왜-유용할까">IQR은 왜 유용할까?</h4>
+<p>기업의 연봉 데이터에 일부 고액 연봉자가 포함되면 최댓값과 최솟값의 차이가 크게 벌어질 수 있습니다. IQR은 양쪽 끝의 관측값 자체가 아니라 사분위수의 차이를 사용하므로 극단값의 영향을 상대적으로 적게 받습니다.</p>
+<p>예를 들어 위 여덟 값 중 가장 큰 값인 11만 30으로 바꿔 봅시다. 정렬 순서와 Q1, Q3은 그대로이므로 IQR은 여전히 5입니다. 반면 범위는 9에서 28로 커집니다. 물론 극단값을 추가해 표본의 크기나 사분위수의 위치가 달라진다면 IQR도 변할 수 있습니다.</p>
+<p>따라서 IQR은 연봉이나 근속연수처럼 비대칭적으로 분포할 수 있는 자료를 살펴볼 때 유용합니다. 그러나 IQR만으로는 Q1보다 작은 값이나 Q3보다 큰 값의 크기와 분포를 알기 어렵습니다. 범위와 IQR은 서로 대체하기보다는 서로 다른 정보를 제공하는 지표입니다.</p>
+</section>
+</section>
+<section id="상자수염그림box-and-whisker-plot" class="level3">
+<h3 class="anchored" data-anchor-id="상자수염그림box-and-whisker-plot">상자수염그림(Box-and-Whisker Plot)</h3>
+<p>상자수염그림은 중앙값, 사분위수, 수염 및 잠재적 이상치를 한눈에 나타내는 시각화 방법입니다. 일반적으로 상자(Box)와 양쪽으로 뻗은 수염(Whiskers)으로 구성됩니다.</p>
+<p>앞서 계산한 관측값 [2, 3, 4, 5, 6, 8, 9, 11]의 상자수염그림을 살펴봅시다.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/03-boxplot.png" class="img-fluid figure-img" alt="왼쪽 수염 끝 2, 상자 왼쪽 Q1 3.5, 중앙값 선 5.5, 상자 오른쪽 Q3 8.5, 오른쪽 수염 끝 11. 상자 길이인 IQR은 5이다."></p>
+<figcaption>Figure 03. 상자수염그림의 구성 요소. 이 사례에는 1.5×IQR 기준을 벗어나는 관측값이 없습니다.</figcaption>
+</figure>
+</div>
+<div class="pal-table-scroll" role="region" aria-label="상자수염그림의 구성 요소" tabindex="0">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">요소</th>
+<th style="text-align: center;">값</th>
+<th style="text-align: center;">그림에서의 의미</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">최솟값</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">이 사례의 왼쪽 수염 끝</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Q1</td>
+<td style="text-align: center;">3.5</td>
+<td style="text-align: center;">상자의 왼쪽 끝</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">중앙값(Q2)</td>
+<td style="text-align: center;">5.5</td>
+<td style="text-align: center;">상자 내부의 선</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Q3</td>
+<td style="text-align: center;">8.5</td>
+<td style="text-align: center;">상자의 오른쪽 끝</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">최댓값</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">이 사례의 오른쪽 수염 끝</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">IQR</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">상자의 가로 길이</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">범위</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">최댓값 − 최솟값</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>상자의 양 끝은 Q1과 Q3을 나타내므로 상자의 길이는 IQR과 같습니다. 상자 내부의 선은 평균이 아니라 중앙값입니다. 여러 팀의 상자수염그림을 동일한 축에서 비교하면 중심 수준과 중앙 구간의 폭을 함께 살펴볼 수 있습니다.</p>
+<section id="수염과-잠재적-이상치" class="level4">
+<h4 class="anchored" data-anchor-id="수염과-잠재적-이상치">수염과 잠재적 이상치</h4>
+<p><strong>상자수염그림의 수염이 언제나 최솟값과 최댓값을 뜻하는 것은 아닙니다.</strong> 널리 사용되는 Tukey 방식에서는 다음 경계를 기준으로 잠재적 이상치를 구분합니다.</p>
+<p>하한 경계:</p>
+<p><span class="math display">\[Q_1-1.5\times IQR\]</span></p>
+<p>상한 경계:</p>
+<p><span class="math display">\[Q_3+1.5\times IQR\]</span></p>
+<p>이번 사례에서 IQR은 5이므로 1.5를 곱한 값은 7.5입니다. Q1에서 이 값을 빼고 Q3에 더하면 두 경계를 계산할 수 있습니다.</p>
+<p><span class="math display">\[3.5-1.5\times5=-4\]</span></p>
+<p><span class="math display">\[8.5+1.5\times5=16\]</span></p>
+<p>여기서 −4와 16은 관측값을 검토하기 위한 판정 경계이지 수염의 끝 자체가 아닙니다. 수염은 경계 안에 있는 실제 관측값 중 가장 작은 값과 가장 큰 값까지 이어집니다. 이번 데이터에는 경계를 벗어나는 관측값이 없으므로 수염은 실제 최솟값 2와 최댓값 11을 가리킵니다.</p>
+<p>영상 03-3에서는 가상의 비교값 19가 기존 상한 경계 16을 벗어난다는 점을 보여줍니다. 이는 기존 자료에서 계산한 경계를 기준으로 비교한 예시이며, 19를 실제 표본에 추가하여 사분위수를 다시 계산했다는 의미는 아닙니다.</p>
+<p>상자수염그림의 종류나 소프트웨어 설정에 따라 수염을 최솟값과 최댓값으로 표시하는 경우도 있으므로 그래프를 해석할 때는 적용된 정의를 확인해야 합니다.</p>
+<p>또한 1.5×IQR 경계 밖의 값은 추가 검토가 필요한 <strong>잠재적 이상치</strong>이지 반드시 측정 오류이거나 제거해야 할 관측값은 아닙니다. 해당 값이 실제로 발생한 업무 상황을 반영하는지, 데이터 입력이나 측정 과정에서 오류가 있었는지 확인해야 합니다.</p>
+</section>
+</section>
+<section id="백분위수percentile와-사분위수의-관계" class="level3">
+<h3 class="anchored" data-anchor-id="백분위수percentile와-사분위수의-관계">백분위수(Percentile)와 사분위수의 관계</h3>
+<p>백분위수는 정렬된 데이터에서 분포상의 위치를 백분율로 나타내는 개념입니다. 사분위수와는 다음과 같이 대응합니다.</p>
+<div class="pal-table-scroll" role="region" aria-label="백분위수와 사분위수" tabindex="0">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">사분위수</th>
+<th style="text-align: center;">백분위수</th>
+<th style="text-align: center;">분위수 수준</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Q1</td>
+<td style="text-align: center;">제25백분위수</td>
+<td style="text-align: center;">0.25</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Q2</td>
+<td style="text-align: center;">제50백분위수</td>
+<td style="text-align: center;">0.50</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Q3</td>
+<td style="text-align: center;">제75백분위수</td>
+<td style="text-align: center;">0.75</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>예를 들어 연봉의 제1사분위수가 4,000만 원이라면 사용한 분위수 계산 방법에 따라 연봉 분포의 하위 25% 지점에 대응하는 금액이 4,000만 원이라는 뜻입니다. 이것은 평균 연봉의 25%가 4,000만 원이라는 의미가 아닙니다.</p>
+<p>작은 표본이나 동일한 값이 반복되는 자료에서는 사분위수보다 작은 실제 관측값의 비율이 반드시 정확히 25%, 50%, 75%가 되는 것은 아닙니다. 분위수는 분포상의 위치를 요약하는 통계량으로 이해하는 것이 정확합니다.</p>
+</section>
+<section id="hr-analytics에서-산포를-살펴보는-이유" class="level3">
+<h3 class="anchored" data-anchor-id="hr-analytics에서-산포를-살펴보는-이유">HR Analytics에서 산포를 살펴보는 이유</h3>
+<p>평균 연봉이 같은 두 조직이라도 구성원 간 보상 격차는 다를 수 있습니다. 평균 근속연수가 같더라도 단기근속 구성원이 많은 조직과 장기근속 구성원이 많은 조직의 인력 구조는 다를 수 있습니다.</p>
+<p>앞서 살펴본 A팀과 B팀 역시 평균 초과근로시간은 같지만 구성원별 기록이 퍼져 있는 정도는 달랐습니다. 이 차이는 추가적인 분석 질문으로 연결됩니다.</p>
+<ul>
+<li>특정 구성원에게 초과근로가 집중되어 있는가?</li>
+<li>직무나 프로젝트의 특성이 팀마다 다른가?</li>
+<li>큰 관측값은 일시적인 현상인가, 반복되는 구조적 특징인가?</li>
+</ul>
+<p>그러나 산포가 크다고 해서 곧바로 조직 운영에 문제가 있다고 판단해서는 안 됩니다. 직무, 직급, 근무형태나 프로젝트 수행 조건이 다르다면 분포 차이에는 합리적인 이유가 있을 수 있습니다. 동일한 기준으로 근로시간이 집계되었는지도 확인해야 합니다.</p>
+<p>산포는 문제의 존재를 단정하는 지표라기보다 평균 뒤에 가려진 차이를 발견하고 그 원인을 탐색하도록 돕는 지표에 가깝습니다.</p>
+</section>
+<section id="범위와-사분위-범위의-비교" class="level3">
+<h3 class="anchored" data-anchor-id="범위와-사분위-범위의-비교">범위와 사분위 범위의 비교</h3>
+<div class="pal-table-scroll" role="region" aria-label="범위와 사분위 범위 비교" tabindex="0">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">구분</th>
+<th style="text-align: center;">범위(Range)</th>
+<th style="text-align: center;">사분위 범위(IQR)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">산출 기준</td>
+<td style="text-align: center;">최댓값 − 최솟값</td>
+<td style="text-align: center;">Q3 − Q1</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">측정 대상</td>
+<td style="text-align: center;">관측값의 전체 폭</td>
+<td style="text-align: center;">중앙 50%에 해당하는 구간의 폭</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">주요 특징</td>
+<td style="text-align: center;">계산이 간단함</td>
+<td style="text-align: center;">극단값에 상대적으로 둔감함</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">HR 활용</td>
+<td style="text-align: center;">근로시간의 전체 폭</td>
+<td style="text-align: center;">연봉·근속연수의 중심 구간</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">유의사항</td>
+<td style="text-align: center;">극단값에 민감함</td>
+<td style="text-align: center;">양 끝의 분포 정보가 제한적임</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>범위와 IQR은 모두 산포를 측정하지만 서로 다른 정보를 보여줍니다. 앞선 02편의 중심경향과 이번 편의 산포를 함께 고려하면 데이터의 분포를 더 입체적으로 이해할 수 있습니다.</p>
+<p>다음 Learn 04편에서는 분산(Variance)과 표준편차(Standard Deviation)를 살펴봅니다. 평균으로부터 각 관측값이 얼마나 떨어져 있는지를 이용해 산포를 측정하는 방법입니다.</p>
+<nav class="pal-nav pal-bottom"><a href="index.html">← 전체 학습 목록</a> <a href="02-central-tendency.html">이전: 데이터의 중심 경향</a></nav><script src="learn.js" defer=""></script>
+</section>
+</section>
+</div>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "복사완료!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "복사완료!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"스크롤 가능한 코드","output":"스크롤 가능한 출력"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

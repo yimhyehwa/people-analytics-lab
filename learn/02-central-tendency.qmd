@@ -188,7 +188,7 @@ HR 실무에서는 복리후생 선호 항목뿐 아니라 선호 교육 방식,
 
 
 ```{=html}
-<nav class="pal-nav pal-bottom"><a href="index.html">← 전체 학습 목록</a> <a href="01-population-sample.html">이전: 모집단과 표본</a></nav><script src="learn.js" defer></script>
+<nav class="pal-nav pal-bottom"><a href="index.html">← 전체 학습 목록</a> <a href="01-population-sample.html">이전: 모집단과 표본</a> <a href="03-dispersion.html">다음: 데이터의 산포 →</a></nav><script src="learn.js" defer></script>
 ```
 
 ::::
