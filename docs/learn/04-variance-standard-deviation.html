@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>분산과 표준편차 – PALab</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-fc5fed0ccfc3ec459a7a3b3f577f4b63.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "일치 없음",
+    "search-matching-documents-text": "일치된 문서",
+    "search-copy-link-title": "검색 링크 복사",
+    "search-hide-matches-text": "추가 검색 결과 숨기기",
+    "search-more-match-text": "추가 검색결과",
+    "search-more-matches-text": "추가 검색결과",
+    "search-clear-button-title": "제거",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "취소",
+    "search-submit-button-title": "검색",
+    "search-label": "검색"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles/palab.css">
+<link rel="stylesheet" href="learn.css">
+<link rel="stylesheet" href="ep04.css">
+</head>
+
+<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="웹사이트">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">PALab</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="탐색 전환" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../cases/index.html"> 
+<span class="menu-text">Cases</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../toolkit/index.html"> 
+<span class="menu-text">Toolkit</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../learn/index.html"> 
+<span class="menu-text">Learn</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about/index.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="검색"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">분산과 표준편차</h1>
+<p class="subtitle lead">평균이 같은 두 팀의 초과근로시간은 얼마나 다르게 퍼져 있을까요? 편차에서 분산과 표준편차를 계산하고, 그 의미를 실제 데이터로 살펴봅니다.</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="pal-learn pal-detail pal-ep04">
+<div class="pal-nav"><a href="index.html">← Learning Library</a></div>
+<div class="pal-player"><video class="pal-video" controls="" playsinline="" preload="none" poster="images/04-1-poster.jpg" aria-label="편차를 왜 제곱할까?"><source src="videos/04-1.mp4" type="video/mp4"></video>
+<div class="pal-playlist">
+<button type="button" class="pal-part" data-src="videos/04-1.mp4" data-poster="images/04-1-poster.jpg" data-title="편차를 왜 제곱할까?" aria-pressed="true"><span>PART 01 · 편차를 왜 제곱할까?</span><small>54초</small></button>
+<button type="button" class="pal-part" data-src="videos/04-2.mp4" data-poster="images/04-2-poster.jpg" data-title="분산에서 표준편차로" aria-pressed="false"><span>PART 02 · 분산에서 표준편차로</span><small>58초</small></button>
+<button type="button" class="pal-part" data-src="videos/04-3.mp4" data-poster="images/04-3-poster.jpg" data-title="표준편차는 어떻게 읽어야 할까?" aria-pressed="false"><span>PART 03 · 표준편차는 어떻게 읽어야 할까?</span><small>58초</small></button>
+</div></div>
+<section id="key-takeaways" class="level2">
+<h2 class="anchored" data-anchor-id="key-takeaways">Key Takeaways</h2>
+<div class="pal-takeaways">
+<p>편차(Deviation)는 관측값에서 평균을 뺀 값입니다. 평균을 기준으로 한 편차의 합은 0이므로, 분산(Variance)은 각 편차를 제곱하여 산포를 측정합니다. 표준편차(Standard Deviation)는 분산의 제곱근이며, 원래 데이터와 같은 단위로 해석할 수 있습니다. 평균 ± 1표준편차에 포함되는 비율은 분포에 따라 달라집니다. 약 68%는 정규분포의 성질이지 모든 자료에 적용되는 규칙은 아닙니다.</p>
+</div>
+</section>
+<section id="check-your-understanding" class="level2">
+<h2 class="anchored" data-anchor-id="check-your-understanding">Check Your Understanding</h2>
+<fieldset class="pal-question" data-answer="B"><legend>평균이 같은 두 팀에서 편차의 합을 각각 계산했더니 모두 0이었습니다. 어떤 해석이 적절할까요?</legend>
+<label><input type="radio" name="q04-0" value="A"> 두 팀은 모든 구성원의 기록이 같다.</label>
+<label><input type="radio" name="q04-0" value="B"> 평균을 기준으로 양수와 음수의 편차가 상쇄되므로 산포는 따로 확인해야 한다.</label>
+<label><input type="radio" name="q04-0" value="C"> 두 팀의 분산은 항상 0이다.</label>
+<p class="pal-feedback" aria-live="polite"></p><details><summary>정답과 해설 확인하기</summary><p>정답: B. 평균을 기준으로 편차를 모두 더하면 0이 됩니다. 그러나 관측값이 평균에서 벗어난 정도는 다를 수 있습니다. 분산은 각 편차를 제곱해 이 차이를 측정합니다.</p></details></fieldset>
+<fieldset class="pal-question" data-answer="C"><legend>한 팀의 전체 구성원 5명의 초과근로시간에 대한 편차 제곱합이 125시간²입니다. 이 팀의 모집단 표준편차는 얼마일까요?</legend>
+<label><input type="radio" name="q04-1" value="A"> 25시간</label>
+<label><input type="radio" name="q04-1" value="B"> 5시간²</label>
+<label><input type="radio" name="q04-1" value="C"> 5시간</label>
+<p class="pal-feedback" aria-live="polite"></p><details><summary>정답과 해설 확인하기</summary><p>정답: C. 관심 대상 전체 5명의 기록이므로 모집단 분산은 125 ÷ 5 = 25시간²입니다. 제곱근을 취하면 표준편차는 5시간입니다. 표준편차의 단위는 원래 데이터와 같습니다.</p></details></fieldset>
+<fieldset class="pal-question" data-answer="A"><legend>표본으로 더 큰 모집단의 분산을 추정하기 위해 일반적인 불편 표본분산을 구하려고 합니다. 크기가 10인 표본의 편차 제곱합은 무엇으로 나눌까요?</legend>
+<label><input type="radio" name="q04-2" value="A"> 9</label>
+<label><input type="radio" name="q04-2" value="B"> 10</label>
+<label><input type="radio" name="q04-2" value="C"> 11</label>
+<p class="pal-feedback" aria-live="polite"></p><details><summary>정답과 해설 확인하기</summary><p>정답: A. 일반적인 불편 표본분산 공식의 분모는 n − 1입니다. 표본 크기가 10이면 9로 나눕니다. 동일한 모집단에서 독립적으로 추출한 표본에 대해 모집단 분산을 불편추정하기 위한 방법이며, 그 이유는 Learn 05에서 더 자세히 살펴봅니다.</p></details></fieldset>
+<fieldset class="pal-question" data-answer="B"><legend>실제 표본에서 표본평균 ± 1표본표준편차 구간에 관측값의 56%가 포함되었습니다. 어떤 해석이 옳을까요?</legend>
+<label><input type="radio" name="q04-3" value="A"> 약 68%가 아니므로 계산에 반드시 오류가 있다.</label>
+<label><input type="radio" name="q04-3" value="B"> 표본에 따라 포함되는 비율은 달라질 수 있으며, 이 결과만으로 모집단의 정규성을 판단할 수 없다.</label>
+<label><input type="radio" name="q04-3" value="C"> 모평균과 표본평균은 반드시 같다.</label>
+<p class="pal-feedback" aria-live="polite"></p><details><summary>정답과 해설 확인하기</summary><p>정답: B. 정규분포에서 모평균 ± 1모표준편차 구간의 이론적 확률은 약 68%입니다. 실제 표본에서 표본평균과 표본표준편차로 구한 구간에 들어오는 관측값의 비율은 달라질 수 있습니다.</p></details></fieldset>
+</section>
+<section id="read-explore" class="level2">
+<h2 class="anchored" data-anchor-id="read-explore">Read &amp; Explore</h2>
+<section id="평균이-10시간인-두-팀" class="level3">
+<h3 class="anchored" data-anchor-id="평균이-10시간인-두-팀">평균이 10시간인 두 팀</h3>
+<p>앞선 <a href="03-dispersion.html">Learn 03편</a>에서 구성원이 다섯 명씩인 A팀과 B팀의 월 초과근로시간을 비교했습니다. 두 팀의 평균과 중앙값은 모두 10시간이었지만 A팀은 8~12시간, B팀은 0~20시간 사이에 분포했지요.</p>
+<p>범위는 두 팀의 양 끝값 사이가 얼마나 벌어져 있는지 알려줬습니다. 이번에는 각 구성원의 기록이 <strong>평균 10시간에서 얼마나 떨어져 있는지</strong> 자세히 살펴봅시다.</p>
+<div class="pal-table-scroll" role="region" aria-label="두 팀의 월 초과근로시간" tabindex="0">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">구성원</th>
+<th style="text-align: center;">A팀</th>
+<th style="text-align: center;">B팀</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">8시간</td>
+<td style="text-align: center;">0시간</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">9시간</td>
+<td style="text-align: center;">5시간</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">10시간</td>
+<td style="text-align: center;">10시간</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">11시간</td>
+<td style="text-align: center;">15시간</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">12시간</td>
+<td style="text-align: center;">20시간</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">평균</td>
+<td style="text-align: center;">10시간</td>
+<td style="text-align: center;">10시간</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A팀에서 12시간을 기록한 구성원은 평균보다 2시간 더 일했습니다. B팀에서 20시간을 기록한 구성원은 평균보다 10시간 더 일했습니다. 이처럼 <strong>개별 관측값에서 평균을 뺀 값</strong>을 편차(Deviation)라고 합니다.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/04-team-deviation.png" class="img-fluid figure-img" alt="같은 0에서 20시간의 축에 A팀 8·9·10·11·12시간, B팀 0·5·10·15·20시간을 표시했다. 평균 10시간을 기준으로 A팀의 가장 큰 양의 편차는 +2시간, B팀은 +10시간이다."></p>
+<figcaption>Figure 01. 평균이 같은 두 팀의 초과근로시간과 편차. Learn 03편에서 사용한 가상 데이터입니다.</figcaption>
+</figure>
+</div>
+</section>
+<section id="편차를-왜-제곱할까" class="level3">
+<h3 class="anchored" data-anchor-id="편차를-왜-제곱할까">편차를 왜 제곱할까?</h3>
+<p>편차에는 방향이 있습니다. A팀의 8시간은 평균보다 2시간 적으므로 편차가 −2시간이고, 12시간은 평균보다 2시간 많으므로 +2시간입니다.</p>
+<p>평균을 기준으로 편차를 모두 더하면 양수와 음수가 상쇄됩니다. A팀의 편차를 예로 들면 다음과 같습니다.</p>
+<p><span class="math display">\[(-2)+(-1)+0+1+2=0\]</span></p>
+<p>B팀에서도 편차의 합은 0입니다. 하지만 두 팀의 데이터가 모두 평균에 모여 있다는 의미는 아닙니다. 편차의 합이 0이라는 사실만으로는 산포의 크기를 구분할 수 없다는 뜻입니다.</p>
+<p>분산을 계산할 때는 각 편차를 먼저 제곱한 뒤 모두 더합니다. 제곱하면 −2와 +2는 모두 4가 됩니다. 부호가 서로 상쇄되지 않을 뿐 아니라 평균에서 더 멀리 떨어진 값이 제곱합에 더 크게 반영됩니다.</p>
+<div class="pal-table-scroll" role="region" aria-label="A팀 편차와 편차 제곱" tabindex="0">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">관측값(시간)</th>
+<th style="text-align: center;">편차(시간)</th>
+<th style="text-align: center;">편차 제곱(시간²)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">−2</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">−1</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">+1</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">+2</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">합계</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">10</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="pal-table-scroll" role="region" aria-label="B팀 편차와 편차 제곱" tabindex="0">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">관측값(시간)</th>
+<th style="text-align: center;">편차(시간)</th>
+<th style="text-align: center;">편차 제곱(시간²)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">−10</td>
+<td style="text-align: center;">100</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">−5</td>
+<td style="text-align: center;">25</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">15</td>
+<td style="text-align: center;">+5</td>
+<td style="text-align: center;">25</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">+10</td>
+<td style="text-align: center;">100</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">합계</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">250</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A팀의 편차 제곱합은 10시간², B팀은 250시간²입니다. 이처럼 편차를 제곱하면 평균에서 멀리 있는 관측값의 차이를 비교할 수 있습니다.</p>
+<p>참고로 편차의 상쇄를 피하는 방법이 제곱뿐인 것은 아닙니다. 절댓값을 이용하여 평균절대편차와 같은 산포 지표를 구할 수도 있습니다. 이번 편에서는 편차의 제곱을 이용하는 분산과 표준편차에 집중합니다.</p>
+</section>
+<section id="분산variance" class="level3">
+<h3 class="anchored" data-anchor-id="분산variance">분산(Variance)</h3>
+<p>편차 제곱합만 비교하면 관측값의 수가 많은 집단이 더 큰 값을 가질 수 있습니다. 따라서 분산은 편차 제곱합을 관측값의 수를 기준으로 나누어 산포를 요약합니다. 이때 분모는 <a href="01-population-sample.html">Learn 01편</a>에서 배운 모집단과 표본의 구분에 따라 달라집니다.</p>
+<section id="모집단-분산과-표본분산" class="level4">
+<h4 class="anchored" data-anchor-id="모집단-분산과-표본분산">모집단 분산과 표본분산</h4>
+<p>관심 대상 전체의 기록을 갖고 있다면 모평균 <span class="math inline">\(\mu\)</span>를 기준으로 구한 편차 제곱합을 집단 크기 <span class="math inline">\(N\)</span>으로 나눕니다. 모집단 분산을 <span class="math inline">\(\sigma^2\)</span>로 표기합니다.</p>
+<p><span class="math display">\[\sigma^2=\frac{\sum_{i=1}^{N}(x_i-\mu)^2}{N}\]</span></p>
+<p>여기서 <span class="math inline">\(x_i\)</span>는 개별 관측값, <span class="math inline">\(\mu\)</span>는 모평균, <span class="math inline">\(N\)</span>은 모집단 크기입니다. <span class="math inline">\(\sum\)</span>은 각 관측값에서 평균을 뺀 뒤 제곱한 값들을 모두 더한다는 뜻입니다.</p>
+<p>반면 표본으로 더 큰 모집단의 분산을 추정하려는 경우에는 표본평균 <span class="math inline">\(\bar{x}\)</span>를 기준으로 계산한 편차 제곱합을 <span class="math inline">\(n-1\)</span>로 나누는 공식을 흔히 사용합니다. 이러한 표본분산을 <span class="math inline">\(s^2\)</span>로 표기합니다.</p>
+<p><span class="math display">\[s^2=\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}\]</span></p>
+<p><span class="math inline">\(n\)</span>은 표본 크기입니다. 동일한 모집단에서 독립적으로 추출한 관측값에 대해 모집단 분산이 유한하고 <span class="math inline">\(n&gt;1\)</span>이면, 이 표본분산의 기대값은 모집단 분산과 같습니다. 다시 말해 모집단 분산에 대한 불편추정량입니다.</p>
+<p>왜 <span class="math inline">\(n\)</span>이 아니라 <span class="math inline">\(n-1\)</span>로 나누는지는 다음 Learn 05편에서 구체적으로 살펴보겠습니다.</p>
+</section>
+<section id="두-팀의-모집단-분산" class="level4">
+<h4 class="anchored" data-anchor-id="두-팀의-모집단-분산">두 팀의 모집단 분산</h4>
+<p>이번에 관심 있는 대상은 A팀과 B팀의 구성원 전원입니다. 팀마다 다섯 명 모두의 기록을 갖고 있으므로 각 팀의 편차 제곱합을 5로 나눕니다.</p>
+<p><span class="math display">\[\sigma_A^2=\frac{10}{5}=2\]</span></p>
+<p><span class="math display">\[\sigma_B^2=\frac{250}{5}=50\]</span></p>
+<p>A팀의 분산은 2시간²이고, B팀의 분산은 50시간²입니다. 편차를 제곱했기 때문에 분산의 단위도 원래 단위의 제곱이 됩니다.</p>
+</section>
+</section>
+<section id="표준편차standard-deviation" class="level3">
+<h3 class="anchored" data-anchor-id="표준편차standard-deviation">표준편차(Standard Deviation)</h3>
+<p>분산이 산포의 크기를 비교하는 데 유용하더라도, 2시간² 또는 50시간²이라는 단위를 원래의 근로시간과 바로 비교하기는 어렵습니다.</p>
+<p><strong>표준편차는 분산의 제곱근</strong>입니다. 제곱근을 취하면 원래 데이터와 동일한 단위로 돌아옵니다.</p>
+<p>모집단 표준편차:</p>
+<p><span class="math display">\[\sigma=\sqrt{\sigma^2}\]</span></p>
+<p>표본 표준편차:</p>
+<p><span class="math display">\[s=\sqrt{s^2}\]</span></p>
+<p>두 팀의 모집단 표준편차는 다음과 같습니다.</p>
+<p><span class="math display">\[\sigma_A=\sqrt{2}\approx1.41\text{ 시간}\]</span></p>
+<p><span class="math display">\[\sigma_B=\sqrt{50}\approx7.07\text{ 시간}\]</span></p>
+<div class="pal-table-scroll" role="region" aria-label="두 팀의 분산과 표준편차 비교" tabindex="0">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">구분</th>
+<th style="text-align: center;">A팀</th>
+<th style="text-align: center;">B팀</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">평균</td>
+<td style="text-align: center;">10시간</td>
+<td style="text-align: center;">10시간</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">편차 제곱합</td>
+<td style="text-align: center;">10시간²</td>
+<td style="text-align: center;">250시간²</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">모집단 분산</td>
+<td style="text-align: center;">2시간²</td>
+<td style="text-align: center;">50시간²</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">모집단 표준편차</td>
+<td style="text-align: center;">약 1.41시간</td>
+<td style="text-align: center;">약 7.07시간</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>평균은 모두 10시간이지만, B팀의 표준편차는 A팀의 5배입니다(반올림 전 값 기준). B팀의 구성원별 기록이 평균을 중심으로 더 넓게 퍼져 있다는 사실을 수치로 확인할 수 있습니다.</p>
+<p>표준편차는 평균에서 벗어난 정도를 원래 데이터의 단위로 나타내는 산포 지표입니다. 다만 편차의 절댓값을 단순히 더해 평균을 낸 값은 아닙니다. 편차의 제곱을 이용하므로 평균에서 크게 벗어난 관측값의 영향을 받습니다.</p>
+</section>
+<section id="평균-1표준편차에는-몇-개가-들어올까" class="level3">
+<h3 class="anchored" data-anchor-id="평균-1표준편차에는-몇-개가-들어올까">평균 ± 1표준편차에는 몇 개가 들어올까?</h3>
+<p>평균에서 표준편차를 한 번 빼고 한 번 더하면 평균을 중심으로 한 구간을 만들 수 있습니다. 그렇다면 그 안에는 언제나 전체 자료의 약 68%가 포함될까요?</p>
+<p>먼저 다음 아홉 개의 체중 관측값을 살펴봅시다. 이 값들은 학습용 예시이며 더 큰 집단에서 조사한 표본이라고 가정합니다.</p>
+<div class="pal-table-scroll" role="region" aria-label="체중 표본 데이터의 요약" tabindex="0">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">구분</th>
+<th style="text-align: center;">값</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">관측값(kg)</td>
+<td style="text-align: center;">48, 52, 55, 58, 60, 62, 65, 67, 68</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">표본 크기</td>
+<td style="text-align: center;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">표본평균</td>
+<td style="text-align: center;">약 59.44kg</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">편차 제곱합</td>
+<td style="text-align: center;">약 376.22kg²</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">표본분산</td>
+<td style="text-align: center;">약 47.03kg²</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">표본 표준편차</td>
+<td style="text-align: center;">약 6.86kg</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>표본의 편차 제곱합을 <span class="math inline">\(9-1=8\)</span>로 나누면 표본분산은 약 47.03kg²입니다. 그 제곱근을 취한 표본 표준편차는 약 6.86kg이지요.</p>
+<p>반올림하기 전의 표본평균과 표본 표준편차로 구간을 계산하면 약 52.6~66.3kg입니다.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/04-sample-interval.png" class="img-fluid figure-img" alt="체중의 관측값 48, 52, 55, 58, 60, 62, 65, 67, 68kg을 점으로 표시했다. 52.6에서 66.3kg까지 음영 구간에 55, 58, 60, 62, 65kg의 다섯 값이 포함된다."></p>
+<figcaption>Figure 02. 표본평균 ± 1표본표준편차 구간에 관측값 9개 중 5개가 포함됩니다.</figcaption>
+</figure>
+</div>
+<p>구간 안에 들어오는 값은 55, 58, 60, 62, 65kg입니다. 아홉 개 중 다섯 개이므로 그 비율은 약 56%입니다.</p>
+<p>그렇다면 약 68%라는 수치는 어디에서 나온 것일까요?</p>
+<section id="정규분포에서의-약-68" class="level4">
+<h4 class="anchored" data-anchor-id="정규분포에서의-약-68">정규분포에서의 약 68%</h4>
+<p>정규분포에서는 모평균에서 양쪽으로 모표준편차만큼 떨어진 구간에 전체 확률의 약 68.27%가 포함됩니다. 아래 곡선에서 음영으로 표시한 부분의 면적이 그 확률을 나타냅니다.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/04-normal-interval.png" class="img-fluid figure-img" alt="대칭인 정규분포 곡선에서 모평균 μ를 중심으로 μ−σ부터 μ+σ까지의 면적을 파란색으로 표시했다. 이 구간의 확률은 약 68.27%이다."></p>
+<figcaption>Figure 03. 정규분포의 모평균 ± 1모표준편차 구간에 해당하는 이론적 확률은 약 68.27%입니다.</figcaption>
+</figure>
+</div>
+<p>실제 표본에서는 표본평균과 표본 표준편차를 이용해 구한 구간 안에 들어오는 관측값의 비율이 표본마다 다를 수 있습니다. 이번 체중 자료의 약 56%는 관측값을 세어 얻은 비율입니다. 정규분포의 이론적 확률과 같은 종류의 값은 아닙니다.</p>
+<p>따라서 <strong>평균 ± 1표준편차가 항상 전체 관측값의 약 68%를 포함하는 것은 아닙니다.</strong> 또한 한 표본에서 약 68%와 다른 비율이 관측됐다고 해서 그 사실만으로 모집단의 정규성을 판정할 수도 없습니다.</p>
+</section>
+</section>
+<section id="평균과-표준편차-중앙값과-사분위수" class="level3">
+<h3 class="anchored" data-anchor-id="평균과-표준편차-중앙값과-사분위수">평균과 표준편차, 중앙값과 사분위수</h3>
+<p>팀별 초과근로시간을 한 줄로 요약한다면 어떤 통계량을 제시하면 좋을까요?</p>
+<p>평균을 중심으로 전체 관측값이 얼마나 흩어져 있는지 살펴보려면 평균과 표준편차를 함께 제시할 수 있습니다. 다만 평균과 표준편차는 극단값의 영향을 받습니다. 소수의 구성원이 유독 오래 일했거나 데이터가 한쪽으로 길게 늘어져 있다면, 중앙값과 제1·제3사분위수도 함께 살펴보는 것이 좋습니다.</p>
+<div class="pal-table-scroll" role="region" aria-label="분포에 따른 요약 방법" tabindex="0">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">요약 방식</th>
+<th style="text-align: center;">무엇을 알려줄까?</th>
+<th style="text-align: center;">표기 예시</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">평균과 표준편차</td>
+<td style="text-align: center;">평균을 중심으로 한 산포</td>
+<td style="text-align: center;">평균 10시간, 표준편차 약 7.1시간</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">중앙값과 Q1, Q3</td>
+<td style="text-align: center;">중앙 50%가 위치한 구간</td>
+<td style="text-align: center;">중앙값 10시간, Q1 6시간, Q3 13시간</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>첫 번째 행은 앞서 계산한 B팀의 결과입니다. 두 번째 행은 별도의 가상 예시로서, 이 자료의 사분위 범위(IQR)는 13 − 6 = 7시간입니다. 실제 자료에 맞는 요약 방법을 고르려면 분포의 모양과 극단값의 유무도 함께 확인해야 합니다.</p>
+</section>
+<section id="hr-analytics에서-표준편차가-던지는-질문" class="level3">
+<h3 class="anchored" data-anchor-id="hr-analytics에서-표준편차가-던지는-질문">HR Analytics에서 표준편차가 던지는 질문</h3>
+<p>B팀의 표준편차가 A팀보다 크다는 사실을 확인했습니다. 그렇다면 다음 질문은 무엇일까요?</p>
+<ul>
+<li>누가 평균과 크게 다른 초과근로시간을 기록했는가?</li>
+<li>높은 초과근로시간이 특정 인원에게 반복되는가?</li>
+<li>직무나 프로젝트 일정 등 업무 조건에 따라 차이가 발생하는가?</li>
+</ul>
+<p>구성원별 기록을 여러 달에 걸쳐 확인하고 업무 조건이나 근로시간 집계 기준이 같은지도 살펴보면, 이런 질문에 한 걸음씩 답할 수 있습니다.</p>
+<p>표준편차가 크다는 것만으로 조직에 문제가 있다거나 특정 구성원의 근로시간이 부적절하다고 단정해서는 안 됩니다. 표준편차는 평균 뒤에 가려져 있던 차이를 발견하고 그 원인을 탐색하는 데 도움을 주는 지표입니다.</p>
+</section>
+<section id="다음-학습-표본분산은-왜-n1로-나눌까" class="level3">
+<h3 class="anchored" data-anchor-id="다음-학습-표본분산은-왜-n1로-나눌까">다음 학습: 표본분산은 왜 n−1로 나눌까?</h3>
+<p>전체 데이터 대신 일부 표본으로 모집단의 분산을 추정할 때는 한 가지 문제가 생깁니다. 모평균을 모르기 때문에 표본평균을 기준으로 편차를 계산하면, 그 편차 제곱합을 <span class="math inline">\(n\)</span>으로 나눈 값은 평균적으로 모집단 분산을 작게 추정하는 경향이 있습니다.</p>
+<p>왜 이러한 차이가 발생할까요? 그리고 <span class="math inline">\(n-1\)</span>로 나누면 어떻게 보완할 수 있을까요? 다음 Learn 05편에서 구체적인 예시와 함께 알아보겠습니다.</p>
+<nav class="pal-nav pal-bottom"><a href="index.html">← 전체 학습 목록</a> <a href="03-dispersion.html">이전: 데이터의 산포</a></nav><script src="learn.js" defer=""></script>
+</section>
+</section>
+</div>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "복사완료!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "복사완료!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"스크롤 가능한 코드","output":"스크롤 가능한 출력"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

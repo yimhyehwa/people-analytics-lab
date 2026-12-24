@@ -1,0 +1,32 @@
+/* EP03 only: mobile reading layout; desktop unchanged. */
+@media (max-width: 767px) {
+  body:has(.pal-ep03) #quarto-content,
+  body:has(.pal-ep03) #quarto-document-content,
+  body:has(.pal-ep03) main.content {min-width:0;max-width:100%;}
+  .pal-ep03, .pal-ep03 section, .pal-ep03 .pal-player,
+  .pal-ep03 .pal-playlist, .pal-ep03 figure {min-width:0;max-width:100%;box-sizing:border-box;}
+  .pal-ep03 {font-size:16px;line-height:1.8;overflow-wrap:break-word;}
+  .pal-ep03 .pal-part {font-size:16px;min-height:44px;gap:.5rem;}
+  .pal-ep03 .pal-part span {min-width:0;white-space:normal;overflow-wrap:break-word;}
+  .pal-ep03 .pal-part small {flex-shrink:0;white-space:nowrap;}
+  .pal-ep03 .pal-question label {min-height:44px;align-items:center;}
+  .pal-ep03 .pal-question summary {min-height:44px;align-content:center;}
+  .pal-ep03 .pal-table-scroll {width:100%;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;margin:1.5rem 0 2rem;}
+  .pal-ep03 .pal-table-scroll table {display:table;width:100%;min-width:360px;max-width:none;table-layout:fixed;font-size:16px;margin:0;overflow:visible;}
+  .pal-ep03 .pal-table-scroll table:has(tr > :nth-child(4)) {min-width:640px;}
+  .pal-ep03 .pal-table-scroll table :is(th,td) {padding:.65rem .5rem!important;word-break:keep-all;overflow-wrap:break-word;line-height:1.65;}
+  .pal-ep03 .pal-table-scroll table tr {height:auto;}
+  .pal-ep03 .pal-table-scroll table:has(tr > :nth-child(4)) tr {height:5rem;}
+  .pal-ep03 p:has(> .math.display), .pal-ep03 mjx-container[display="true"], .pal-ep03 .katex-display {max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;padding-block:.25rem;}
+  .pal-ep03 .quarto-float, .pal-ep03 .quarto-float figure {min-width:0;max-width:100%;}
+  .pal-ep03 .quarto-float figure > div:has(> img) {max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;}
+  .pal-ep03 .quarto-float img {width:100%;min-width:480px;max-width:none;height:auto;}
+  .pal-ep03 .pal-nav a {min-height:44px;display:inline-flex;align-items:center;}
+}
+
+@media (max-width: 767px) {
+ .pal-ep03 {padding-inline:16px; box-sizing:border-box;}
+ .pal-ep03 img {height:auto; max-width:100%;}
+ .pal-ep03 .quarto-float img {min-width:0;max-width:100%;}
+ .pal-ep03 .pal-nav {flex-wrap:wrap;}
+}
