@@ -269,7 +269,7 @@ $$8.5+1.5\times5=16$$
 다음 Learn 04편에서는 분산(Variance)과 표준편차(Standard Deviation)를 살펴봅니다. 평균으로부터 각 관측값이 얼마나 떨어져 있는지를 이용해 산포를 측정하는 방법입니다.
 
 ```{=html}
-<nav class="pal-nav pal-bottom"><a href="index.html">← 전체 학습 목록</a> <a href="02-central-tendency.html">이전: 데이터의 중심 경향</a></nav><script src="learn.js" defer></script>
+<nav class="pal-nav pal-bottom"><a href="index.html">← 전체 학습 목록</a> <a href="02-central-tendency.html">이전: 데이터의 중심 경향</a> <a href="04-variance-standard-deviation.html">다음: 분산과 표준편차 →</a></nav><script src="learn.js" defer></script>
 ```
 
 ::::
