@@ -7,6 +7,8 @@ resources:
   - assets/images/seasons/mirae-living-hq.png
   - assets/images/seasons/season01-editorial.webp
   - assets/images/seasons/season02-editorial.webp
+  - assets/images/seasons/season02-showcase-desktop.webp
+  - assets/images/seasons/season02-showcase-mobile.webp
 ---
 
 ```{=html}

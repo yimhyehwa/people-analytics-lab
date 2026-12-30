@@ -896,7 +896,7 @@ textarea,
 .palab-showcase-slide .palab-feature-grid { height:100%; }
 .palab-showcase-slide.is-entering { animation:palab-showcase-in .5s ease both; }
 @keyframes palab-showcase-in { from { opacity:0; } to { opacity:1; } }
-.palab-season-art-02 { background-image:url('../assets/images/seasons/season02-editorial.webp'); background-position:right center; }
+.palab-season-art-02 { background-image:url('../assets/images/seasons/season02-showcase-desktop.webp'); background-position:right center; }
 .palab-showcase-controls { display:flex; align-items:center; justify-content:center; gap:8px; margin-top:10px; }
 .palab-showcase-controls button { display:inline-flex; align-items:center; justify-content:center; min-width:32px; min-height:32px; border:0; border-radius:8px; background:transparent; color:#526b85; font-size:19px; cursor:pointer; }
 .palab-showcase-controls button:hover { background:#e5eff9; }
@@ -998,4 +998,92 @@ textarea,
   .palab-tk-main .features { grid-template-columns: minmax(0,1fr); }
   .palab-tk-main .feature { border-left: 0; padding-left: 0; }
   .palab-tk-main .feature p,.palab-tk-main .intro { font-size: 1rem; line-height: 1.75; }
+}
+
+/* 14 — Season 02 showcase: performance review photography.
+   Scoped to the Home Season 02 slide; other seasons remain unchanged. */
+.palab-home .palab-showcase [data-season="02"] .palab-season-card {
+  background: #102337;
+}
+.palab-home .palab-showcase [data-season="02"] .palab-season-art {
+  inset: 0 0 0 29%;
+  background-image: url('../assets/images/seasons/season02-showcase-desktop.webp');
+  background-size: cover;
+  background-position: 72% center;
+}
+.palab-home .palab-showcase [data-season="02"] .palab-season-card::before {
+  background: linear-gradient(90deg,
+    #102337 0%,
+    #102337 29%,
+    rgba(16,35,55,.98) 34%,
+    rgba(16,35,55,.88) 43%,
+    rgba(16,35,55,.76) 51%,
+    rgba(16,35,55,.25) 64%,
+    transparent 78%);
+}
+.palab-home .palab-showcase [data-season="02"] .palab-season-copy {
+  width: 58%;
+  max-width: none;
+  min-width: 0;
+  padding-inline: clamp(20px, 2.4vw, 40px);
+}
+.palab-home .palab-showcase [data-season="02"] .palab-season-copy h2 {
+  font-size: clamp(23px, 8.9cqi, 40px);
+  white-space: normal;
+  word-break: keep-all;
+}
+.palab-home .palab-showcase [data-season="02"] .palab-season-copy p {
+  font-size: clamp(14px, 1.05vw, 16px);
+  line-height: 1.65;
+}
+.palab-home .palab-showcase [data-season="02"] .palab-season-button {
+  min-height: 44px;
+  max-width: 100%;
+}
+
+/* PALab mobile standard: visual first, copy below with no image overlap. */
+@media screen and (max-width: 767px) {
+  .palab-home .palab-showcase [data-season="02"] .palab-season-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .palab-home .palab-showcase [data-season="02"] .palab-season-card::before {
+    display: none;
+  }
+  .palab-home .palab-showcase [data-season="02"] .palab-season-art {
+    position: relative;
+    z-index: 0;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    flex-shrink: 0;
+    background-image: url('../assets/images/seasons/season02-showcase-mobile.webp');
+    background-position: center;
+  }
+  .palab-home .palab-showcase [data-season="02"] .palab-season-copy {
+    width: 100%;
+    min-height: 0;
+    padding: 20px 16px 24px;
+    justify-content: flex-start;
+    font-size: 16px;
+    line-height: 1.8;
+  }
+  .palab-home .palab-showcase [data-season="02"] .palab-season-copy h2 {
+    font-size: clamp(23px, 7.5cqi, 29px);
+    line-height: 1.3;
+    white-space: normal;
+  }
+  .palab-home .palab-showcase [data-season="02"] .palab-season-copy p {
+    min-height: 0;
+    font-size: 16px;
+    line-height: 1.8;
+    overflow-wrap: break-word;
+  }
+  .palab-home .palab-showcase [data-season="02"] .palab-season-copy p br {
+    display: none;
+  }
+  .palab-home .palab-showcase [data-season="02"] .palab-season-button {
+    min-height: 44px;
+  }
 }
