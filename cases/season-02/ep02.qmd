@@ -6,13 +6,15 @@ resources:
   - resources/data/ep02*.csv
   - resources/data/mirae_common_cases.csv
   - resources/ep02/*.svg
+  - resources/ep02/PALab_EP02_Statistics_Companion_v1.2.pdf
+  - resources/ep02/PALab_EP02_Statistics_Companion_cover.png
 format:
   html:
     css: "../../styles/palab-story.css"
 ---
 
 ```{=html}
-<div class="palab-story ep02-s2"><p class="crumb"><a href="index.html">Season 02</a> / EP02</p><div class="eyebrow">EP02 · EXPLORATION</div><h1>평가의 차이는 어디에서 오는가?</h1><p class="intro">비교의 조건을 이해하고, 평가 결과의 차이를 해석합니다.</p><div class="mission-banner"><strong>이번 에피소드의 질문</strong><p>조직별 평가 결과의 차이를 어떻게 설명할 수 있을까?</p></div><div class="learning-frame"><div class="step-nav" role="tablist" aria-label="학습 단계"><button type="button" role="tab" id="tab-1" aria-controls="stage-1" aria-selected="true">① 상황</button><button type="button" role="tab" id="tab-2" aria-controls="stage-2" aria-selected="false">② 미션</button><button type="button" role="tab" id="tab-3" aria-controls="stage-3" aria-selected="false">③ 개념</button><button type="button" role="tab" id="tab-4" aria-controls="stage-4" aria-selected="false">④ 실습</button><button type="button" role="tab" id="tab-5" aria-controls="stage-5" aria-selected="false">⑤ 해석</button><button type="button" role="tab" id="tab-6" aria-controls="stage-6" aria-selected="false">⑥ 보고</button><button type="button" role="tab" id="tab-7" aria-controls="stage-7" aria-selected="false">⑦ 완료</button></div><section role="tabpanel" aria-labelledby="tab-1" class="step-pane is-active" id="stage-1"><div class="eyebrow">STEP 1 / 7</div><h2>차이를 설명할 수 있는가?</h2><article class="dialogue"><img class="avatar-photo" src="../../assets/images/season01/na.png" alt="나준호"><div><div class="speaker">나준호 <span>HRBP 매니저</span></div><p>“현업 관리자마다 중요하게 생각하는 성과의 요소가 조금씩 다른 것 같습니다. 하지만 실제로 평가에 어떤 영향을 미쳤는지는 확인하지 못했습니다.”</p></div></article><article class="dialogue"><img class="avatar-photo" src="../../assets/images/season01/cham.png" alt="참지혜"><div><div class="speaker">참지혜 <span>CHRO</span></div><p>“직무와 직급이 다르면 결과도 다를 수 있습니다. 비교할 수 있는 조건부터 확인해 주세요.”</p></div></article><article class="dialogue"><img class="avatar-photo" src="../../assets/images/season01/jeong.png" alt="정하은"><div><div class="speaker">정하은 <span>HRIS 매니저</span></div><p>“2025년 완료자 자료를 분석하고, 별도의 공통 사례 평가 기록도 검토하겠습니다. 관찰한 차이와 그 원인에 대한 추정은 구분하겠습니다.”</p></div></article><p>EP01에서 평가의 분포를 확인했습니다. 이제 비교 조건을 살펴보고, 차이가 무엇을 의미하는지 판단할 차례입니다. 등장인물의 발언은 가상 상황이며 검증된 인터뷰 결과가 아닙니다.</p></section><section role="tabpanel" aria-labelledby="tab-2" class="step-pane " id="stage-2"><div class="eyebrow">STEP 2 / 7</div><h2 id="이번-미션-조직별-평가-차이-진단">이번 미션 · 조직별 평가 차이
+<div class="palab-story ep02-s2"><p class="crumb"><a href="index.html">Season 02</a> / EP02</p><div class="eyebrow">EP02 · EXPLORATION</div><h1>평가의 차이는 어디에서 오는가?</h1><p class="intro">비교의 조건을 이해하고, 평가 결과의 차이를 해석합니다.</p><div class="mission-banner"><strong>이번 에피소드의 질문</strong><p>조직별 평가 결과의 차이를 어떻게 설명할 수 있을까?</p></div><div class="learning-frame"><div class="step-nav" role="tablist" aria-label="학습 단계"><button type="button" role="tab" id="tab-1" aria-controls="stage-1" aria-selected="true">① 상황</button><button type="button" role="tab" id="tab-2" aria-controls="stage-2" aria-selected="false">② 미션</button><button type="button" role="tab" id="tab-3" aria-controls="stage-3" aria-selected="false">③ 개념</button><button type="button" role="tab" id="tab-4" aria-controls="stage-4" aria-selected="false">④ 실습</button><button type="button" role="tab" id="tab-5" aria-controls="stage-5" aria-selected="false">⑤ 해석</button><button type="button" role="tab" id="tab-6" aria-controls="stage-6" aria-selected="false">⑥ 보고</button><button type="button" role="tab" id="tab-7" aria-controls="stage-7" aria-selected="false">⑦ 완료</button></div><section role="tabpanel" aria-labelledby="tab-1" class="step-pane is-active" id="stage-1"><div class="eyebrow">STEP 1 / 7</div><h2>차이를 설명할 수 있는가?</h2><article class="dialogue"><img class="avatar-photo" src="../../assets/images/season01/na.png" alt="나준호"><div><div class="speaker">나준호 <span>HRBP 매니저</span></div><p>“현업 관리자마다 중요하게 생각하는 성과의 요소가 조금씩 다른 것 같습니다. 하지만 실제로 평가에 어떤 영향을 미쳤는지는 확인하지 못했습니다.”</p></div></article><article class="dialogue"><img class="avatar-photo" src="../../assets/images/season01/cham.png" alt="참지혜"><div><div class="speaker">참지혜 <span>CHRO</span></div><p>“직무와 직급이 다르면 결과도 다를 수 있습니다. 비교할 수 있는 조건부터 확인해 주세요.”</p></div></article><article class="dialogue"><img class="avatar-photo" src="../../assets/images/season01/jeong.png" alt="정하은"><div><div class="speaker">정하은 <span>HRIS 매니저</span></div><p>“2025년 완료자 자료를 분석하고, 별도의 공통 사례 평가 기록도 검토하겠습니다. 관찰한 차이와 그 원인에 대한 추정은 구분하겠습니다.”</p></div></article><p>EP01에서 평가의 분포를 확인했습니다. 이제 비교 조건을 살펴보고, 차이가 무엇을 의미하는지 판단할 차례입니다.</p></section><section role="tabpanel" aria-labelledby="tab-2" class="step-pane " id="stage-2"><div class="eyebrow">STEP 2 / 7</div><h2 id="이번-미션-조직별-평가-차이-진단">이번 미션 · 조직별 평가 차이
 진단</h2>
 <ul>
 <li>A. 2025년 완료자의 조직별 5등급 교차표와 상위등급 비율을
@@ -27,18 +29,25 @@ format:
 <p>산출물은 경영진에게 제출할 진단 메모입니다. 평가제도 매뉴얼 15쪽의
 등급과 조정 원칙을 참고하세요. 처음 배우는 개념이 있다면 개념 탭부터
 학습하세요. 여러 차례로 나누어 진행해도 좋습니다.</p>
-<a class="download" href="resources/performance-management-manual.pdf" target="_blank" rel="noopener">매뉴얼 열람 ↗</a></section><section role="tabpanel" aria-labelledby="tab-3" class="step-pane " id="stage-3"><div class="eyebrow">STEP 3 / 7</div><h2 id="개념의-다리-concept-bridge">개념의 다리 · Concept Bridge</h2><nav class="cb-toc" aria-label="개념 목차"><a href="#concept-1">01 · 비교의 출발점: 분모를
-먼저 확인하세요</a><a href="#concept-2">02 · 집단의 구성과 직접 표준화</a><a href="#concept-3">03 · 기술통계에서 추론통계로</a><a href="#concept-4">04 · 모집단, 표본, 모수와 통계량</a><a href="#concept-5">05 · 표본은 왜 달라지는가?</a><a href="#concept-6">06 · 가설검정: 무엇을
-기준으로 의심할까?</a><a href="#concept-7">07 · 독립성과 기대빈도: 비교
-기준 만들기</a><a href="#concept-8">08 · 카이제곱 통계량과 자유도</a><a href="#concept-9">09 · p값: 숫자가 얼마나 드문가?</a><a href="#concept-10">10 · 효과크기: 차이가 얼마나
-중요한가?</a><a href="#concept-11">11 · 평가자 간 일치율:
-같은 사례, 다른 판단</a></nav>
+<a class="download" href="resources/performance-management-manual.pdf" target="_blank" rel="noopener">매뉴얼 열람 ↗</a></section><section role="tabpanel" aria-labelledby="tab-3" class="step-pane " id="stage-3"><div class="eyebrow">STEP 3 / 7</div><h2 id="개념의-다리-concept-bridge">실습에 필요한 통계 개념</h2>
+<aside class="ep02-companion" aria-label="EP02 통계 심층 학습 교재">
+  <img class="ep02-companion-cover" src="resources/ep02/PALab_EP02_Statistics_Companion_cover.png" alt="EP02 통계 심층 학습 교재 표지" loading="lazy" width="96" height="136">
+  <div class="ep02-companion-copy">
+    <p class="ep02-companion-meta">선택 학습 자료 · 제1~6강 · 88쪽</p>
+    <h3>EP02 통계 심층 학습 교재</h3>
+    <p>이번 에피소드에서는 표준오차, 가설검정, 카이제곱 검정, p값 등 추론통계의 여러 개념을 다룹니다. 통계를 처음 접하거나 기초 통계만 학습한 분이라면 실습에 어려움을 느낄 수 있습니다. 이러한 분들을 위해 통계 개념의 의미와 원리부터 수식의 이해, 예제를 활용한 계산, 분석 결과의 해석까지 단계적으로 학습할 수 있는 교재를 마련했습니다.</p>
+  </div>
+  <div class="ep02-companion-actions">
+    <a class="ep02-companion-open" href="resources/ep02/PALab_EP02_Statistics_Companion_v1.2.pdf" target="_blank" rel="noopener">교재 PDF 열기</a>
+    <a class="ep02-companion-download" href="resources/ep02/PALab_EP02_Statistics_Companion_v1.2.pdf" download>PDF 다운로드</a>
+  </div>
+</aside>
+<nav class="cb-toc" aria-label="개념 목차"><a href="#concept-1">01 · 비율을 비교할 때 확인할 분모</a><a href="#concept-2">02 · 집단의 구성과 직접 표준화</a><a href="#concept-3">03 · 기술통계에서 추론통계로</a><a href="#concept-4">04 · 모집단, 표본, 모수와 통계량</a><a href="#concept-5">05 · 표본추출에 따라 결과가 달라지는 이유</a><a href="#concept-6">06 · 가설검정의 원리와 판단 기준</a><a href="#concept-7">07 · 독립성과 기대빈도의 의미</a><a href="#concept-8">08 · 카이제곱 통계량과 자유도</a><a href="#concept-9">09 · p값의 의미와 해석</a><a href="#concept-10">10 · 효과크기와 실무적 중요성</a><a href="#concept-11">11 · 평가자 간 일치율의 계산과 해석</a></nav>
 <p>미션을 해결하기 전에 필요한 지식을 차근차근 익힙니다. 이 장의 숫자는
 모두 설명을 위한 별도 가상 예제입니다. 미래리빙의 실습 정답은 해석
 탭에서만 확인합니다. 한 번에 모두 읽지 않아도 됩니다. A는 01, B는 02,
 C는 03~10, D는 11과 연결됩니다.</p>
-<h3 id="concept-1">01 · 비교의 출발점: 분모를
-먼저 확인하세요</h3>
+<h3 id="concept-1">01 · 비율을 비교할 때 확인할 분모</h3>
 <p>두 반에서 각각 10명이 시험에 합격했습니다. 두 반의 성적이 비슷하다고
 말할 수 있을까요? 한 반은 20명, 다른 반은 50명이라면 이야기가
 달라집니다. 합격자 수는 같지만 합격 비율은 50%와 20%입니다.
@@ -223,7 +232,7 @@ B2:C2, B5:C5에 놓으면 <code>=SUMPRODUCT(B2:C2,$B$5:$C$5)</code>로
 자동으로 해결되지는 않습니다. 독립 관측은 한 관측의 결과가 다른 관측의
 확률에 영향을 주지 않는다는 모형상의 조건입니다. 이는 뒤에서 배우는 두
 범주 변수의 독립성과 다른 개념입니다.</p>
-<h3 id="concept-5">05 · 표본은 왜 달라지는가?</h3>
+<h3 id="concept-5">05 · 표본추출에 따라 결과가 달라지는 이유</h3>
 <p>상자에 140, 150, 160이라고 적힌 카드 세 장이 있습니다. 두 장을
 복원추출하면 140과 140을 뽑을 수도, 140과 160을 뽑을 수도 있습니다. 각각
 평균은 140과 150입니다. 똑같은 상자에서 뽑아도 결과가 달라지는 현상을
@@ -304,8 +313,7 @@ p를 모르면 목적에 따라 추정값을 사용합니다. 비복원추출에
 독립 추출에서 평균의 표준오차는 절반이 됩니다.
 </p>
 </details>
-<h3 id="concept-6">06 · 가설검정: 무엇을
-기준으로 의심할까?</h3>
+<h3 id="concept-6">06 · 가설검정의 원리와 판단 기준</h3>
 <p>동전이 공정한지 알아보기 위해 10번 던졌는데 앞면이 6번 나왔습니다.
 공정하지 않다고 단정할 수 있을까요? 공정한 동전도 매번 정확히 다섯 번
 앞면이 나오지는 않습니다. 먼저 공정하다고 가정한 뒤, 그 가정 아래에서
@@ -347,8 +355,7 @@ p를 모르면 목적에 따라 추정값을 사용합니다. 비복원추출에
 </table>
 <p>기각하지 못했다는 것은 같다는 증명이 아닙니다. 차이를 알아낼 만큼
 정보가 충분하지 않을 수도 있습니다.</p>
-<h3 id="concept-7">07 · 독립성과 기대빈도: 비교
-기준 만들기</h3>
+<h3 id="concept-7">07 · 독립성과 기대빈도의 의미</h3>
 <p>이제 별도 교육용 조사에서 두 조직의 직원 각각 100명을 독립적으로
 무작위 추출했다고 가정합니다. 추론 대상은 각 조직의 모집단이며, 각
 직원은 한 번만 관찰합니다. 표본에서 다음 결과를 얻었습니다.</p>
@@ -506,7 +513,7 @@ x로 정하면 A 기타는 100−x, B 상위는 50−x, B 기타는 50+x로 자�
 모든 기대빈도 5 이상을 보수적 기준으로 사용합니다. 작은 2×2 표에서는
 Fisher 정확검정 등 다른 방법을 검토합니다. 반복 평가와 평가자 군집
 자료에는 단순 독립 검정을 그대로 적용하지 않습니다.</p>
-<h3 id="concept-9">09 · p값: 숫자가 얼마나 드문가?</h3>
+<h3 id="concept-9">09 · p값의 의미와 해석</h3>
 <p>카이제곱 통계량 2.6667을 얻었습니다. 이 값은 독립성 가정 아래에서
 흔히 나올 수 있을까요? 같은 설계로 표본을 반복 추출하고 매번 통계량을
 계산한다고 생각해 보세요. 대부분의 결과가 작은 값에 모여 있더라도 때때로
@@ -539,8 +546,7 @@ p=0.10이면 독립일 확률이 90%인가요?
 아닙니다. p값은 귀무가설 아래 통계량의 꼬리 확률입니다.
 </p>
 </details>
-<h3 id="concept-10">10 · 효과크기: 차이가 얼마나
-중요한가?</h3>
+<h3 id="concept-10">10 · 효과크기와 실무적 중요성</h3>
 <p>표본이 커지면 작은 차이도 통계적으로 드물게 나타날 수 있습니다.
 그렇다고 작은 차이가 반드시 중요한 인사 문제가 되는 것은 아닙니다.
 효과크기(Effect Size)는 관계나 차이의 규모를 표현하는 지표입니다.
@@ -564,8 +570,7 @@ p=0.10이면 독립일 확률이 90%인가요?
 표본이 아니므로 허용되지 않습니다. 실제 중요성은 영향을 받는 직원 수,
 보상·승진의 결과, 비용과 위험을 고려해 판단합니다. 보편적인 V 합격
 기준은 없습니다.</p>
-<h3 id="concept-11">11 · 평가자 간 일치율:
-같은 사례, 다른 판단</h3>
+<h3 id="concept-11">11 · 평가자 간 일치율의 계산과 해석</h3>
 <p>세 명의 평가자가 같은 사례에 A, A, B를 부여했습니다. 평가자 두 명을
 한 쌍으로 비교하면 세 쌍 중 한 쌍만 정확히 일치합니다. 일치율(Exact
 Agreement)은 1/3=33.33%입니다.</p>
@@ -1365,5 +1370,21 @@ p값을 적용하지 않습니다.</p>
 방법입니다.</p>
 <p>다음 에피소드에서는 평가 결과와 독립적인 성과 근거의 관계를
 탐구합니다. 아직 개발 중입니다.</p>
-<div class="checklist"><label><input type="checkbox">조건부 비율의 분모를 설명할 수 있다.</label><label><input type="checkbox">직접 표준화의 의미를 설명할 수 있다.</label><label><input type="checkbox">기대빈도와 p값을 자신의 말로 설명할 수 있다.</label><label><input type="checkbox">일치율과 정확성의 차이를 설명할 수 있다.</label><label><input type="checkbox">경영진 보고문을 작성했다.</label></div><p><a href="index.html">시즌 소개로 돌아가기 →</a></p></section><div class="step-actions"><button class="action secondary" id="prev">이전 단계</button><button class="action" id="next">다음 단계</button></div></div><p class="footer-hint">미래리빙과 모든 데이터는 학습용 가상 설정입니다.</p></div><style>.ep02-s2 .ep02-expert{background:#fff;color:#243449;border:1px solid #dce7f1;border-radius:12px;padding:clamp(12px,3vw,28px);margin:24px 0;min-width:0}.ep02-s2 .ep02-expert h4,.ep02-s2 #mentor h4{font-size:1.05rem;font-weight:700;margin:24px 0 10px}.ep02-s2 [hidden]{display:none!important}.ep02-s2 .step-nav{grid-template-columns:repeat(7,minmax(0,1fr))}.ep02-s2 .step-nav button{min-height:44px}.ep02-s2 .step-pane{min-width:0;overflow-wrap:anywhere}.ep02-s2 .step-pane h3{font-size:1.2rem;margin:40px 0 16px;border-top:1px solid #dce7f1;padding-top:20px}.ep02-s2 .step-pane p{margin:12px 0;line-height:1.85}.ep02-s2 .table-scroll{overflow-x:auto;max-width:100%}.ep02-s2 .cb-figure{margin:24px auto;max-width:650px;border:1px solid #dce7f1;border-radius:12px;padding:12px}.ep02-s2 .cb-figure img{width:100%;height:auto;display:block}.ep02-s2 figcaption{font-size:.85rem;color:#526b82;line-height:1.6;margin-top:10px}.ep02-s2 .cb-toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:20px 0}.ep02-s2 .cb-toc a{padding:10px;background:#eef4f9;border-radius:6px;min-height:44px}.ep02-s2 math[display=block]{display:block math;max-width:100%;width:max-content;margin:0 auto;overflow-x:auto;padding:14px 0;text-align:center}.ep02-s2 code{white-space:pre-wrap;overflow-wrap:anywhere}.ep02-s2 textarea{width:100%;padding:12px;border:1px solid #aabfd1;border-radius:8px;font:inherit}.ep02-s2 .data-table th,.ep02-s2 .data-table td{white-space:nowrap}.ep02-s2 .step-actions button{min-height:44px}@media(max-width:680px){.ep02-s2{padding:16px 12px 50px}.ep02-s2 .step-nav{grid-template-columns:repeat(4,minmax(0,1fr))}.ep02-s2 .step-nav button{font-size:13px}.ep02-s2 .step-pane{padding:14px}.ep02-s2 .cb-toc{grid-template-columns:1fr}.ep02-s2 .cb-figure{padding:5px}.ep02-s2 .step-pane p{font-size:16px}.ep02-s2 .step-pane h2{font-size:22px}}</style><script>(()=>{const r=document.querySelector('.ep02-s2'),tabs=[...r.querySelectorAll('[role=tab]')],panes=[...r.querySelectorAll('[role=tabpanel]')];let i=0;const prev=r.querySelector('#prev'),next=r.querySelector('#next');function show(n,focus=false){i=Math.max(0,Math.min(6,n));tabs.forEach((t,j)=>{t.setAttribute('aria-selected',j===i);t.tabIndex=j===i?0:-1;panes[j].classList.toggle('is-active',j===i);panes[j].hidden=j!==i});prev.disabled=i===0;next.disabled=i===6;if(focus){tabs[i].focus();r.querySelector('.step-nav').scrollIntoView({block:'start'})}}tabs.forEach((t,j)=>{t.onclick=()=>show(j,true);t.onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();show(e.key==='Home'?0:e.key==='End'?6:(j+(e.key==='ArrowRight'?1:6))%7,true)}}});prev.onclick=()=>show(i-1,true);next.onclick=()=>show(i+1,true);const report=r.querySelector('#ep02-report'),submit=r.querySelector('#submit-report');report.oninput=()=>{r.querySelector('#ep02-count').textContent=report.value.length+'자 · 서버에 전송되지 않습니다.';submit.disabled=!report.value.trim()};submit.onclick=()=>{r.querySelector('#mentor').hidden=false};r.querySelector('#copy-report').onclick=async()=>{const t=r.querySelector('#ep02-report'),s=r.querySelector('#copy-status');try{await navigator.clipboard.writeText(t.value);s.textContent='복사했습니다.'}catch{t.select();s.textContent='텍스트를 선택했습니다. Ctrl+C로 복사하세요.'}};show(0)})();</script>
+<div class="checklist"><label><input type="checkbox">조건부 비율의 분모를 설명할 수 있다.</label><label><input type="checkbox">직접 표준화의 의미를 설명할 수 있다.</label><label><input type="checkbox">기대빈도와 p값을 자신의 말로 설명할 수 있다.</label><label><input type="checkbox">일치율과 정확성의 차이를 설명할 수 있다.</label><label><input type="checkbox">경영진 보고문을 작성했다.</label></div><p><a href="index.html">시즌 소개로 돌아가기 →</a></p></section><div class="step-actions"><button class="action secondary" id="prev">이전 단계</button><button class="action" id="next">다음 단계</button></div></div><p class="footer-hint">미래리빙과 모든 데이터는 학습용 가상 설정입니다.</p></div><style>.ep02-s2 .ep02-expert{background:#fff;color:#243449;border:1px solid #dce7f1;border-radius:12px;padding:clamp(12px,3vw,28px);margin:24px 0;min-width:0}.ep02-s2 .ep02-expert h4,.ep02-s2 #mentor h4{font-size:1.05rem;font-weight:700;margin:24px 0 10px}.ep02-s2 [hidden]{display:none!important}.ep02-s2 .step-nav{grid-template-columns:repeat(7,minmax(0,1fr))}.ep02-s2 .step-nav button{min-height:44px}.ep02-s2 .step-pane{min-width:0;overflow-wrap:anywhere}.ep02-s2 .step-pane h3{font-size:1.2rem;margin:40px 0 16px;border-top:1px solid #dce7f1;padding-top:20px}.ep02-s2 .step-pane p{margin:12px 0;line-height:1.85}.ep02-s2 .table-scroll{overflow-x:auto;max-width:100%}.ep02-s2 .cb-figure{margin:24px auto;max-width:650px;border:1px solid #dce7f1;border-radius:12px;padding:12px}.ep02-s2 .cb-figure img{width:100%;height:auto;display:block}.ep02-s2 figcaption{font-size:.85rem;color:#526b82;line-height:1.6;margin-top:10px}.ep02-s2 .cb-toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:20px 0}.ep02-s2 .cb-toc a{padding:10px;background:#eef4f9;border-radius:6px;min-height:44px}.ep02-s2 math[display=block]{display:block math;max-width:100%;width:max-content;margin:0 auto;overflow-x:auto;padding:14px 0;text-align:center}.ep02-s2 code{white-space:pre-wrap;overflow-wrap:anywhere}.ep02-s2 textarea{width:100%;padding:12px;border:1px solid #aabfd1;border-radius:8px;font:inherit}.ep02-s2 .data-table th,.ep02-s2 .data-table td{white-space:nowrap}.ep02-s2 .step-actions button{min-height:44px}@media(max-width:680px){.ep02-s2{padding:16px 12px 50px}.ep02-s2 .step-nav{grid-template-columns:repeat(4,minmax(0,1fr))}.ep02-s2 .step-nav button{font-size:13px}.ep02-s2 .step-pane{padding:14px}.ep02-s2 .cb-toc{grid-template-columns:1fr}.ep02-s2 .cb-figure{padding:5px}.ep02-s2 .step-pane p{font-size:16px}.ep02-s2 .step-pane h2{font-size:22px}}
+/* EP02 optional statistics companion */
+.ep02-s2 .ep02-companion{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:20px;row-gap:10px;align-items:start;padding:20px;margin:18px 0 22px;border:1px solid #dce7f1;border-radius:12px;background:#f5f8fb;color:#243449;min-width:0;box-sizing:border-box}
+.ep02-s2 .ep02-companion-cover{grid-row:1 / 3;display:block;width:100%;max-width:96px;height:auto;border:1px solid #dce7f1;border-radius:4px;box-sizing:border-box}
+.ep02-s2 .ep02-companion-copy{min-width:0}
+.ep02-s2 .ep02-companion-copy h3{margin:3px 0 6px;padding:0;border:0;font-size:1.13rem;line-height:1.45;color:#183b57}
+.ep02-s2 .ep02-companion-copy p{margin:0;font-size:1rem;line-height:1.7;color:#354b60}
+.ep02-s2 .ep02-companion-copy .ep02-companion-meta{font-size:.82rem;line-height:1.6;color:#526b82}
+.ep02-s2 .ep02-companion-actions{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.ep02-s2 .ep02-companion-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;box-sizing:border-box;border:1px solid #214e70;border-radius:7px;font-size:.95rem;font-weight:600;text-decoration:none;max-width:100%;text-align:center;line-height:1.4}
+.ep02-s2 .ep02-companion-open{background:#214e70;color:#fff}
+.ep02-s2 .ep02-companion-download{background:#fff;color:#214e70}
+.ep02-s2 .ep02-companion-open:hover,.ep02-s2 .ep02-companion-open:focus-visible{background:#153957;color:#fff}
+.ep02-s2 .ep02-companion-download:hover,.ep02-s2 .ep02-companion-download:focus-visible{background:#e6eff6;color:#153957}
+.ep02-s2 .ep02-companion-actions a:focus-visible{outline:2px solid #238c91;outline-offset:3px}
+@media(max-width:680px){.ep02-s2 .ep02-companion{grid-template-columns:64px minmax(0,1fr);padding:12px;column-gap:12px;row-gap:12px}.ep02-s2 .ep02-companion-cover{grid-row:1}.ep02-s2 .ep02-companion-actions{grid-column:1/-1}.ep02-s2 .ep02-companion-actions a{flex:1 1 120px}.ep02-s2 .ep02-companion-copy h3{font-size:1.05rem}.ep02-s2 .ep02-companion-copy p{font-size:1rem}}
+</style><script>(()=>{const r=document.querySelector('.ep02-s2'),tabs=[...r.querySelectorAll('[role=tab]')],panes=[...r.querySelectorAll('[role=tabpanel]')];let i=0;const prev=r.querySelector('#prev'),next=r.querySelector('#next');function show(n,focus=false){i=Math.max(0,Math.min(6,n));tabs.forEach((t,j)=>{t.setAttribute('aria-selected',j===i);t.tabIndex=j===i?0:-1;panes[j].classList.toggle('is-active',j===i);panes[j].hidden=j!==i});prev.disabled=i===0;next.disabled=i===6;if(focus){tabs[i].focus();r.querySelector('.step-nav').scrollIntoView({block:'start'})}}tabs.forEach((t,j)=>{t.onclick=()=>show(j,true);t.onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();show(e.key==='Home'?0:e.key==='End'?6:(j+(e.key==='ArrowRight'?1:6))%7,true)}}});prev.onclick=()=>show(i-1,true);next.onclick=()=>show(i+1,true);const report=r.querySelector('#ep02-report'),submit=r.querySelector('#submit-report');report.oninput=()=>{r.querySelector('#ep02-count').textContent=report.value.length+'자 · 서버에 전송되지 않습니다.';submit.disabled=!report.value.trim()};submit.onclick=()=>{r.querySelector('#mentor').hidden=false};r.querySelector('#copy-report').onclick=async()=>{const t=r.querySelector('#ep02-report'),s=r.querySelector('#copy-status');try{await navigator.clipboard.writeText(t.value);s.textContent='복사했습니다.'}catch{t.select();s.textContent='텍스트를 선택했습니다. Ctrl+C로 복사하세요.'}};show(0)})();</script>
 ```
