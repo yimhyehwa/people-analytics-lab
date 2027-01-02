@@ -1,0 +1,1779 @@
+---
+title: "EP03 | 평가등급은 성과를 말해주는가?"
+title-block-style: none
+page-layout: full
+resources:
+  - resources/data/ep03*.csv
+  - resources/ep03/*.svg
+format:
+  html:
+    css: "../../styles/palab-story.css"
+---
+
+```{=html}
+<div class="palab-story ep03-s2">
+<p class="crumb"><a href="index.html">Season 02</a> / EP03</p>
+<div class="eyebrow">EP03 · ANALYSIS</div><h1>평가등급은 성과를 말해주는가?</h1>
+<p class="intro">평가 결과와 독립적인 성과 근거의 관계를 분석하고, 측정의 타당성을 검토합니다.</p>
+<div class="mission-banner"><strong>이번 에피소드의 질문</strong><p>높은 평가등급을 받은 직원은 별도의 성과지표에서도 좋은 결과를 보일까요?</p></div>
+<div class="learning-frame">
+<div class="step-nav" role="tablist" aria-label="학습 단계"><button type="button" role="tab" id="tab-1" aria-controls="stage-1" aria-selected="true" tabindex="0">① 상황</button><button type="button" role="tab" id="tab-2" aria-controls="stage-2" aria-selected="false" tabindex="-1">② 미션</button><button type="button" role="tab" id="tab-3" aria-controls="stage-3" aria-selected="false" tabindex="-1">③ 개념</button><button type="button" role="tab" id="tab-4" aria-controls="stage-4" aria-selected="false" tabindex="-1">④ 실습</button><button type="button" role="tab" id="tab-5" aria-controls="stage-5" aria-selected="false" tabindex="-1">⑤ 해석</button><button type="button" role="tab" id="tab-6" aria-controls="stage-6" aria-selected="false" tabindex="-1">⑥ 보고</button><button type="button" role="tab" id="tab-7" aria-controls="stage-7" aria-selected="false" tabindex="-1">⑦ 완료</button></div>
+<section role="tabpanel" aria-labelledby="tab-1" class="step-pane is-active" id="stage-1"><div class="eyebrow">STEP 1 / 7</div><h2>높은 등급은 좋은 성과를 뜻할까요?</h2>
+<p>조직별 평가 결과의 차이와 평가자 간 판정의 일치 정도를 분석한 정하은은, 평가 결과가 실제 업무 성과를 얼마나 반영하는지 검토하기 위해 다음 회의를 준비했습니다.</p><article class="dialogue"><img class="avatar-photo" src="../../assets/images/season01/wang.png" alt="왕성훈"><div><div class="speaker">왕성훈 <span>CEO</span></div><p class="dialogue-lines">“평가 결과의 차이가 실제 성과와 관련되어 있는지 궁금합니다. 평가등급을 보상과 승진의 근거로 활용하기 전에 그 관계를 확인했으면 합니다.”</p></div></article><article class="dialogue"><img class="avatar-photo" src="../../assets/images/season01/cham.png" alt="참지혜"><div><div class="speaker">참지혜 <span>CHRO</span></div><p class="dialogue-lines">“평가에 사용한 목표 달성점수만 다시 비교하면 산식이 어떻게 작동하는지는 확인할 수 있지만, 그 등급이 성과를 잘 반영하는지는 알기 어렵습니다. 별도의 성과 근거를 검토해 봅시다.”</p></div></article><article class="dialogue"><img class="avatar-photo" src="../../assets/images/season01/na.png" alt="나준호"><div><div class="speaker">나준호 <span>HRBP 매니저</span></div><p class="dialogue-lines">“고객상담 직무에서는 평가 산식에 넣지 않은 업무품질 감사 기록이 있습니다. 다만 감사가 모든 업무를 측정하지는 않고, 일부 직원의 감사 기록도 없습니다.”</p></div></article><article class="dialogue"><img class="avatar-photo" src="../../assets/images/season01/jeong.png" alt="정하은"><div><div class="speaker">정하은 <span>HRIS 매니저</span></div><p class="dialogue-lines">“같은 직무와 기간의 평가·감사 기록을 연결해 두 값이 어떤 관계를 보이는지 확인하겠습니다. 결과가 서로 다른 직원은 평가 근거와 감사 기준을 추가로 검토하겠습니다.”</p></div></article><div class="mission-banner"><strong>이번 에피소드의 핵심 질문</strong><p>평가 결과와 독립적인 성과 근거는 어느 정도 부합하며, 그 결과는 평가제도의 타당성을 판단하는 데 어떤 의미가 있을까요?</p></div>
+</section><section role="tabpanel" aria-labelledby="tab-2" class="step-pane" id="stage-2" hidden><div class="eyebrow">STEP 2 / 7</div><h2>이번 미션 · 평가 결과의 타당성 검토</h2>
+<p>2025년 고객상담 직무의 평가 기록과 별도로 수집한 업무품질 감사 자료를 분석해 경영진에게 보고합니다. 비교 가능한 대상 안에서 두 수치형 점수와 평가등급의 관계를 나누어 살펴봅니다.</p>
+<div class="mission-card-grid">
+<article class="mission-card"><strong>미션 A · 비교 대상 확인</strong><p>평가 완료자 중 감사 기록을 확인할 수 있는 직원을 구분하고, 누락률과 분석 대상을 확인합니다.</p></article>
+<article class="mission-card"><strong>미션 B · Pearson 상관관계</strong><p>최종 종합점수와 감사점수 사이의 양적 관계를 계산하고 산점도로 확인합니다.</p></article>
+<article class="mission-card"><strong>미션 C · Spearman 순위상관</strong><p>서열형 평가등급과 감사점수의 순위 관계를 계산합니다. 동점인 값의 순위를 처리합니다.</p></article>
+<article class="mission-card"><strong>미션 D · 등급별 분포와 사례 검토</strong><p>등급별 감사점수 분포를 비교하고 평가 결과와 감사점수가 서로 다른 사례에서 추가로 확인할 정보를 제안합니다.</p></article>
+</div><p><strong>최종 산출물:</strong> 평가 결과와 독립 성과 근거의 관계를 정리한 경영진 보고문. 감사 자료 한 가지를 근거로 평가제도 전체나 개인의 평가 결과를 단정하지 않습니다.</p><a class="download" href="resources/performance-management-manual.pdf" target="_blank" rel="noopener">평가제도 매뉴얼 열람 ↗</a>
+</section><section role="tabpanel" aria-labelledby="tab-3" class="step-pane" id="stage-3" hidden><div class="eyebrow">STEP 3 / 7</div><h2>실습에 필요한 통계 개념</h2>
+<p>이번 에피소드에서는 성과평가 결과와 별도로 측정한 업무품질 사이에 어떤 관계가 있는지 분석합니다. 두 변수의 관계를 숫자로 나타내는 공분산, Pearson 상관계수, Spearman 순위상관계수를 처음 접한다면 낯설게 느껴질 수 있습니다. 각 개념의 의미부터 작은 예제를 활용한 계산 과정, Excel에서 값을 구하는 방법, 분석 결과의 해석까지 차례로 살펴봅니다. 이곳의 예제는 개념을 익히기 위한 교육용 자료이며, 미래리빙의 미션 정답과는 구분됩니다.</p>
+<p>평균, 편차, 표준편차가 낯설다면 <a href="ep02.html">EP02의 개념 탭과 통계 심층 학습 교재</a>를 먼저 읽어 보아도 좋습니다. 미션 A는 01·06, 미션 B는 02~04·06, 미션 C는 05·06, 미션 D는 07과 연결됩니다. 08에서는 모든 미션의 결과를 어떻게 해석하고 보고할지 살펴봅니다.</p>
+<nav class="cb-toc" aria-label="개념 목차">
+<a href="#concept-1">01 · 평가의 타당성과 독립적인 성과 근거</a> <a href="#concept-2">02 · 산점도와 두 변수의 관계</a> <a href="#concept-3">03 · 편차와 공분산의 계산</a> <a href="#concept-4">04 · Pearson 상관계수의 의미</a> <a href="#concept-5">05 · Spearman 순위상관과 동점 처리</a> <a href="#concept-6">06 · 비교 대상과 결측값 처리</a> <a href="#concept-7">07 · 등급별 분포와 추가 검토 사례</a> <a href="#concept-8">08 · 분석 결과의 해석과 한계</a>
+</nav>
+<h3 id="concept-1">01 · 평가의 타당성과 독립적인 성과 근거</h3>
+<p>한 직원이 A등급을 받았습니다. 우리는 그 직원이 좋은 성과를 냈다고 판단할 수 있을까요? 평가등급은 실제 업무에서 일어난 모든 일을 그대로 보여주는 숫자가 아닙니다. 회사가 중요하다고 정한 성과와 행동을 일정한 기준에 따라 평가한 결과입니다. 예를 들어 고객상담 직무에서 처리한 문의 건수는 측정하지만 상담의 정확성과 고객의 문제 해결 여부는 측정하지 않는다면, 처리 건수가 많은 직원이 높은 등급을 받더라도 상담의 품질까지 높다고 판단하기는 어렵습니다.</p>
+<p>이처럼 평가 결과를 어떤 의미로 해석하거나 특정한 목적으로 활용하는 것이 충분한 근거에 의해 뒷받침되는 정도를 <strong>타당도(Validity)</strong>라고 합니다. 성과평가의 경우 직무에서 요구하는 성과와 행동을 적절하게 측정했는지, 평가 기준이 제대로 적용되는지, 다른 성과 자료와 평가 결과가 어느 정도 부합하는지를 종합적으로 검토해야 합니다.</p>
+<p><strong>신뢰도(Reliability)</strong>는 같은 대상을 같은 조건에서 다시 측정하거나 여러 평가자가 같은 사례를 평가했을 때 결과가 얼마나 일관되는지에 관한 개념입니다. 가령 체온계가 실제 체온보다 항상 2도 높게 표시한다면 측정값은 일관되지만 실제 체온을 정확하게 반영하지 못합니다. 성과평가도 마찬가지입니다. 두 평가자가 같은 직원에게 일관되게 높은 등급을 주더라도 중요한 업무성과를 모두 빠뜨렸다면 평가의 타당성을 충분히 뒷받침할 수 없습니다.</p>
+<h4 id="왜-새로운-성과-자료가-필요한가요">왜 새로운 성과 자료가 필요한가요?</h4>
+<p>미래리빙은 성과(WHAT)와 행동(HOW) 점수에 각각 70%와 30%의 가중치를 적용해 최종 종합점수를 계산합니다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>0.7</mn><mi>W</mi><mo>+</mo><mn>0.3</mn><mi>H</mi></mrow><annotation encoding="application/x-tex">
+T=0.7W+0.3H
+</annotation></semantics></math></p>
+<p>T는 최종 종합점수, W는 성과(WHAT) 점수, H는 행동(HOW) 점수입니다. 행동점수가 모두 80점인 두 직원의 성과점수가 각각 70점과 90점이라면 다음과 같이 최종 종합점수가 산출됩니다.</p>
+<div class="table-scroll" role="region" aria-label="학습 자료 표" tabindex="0"><table class="data-table" style="--table-min-width:17.5rem">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 22%">
+<col style="width: 22%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">직원</th>
+<th scope="col">WHAT</th>
+<th scope="col">HOW</th>
+<th scope="col">최종 종합점수</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>가</td>
+<td class="num">70</td>
+<td class="num">80</td>
+<td class="num">73</td>
+</tr>
+<tr class="even">
+<td>나</td>
+<td class="num">90</td>
+<td class="num">80</td>
+<td class="num">87</td>
+</tr>
+</tbody>
+</table></div>
+<p>성과점수가 20점 차이 나면 행동점수가 같을 때 최종 종합점수는 14점(20×0.7) 차이 납니다. 이는 이미 산식에서 정해진 결과입니다. 성과점수와 최종 종합점수의 관계를 분석하는 것만으로 실제 업무성과와 평가가 부합하는지 확인하기 어려운 이유입니다.</p>
+<p>이번 EP03에서는 최종 종합점수를 계산할 때 직접 사용하지 않은 별도의 업무품질 감사점수를 비교 기준으로 삼습니다. 가령 상담 기록을 별도로 검토한 결과와 성과평가 결과의 관계를 살펴보는 것입니다. 기존 평가 자료에 없는 새로운 판단 근거를 확보한다는 점에 의미가 있습니다. 다만 감사점수도 상담 품질의 모든 측면이나 업무성과 전체를 측정하는 것은 아닙니다.</p>
+<div class="table-scroll" role="region" aria-label="학습 자료 표" tabindex="0"><table class="data-table">
+<colgroup>
+<col style="width: 34%">
+<col style="width: 66%">
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">확인할 사항</th>
+<th scope="col">분석에서 중요한 이유</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>평가 산식 포함 여부</td>
+<td>이미 점수 계산에 사용한 값과 별도 자료를 구분합니다.</td>
+</tr>
+<tr class="even">
+<td>직무와 측정 기간</td>
+<td>서로 비교할 수 있는 대상인지 확인합니다.</td>
+</tr>
+<tr class="odd">
+<td>측정 범위와 기준</td>
+<td>감사점수가 측정하는 업무성과의 범위를 확인합니다.</td>
+</tr>
+<tr class="even">
+<td>감사 기록이 있는 대상</td>
+<td>기록이 없는 사람이 분석에서 제외될 때 발생할 수 있는 편향을 검토합니다.</td>
+</tr>
+</tbody>
+</table></div>
+<p>이 에피소드에서 <strong>독립적인 성과 근거</strong>라는 말은 평가 산식에 직접 포함되지 않은 별도의 측정 자료라는 뜻입니다. 두 점수가 서로 아무런 통계적 관계가 없다는 의미가 아닙니다. 오히려 그 관계를 확인하는 것이 이번 분석의 목적입니다. 감사 자료의 구체적인 측정 문항과 직원 선정 방식은 제공되지 않았으므로 결과를 해석할 때 이 한계를 고려합니다.</p>
+<details>
+<summary>
+이해도 점검 · 동일한 평가 기준을 사용하면 타당성이 확보될까요?
+</summary>
+<p>
+반드시 그렇지는 않습니다. 같은 기준으로 일관되게 평가하더라도 그 기준이 직무의 중요한 성과를 측정하지 못할 수 있습니다. 일관성은 신뢰도에 관한 근거이며, 무엇을 측정하고 결과를 어떻게 활용하는지가 적절한지 별도로 검토해야 합니다.
+</p>
+</details>
+<h3 id="concept-2">02 · 산점도와 두 변수의 관계</h3>
+<p>직원들의 평가점수와 별도 업무품질 점수가 함께 높아지거나 낮아지는 경향이 있는지 알아보겠습니다. 먼저 그림으로 두 점수의 관계를 살펴봅니다.</p>
+<p>직원별 평가점수를 가로축(X)에, 업무품질 점수를 세로축(Y)에 놓습니다. 예를 들어 평가점수 70점, 업무품질 점수 80점을 받은 한 직원을 좌표 (70, 80)에 점으로 표시합니다. 두 점수는 반드시 같은 직원의 값이어야 합니다. 5명의 점수 쌍이 있다면 총 5개의 점을 표시합니다. 이처럼 두 수치형 변수의 관측값을 좌표에 점으로 나타낸 그림을 <strong>산점도(Scatter Plot)</strong>라고 합니다.</p>
+<p>아래 네 그림에는 설명을 위해 만든 다섯 개의 관측쌍을 각각 표시했습니다. 점의 위치와 모양을 살펴보세요. X를 크게 만드는 실험을 한 것이 아니라, X가 큰 관측대상에서 Y가 어떤 값을 갖는지 비교하는 그림입니다.</p>
+<div class="plot-grid">
+<figure class="cb-figure">
+<img src="resources/ep03/positive.svg" alt="가로 값이 커질수록 세로 값이 대체로 커지는 산점도" loading="lazy">
+<figcaption>
+양의 선형 관계: X가 큰 사람은 Y도 큰 경향을 보입니다.
+</figcaption>
+</figure>
+<figure class="cb-figure">
+<img src="resources/ep03/negative.svg" alt="가로 값이 커질수록 세로 값이 대체로 작아지는 산점도" loading="lazy">
+<figcaption>
+음의 선형 관계: X가 큰 사람은 Y가 작은 경향을 보입니다.
+</figcaption>
+</figure>
+<figure class="cb-figure">
+<img src="resources/ep03/weak.svg" alt="일관된 직선 방향이 없는 다섯 점의 산점도" loading="lazy">
+<figcaption>
+선형 관계가 약한 예: X가 커져도 Y의 일정한 변화 방향을 찾기 어렵습니다.
+</figcaption>
+</figure>
+<figure class="cb-figure">
+<img src="resources/ep03/nonlinear.svg" alt="가운데에서 낮고 양끝에서 높은 U자형 산점도" loading="lazy">
+<figcaption>
+곡선 관계: X가 중간인 곳에서 Y가 낮고 양끝에서 높습니다.
+</figcaption>
+</figure>
+</div>
+<p>여기서 <strong>선형 관계(Linear Relationship)</strong>는 점들의 관계를 직선으로 어느 정도 설명할 수 있다는 뜻입니다. 모든 점이 반드시 직선 위에 놓일 필요는 없습니다. 일정한 방향의 직선에 가까이 모일수록 선형 관계가 뚜렷합니다. 반면 마지막 그림처럼 U자형 관계에서는 X가 커짐에 따라 Y가 낮아졌다가 다시 높아집니다. 서로 관련되어 있지만 하나의 직선으로는 잘 설명할 수 없습니다.</p>
+<p>산점도를 먼저 그리는 이유도 여기에 있습니다. 관계의 형태는 물론 대부분의 자료와 멀리 떨어진 관측값, 0점 또는 100점과 같은 경계에 집중된 관측값도 살펴볼 수 있습니다. 하나의 관측값이 멀리 떨어져 있으면 상관계수에 큰 영향을 줄 수 있으므로 먼저 기록 오류인지, 실제 사례인지 확인해야 합니다. 단순히 상관계수를 높이기 위해 관측값을 빼서는 안 됩니다.</p>
+<details>
+<summary>
+이해도 점검 · 산점도가 U자형이면 두 변수에 관계가 없는 것일까요?
+</summary>
+<p>
+아닙니다. X의 값에 따라 Y가 일정한 곡선 형태로 달라집니다. 양의 방향과 음의 방향이 상쇄돼 Pearson 상관계수가 0이 될 수도 있지만, 이는 선형 관계가 없다는 뜻이지 모든 형태의 관계가 없다는 뜻이 아닙니다.
+</p>
+</details>
+<h3 id="concept-3">03 · 편차와 공분산의 계산</h3>
+<p>산점도를 보면 두 점수가 어떤 관계에 있는지 짐작할 수 있습니다. 그 관계를 숫자로 나타내려면 어떻게 해야 할까요?</p>
+<p>두 값이 함께 높은지 낮은지 판단하려면 먼저 각각의 기준이 필요합니다. X는 X의 평균과, Y는 Y의 평균과 비교해 봅시다. 관측값에서 그 변수의 평균을 뺀 값을 <strong>편차(Deviation)</strong>라고 합니다. 평균보다 높으면 양수, 평균보다 낮으면 음수, 평균과 같으면 0입니다.</p>
+<h4 id="각각의-평균과-편차를-구합니다">1. 각각의 평균과 편차를 구합니다</h4>
+<p>다음 다섯 쌍의 X와 Y를 활용합니다. X의 합계와 Y의 합계는 각각 15입니다. 두 값의 평균은 모두 15÷5=3입니다.</p>
+<div class="table-scroll" role="region" aria-label="학습 자료 표" tabindex="0"><table class="data-table" style="--table-min-width:22.8125rem">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 19%">
+<col style="width: 19%">
+<col style="width: 22%">
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">사례</th>
+<th scope="col">X</th>
+<th scope="col">Y</th>
+<th scope="col">X 편차</th>
+<th scope="col">Y 편차</th>
+<th scope="col">편차의 곱</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>가</td>
+<td class="num">1</td>
+<td class="num">2</td>
+<td class="num">−2</td>
+<td class="num">−1</td>
+<td class="num">2</td>
+</tr>
+<tr class="even">
+<td>나</td>
+<td class="num">2</td>
+<td class="num">1</td>
+<td class="num">−1</td>
+<td class="num">−2</td>
+<td class="num">2</td>
+</tr>
+<tr class="odd">
+<td>다</td>
+<td class="num">3</td>
+<td class="num">4</td>
+<td class="num">0</td>
+<td class="num">1</td>
+<td class="num">0</td>
+</tr>
+<tr class="even">
+<td>라</td>
+<td class="num">4</td>
+<td class="num">3</td>
+<td class="num">1</td>
+<td class="num">0</td>
+<td class="num">0</td>
+</tr>
+<tr class="odd">
+<td>마</td>
+<td class="num">5</td>
+<td class="num">5</td>
+<td class="num">2</td>
+<td class="num">2</td>
+<td class="num">4</td>
+</tr>
+<tr class="even">
+<td>합계</td>
+<td class="num">15</td>
+<td class="num">15</td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td class="num">8</td>
+</tr>
+</tbody>
+</table></div>
+<p>가 사례에서 X의 편차는 1−3=−2, Y의 편차는 2−3=−1입니다. 마 사례에서 두 변수의 편차는 각각 5−3=2입니다.</p>
+<h4 id="같은-사례의-두-편차를-곱합니다">2. 같은 사례의 두 편차를 곱합니다</h4>
+<p>왜 두 편차를 곱할까요? 곱셈을 이용하면 두 값이 각각의 평균을 기준으로 같은 방향에 있는지, 반대 방향에 있는지를 하나의 숫자로 표현할 수 있기 때문입니다.</p>
+<ul>
+<li>둘 다 평균보다 낮으면 음수×음수이므로 양수입니다. 가 사례는 (−2)×(−1)=2입니다.</li>
+<li>둘 다 평균보다 높으면 양수×양수이므로 양수입니다. 마 사례는 2×2=4입니다.</li>
+<li>한 값은 평균보다 높고 다른 값은 낮으면 곱은 음수입니다. 예를 들어 평균이 각각 3일 때 X=4, Y=2라면 (4−3)×(2−3)=−1입니다. 이 좌표는 부호를 설명하기 위한 별도의 예이며 위 표에는 포함되지 않습니다.</li>
+<li>하나라도 평균과 같으면 곱은 0입니다. 다 사례는 0×1=0입니다.</li>
+</ul>
+<figure class="cb-figure">
+<img src="resources/ep03/covariance.svg" alt="X와 Y 평균 3을 점선으로 표시하고 표의 다섯 관측쌍을 나타낸 산점도" loading="lazy">
+<figcaption>
+점선은 각 변수의 평균입니다. 두 값이 각자의 평균보다 함께 높거나 함께 낮은 영역에서는 편차의 곱이 양수, 한쪽만 평균보다 높은 영역에서는 음수입니다. 점선 위에 있는 점의 편차 곱은 0입니다.
+</figcaption>
+</figure>
+<h4 id="편차-곱의-합을-구하고-정해진-분모로-나눕니다">3. 편차 곱의 합을 구하고 정해진 분모로 나눕니다</h4>
+<p>위 표의 편차 곱을 모두 더하면 2+2+0+0+4=8입니다. 이 합이 양수라는 것은 두 값이 각자의 평균을 기준으로 같은 방향에 놓인 관측쌍의 편차 곱이 전체적으로 우세하다는 뜻입니다. 관측값이 몇 개 있는지에 따라서도 합의 크기가 달라지므로 관측쌍의 수를 고려해 나누어 줍니다. 이렇게 구하는 통계량을 <strong>공분산(Covariance)</strong>이라고 합니다.</p>
+<p>다섯 쌍이 기술하고자 하는 관측대상 전체라면 편차 곱의 합을 n=5로 나눕니다. 그 결과는 8÷5=1.6입니다. 반면 다섯 쌍을 더 큰 모집단에서 얻은 표본으로 보고 모집단의 공분산을 추정하려는 경우에는 일반적으로 n−1로 나누는 표본 공분산을 사용합니다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mrow><mi>X</mi><mi>Y</mi></mrow></msub><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mover><mi>y</mi><mo accent="true">‾</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+s_{XY}=\frac{\sum_{i=1}^{n}(x_i-\bar{x})(y_i-\bar{y})}{n-1}
+</annotation></semantics></math></p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mrow><mi>X</mi><mi>Y</mi></mrow></msub><annotation encoding="application/x-tex">s_{XY}</annotation></semantics></math>: X와 Y의 표본 공분산</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>,</mo><msub><mi>y</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">x_i, y_i</annotation></semantics></math>: i번째 관측대상의 두 값</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>,</mo><mover><mi>y</mi><mo accent="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">\bar{x}, \bar{y}</annotation></semantics></math>: X와 Y의 표본평균</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></msubsup><annotation encoding="application/x-tex">\sum_{i=1}^{n}</annotation></semantics></math>: 첫 번째부터 n번째 사례까지 계산한 편차 곱을 모두 더하라는 뜻</li>
+<li>n: X와 Y가 모두 관측된 쌍의 수</li>
+</ul>
+<p>이 예제를 표본으로 간주하면 다음과 같이 계산할 수 있습니다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mrow><mi>X</mi><mi>Y</mi></mrow></msub><mo>=</mo><mfrac><mn>8</mn><mrow><mn>5</mn><mo>−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">
+s_{XY}=\frac{8}{5-1}=2
+</annotation></semantics></math></p>
+<p><strong>왜 n−1을 사용하나요?</strong> 평균을 같은 표본에서 계산하면 편차의 합은 항상 0입니다. 예를 들어 다섯 개의 편차 중 네 개를 알면 마지막 편차는 나머지 합에 −1을 곱한 값으로 정해집니다. 독립적으로 달라질 수 있는 편차의 수(자유도)는 관측쌍의 수보다 하나 적습니다. 같은 모집단에서 서로 독립인 관측쌍을 뽑아 계산한다고 가정해 봅시다. 표본을 여러 번 뽑아 같은 계산을 반복했을 때 편차 곱의 합은 평균적으로 모집단 공분산의 n−1배가 됩니다. 이 합을 n으로 나누면 공분산이 0이 아닌 경우 추정값의 평균은 0에 가까운 쪽으로 치우칩니다. n−1로 나누면 이러한 편향을 보정할 수 있습니다. 표본분산에서 n−1을 사용하는 원리와 같습니다.</p>
+<p>이번 실습은 실제로 관측된 자료의 관계를 설명하는 기술통계에 기반한 분석입니다. 표본 공분산과 표본표준편차를 함께 사용해 Pearson 상관계수를 계산하되, 무작위 표집을 했다고 가정하지 않습니다. n으로 나누는 방식과 n−1로 나누는 방식을 일관되게 적용하면 Pearson 상관계수는 같습니다.</p>
+<h4 id="공분산을-어떻게-해석하나요">공분산을 어떻게 해석하나요?</h4>
+<p>공분산이 양수라면 두 값이 각각의 평균보다 함께 높거나 함께 낮은 경향을, 음수라면 한쪽 값이 자신의 평균보다 높을 때 다른 쪽 값은 자신의 평균보다 낮은 경향을 나타냅니다. 공분산이 0이면 편차 곱의 합이 0이라는 뜻입니다. 두 변수의 표준편차가 모두 0보다 크다면 Pearson 상관계수도 0입니다. 그러나 곡선 관계까지 없다는 의미는 아닙니다.</p>
+<p>공분산에는 두 변수의 단위가 곱해진 단위가 남습니다. 예를 들어 업무시간을 시간에서 분으로 바꾸어 X의 모든 수치가 60배가 되면 공분산도 60배가 됩니다. 업무시간과 다른 변수 사이의 관계 자체가 바뀐 것은 아닙니다. 따라서 공분산의 절댓값만으로 서로 다른 단위나 범위를 가진 자료들의 관계를 비교하기 어렵습니다. 이 문제를 해결하기 위해 다음 단원에서 상관계수를 배웁니다.</p>
+<details>
+<summary>
+이해도 점검 · 공분산이 음수이면 두 점수가 모두 낮다는 의미일까요?
+</summary>
+<p>
+아닙니다. 각자의 평균을 기준으로 한쪽이 높은 경우 다른 쪽이 낮은 방향의 관계가 전체적으로 나타난다는 뜻입니다. 두 값이 모두 평균보다 낮을 때 편차를 곱하면 오히려 양수가 됩니다.
+</p>
+</details>
+<h3 id="concept-4">04 · Pearson 상관계수의 의미</h3>
+<p>공분산은 두 변수의 선형 관계가 양의 방향인지 음의 방향인지 알려주지만, 단위에 영향을 받으므로 서로 다른 자료의 관계를 비교하기 어렵다고 했습니다. 그 문제를 해결하는 방법은 각 변수가 얼마나 퍼져 있는지를 함께 고려하는 것입니다.</p>
+<p><strong>표준편차(Standard Deviation)</strong>는 관측값들이 평균에서 얼마나 떨어져 분포하는지를 원래 변수의 단위로 나타냅니다. 예를 들어 표준편차 2인 자료에서 평균보다 2만큼 높은 값과 표준편차 10인 자료에서 평균보다 10만큼 높은 값은 각각 평균보다 표준편차 1개만큼 높다는 공통점이 있습니다.</p>
+<p>각 변수의 편차를 그 변수의 표준편차로 나누면 서로 다른 단위와 크기로 측정한 값도 비교할 수 있습니다. 두 표준편차의 곱으로 공분산을 나누는 이유도 같습니다. 분자의 단위와 분모의 단위가 같아 서로 약분됩니다. 그 결과 단위가 없는 수치로 두 변수의 선형 관계를 나타낼 수 있습니다. 이를 <strong>Pearson 상관계수(Pearson Correlation Coefficient)</strong>라고 합니다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mfrac><msub><mi>s</mi><mrow><mi>X</mi><mi>Y</mi></mrow></msub><mrow><msub><mi>s</mi><mi>X</mi></msub><msub><mi>s</mi><mi>Y</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+r=\frac{s_{XY}}{s_Xs_Y}
+</annotation></semantics></math></p>
+<p>여기서 r은 Pearson 상관계수, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mrow><mi>X</mi><mi>Y</mi></mrow></msub><annotation encoding="application/x-tex">s_{XY}</annotation></semantics></math>는 표본 공분산, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mi>X</mi></msub><annotation encoding="application/x-tex">s_X</annotation></semantics></math>와 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mi>Y</mi></msub><annotation encoding="application/x-tex">s_Y</annotation></semantics></math>는 각각 X와 Y의 표본표준편차입니다.</p>
+<h4 id="표본표준편차를-구합니다">1. 표본표준편차를 구합니다</h4>
+<p>앞서 공분산을 계산한 다섯 쌍을 다시 사용합니다. 표준편차를 직접 구하기 위해 각 편차를 제곱합니다. 편차를 그냥 더하면 양수와 음수가 상쇄되어 0이 되기 때문입니다.</p>
+<div class="table-scroll" role="region" aria-label="학습 자료 표" tabindex="0"><table class="data-table" style="--table-min-width:22.1875rem">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 19%">
+<col style="width: 24%">
+<col style="width: 19%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">사례</th>
+<th scope="col">X 편차</th>
+<th scope="col">X 편차 제곱</th>
+<th scope="col">Y 편차</th>
+<th scope="col">Y 편차 제곱</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>가</td>
+<td class="num">−2</td>
+<td class="num">4</td>
+<td class="num">−1</td>
+<td class="num">1</td>
+</tr>
+<tr class="even">
+<td>나</td>
+<td class="num">−1</td>
+<td class="num">1</td>
+<td class="num">−2</td>
+<td class="num">4</td>
+</tr>
+<tr class="odd">
+<td>다</td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td class="num">1</td>
+<td class="num">1</td>
+</tr>
+<tr class="even">
+<td>라</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num">0</td>
+<td class="num">0</td>
+</tr>
+<tr class="odd">
+<td>마</td>
+<td class="num">2</td>
+<td class="num">4</td>
+<td class="num">2</td>
+<td class="num">4</td>
+</tr>
+<tr class="even">
+<td>합계</td>
+<td class="num">0</td>
+<td class="num">10</td>
+<td class="num">0</td>
+<td class="num">10</td>
+</tr>
+</tbody>
+</table></div>
+<p>두 변수의 제곱합은 모두 10입니다. 각각 n−1=4로 나누면 표본분산이 2.5입니다. 여기에 제곱근을 취하면 표준편차는 약 1.5811이 됩니다. 제곱했던 단위를 원래 단위로 되돌리는 과정을 거친 것입니다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>X</mi></msub><mo>=</mo><msub><mi>s</mi><mi>Y</mi></msub><mo>=</mo><msqrt><mfrac><mn>10</mn><mrow><mn>5</mn><mo>−</mo><mn>1</mn></mrow></mfrac></msqrt><mo>=</mo><msqrt><mn>2.5</mn></msqrt></mrow><annotation encoding="application/x-tex">
+s_X=s_Y=\sqrt{\frac{10}{5-1}}=\sqrt{2.5}
+</annotation></semantics></math></p>
+<h4 id="공분산을-두-표준편차의-곱으로-나눕니다">2. 공분산을 두 표준편차의 곱으로 나눕니다</h4>
+<p>두 표준편차의 곱은 정확히 2.5입니다. 앞서 구한 표본 공분산 2를 2.5로 나누면 Pearson 상관계수는 다음과 같습니다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mfrac><mn>2</mn><mrow><msqrt><mn>2.5</mn></msqrt><mo>×</mo><msqrt><mn>2.5</mn></msqrt></mrow></mfrac><mo>=</mo><mfrac><mn>2</mn><mn>2.5</mn></mfrac><mo>=</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">
+r=\frac{2}{\sqrt{2.5}\times\sqrt{2.5}}=\frac{2}{2.5}=0.8
+</annotation></semantics></math></p>
+<p>공분산과 표준편차에 들어 있는 공통 분모 n−1이 약분된 형태로도 계산할 수 있습니다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mfrac><mrow><mo>∑</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mover><mi>y</mi><mo accent="true">‾</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msqrt><mrow><mo>∑</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>∑</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mover><mi>y</mi><mo accent="true">‾</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow></msqrt></mfrac></mrow><annotation encoding="application/x-tex">
+r=\frac{\sum(x_i-\bar{x})(y_i-\bar{y})}{\sqrt{\sum(x_i-\bar{x})^2\sum(y_i-\bar{y})^2}}
+</annotation></semantics></math></p>
+<p>분자는 두 편차를 곱한 값들의 합입니다. 분모는 X 편차 제곱합과 Y 편차 제곱합을 곱한 것의 제곱근입니다. 예제에서는 각각 8, 10, 10을 대입합니다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mfrac><mn>8</mn><msqrt><mrow><mn>10</mn><mo>×</mo><mn>10</mn></mrow></msqrt></mfrac><mo>=</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">
+r=\frac{8}{\sqrt{10\times10}}=0.8
+</annotation></semantics></math></p>
+<p>두 식으로 구한 결과는 같습니다. 표본 공분산과 표본표준편차를 사용하거나, n으로 나누는 공분산과 표준편차를 함께 사용하면 공통 분모가 약분되기 때문입니다. 중간 계산을 반올림하지 않고 원래 값을 사용하세요.</p>
+<h4 id="상관계수의-부호와-크기를-해석합니다">3. 상관계수의 부호와 크기를 해석합니다</h4>
+<p>Pearson 상관계수는 두 변수 모두 변화하는 경우 −1에서 +1 사이의 값을 가집니다. 양수는 양의 선형 관계, 음수는 음의 선형 관계를 나타냅니다. 절댓값이 1에 가까울수록 관측점들이 한 직선에 가깝게 놓입니다.</p>
+<div class="table-scroll" role="region" aria-label="학습 자료 표" tabindex="0"><table class="data-table table-interpretation">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 75%">
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">상관계수</th>
+<th scope="col">해석</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td class="num">+1</td>
+<td>모든 점이 오른쪽 위로 향하는 하나의 직선에 놓입니다.</td>
+</tr>
+<tr class="even">
+<td class="num">+0.8</td>
+<td>양의 선형 관계가 비교적 뚜렷합니다.</td>
+</tr>
+<tr class="odd">
+<td>0에 가까움</td>
+<td>선형 관계가 약하거나 없습니다. 곡선 관계는 존재할 수 있습니다.</td>
+</tr>
+<tr class="even">
+<td class="num">−0.8</td>
+<td>음의 선형 관계가 비교적 뚜렷합니다.</td>
+</tr>
+<tr class="odd">
+<td class="num">−1</td>
+<td>모든 점이 오른쪽 아래로 향하는 하나의 직선에 놓입니다.</td>
+</tr>
+</tbody>
+</table></div>
+<p>±0.8은 이 개념을 설명하기 위한 예시이며, 모든 자료에서 동일하게 적용하는 판정 기준은 아닙니다. 가령 X를 평가점수, Y를 감사점수로 놓고 r=0.8을 얻었다면 평가점수가 높은 사람의 감사점수도 높은 경향이 있다는 의미로 해석할 수 있습니다. 이는 평가의 80%가 정확하다는 뜻도, X가 Y의 80%를 결정했다는 뜻도 아닙니다. 실제 업무성과에 영향을 미치는 여러 요소와 지표의 측정 범위 등을 함께 살펴야 합니다.</p>
+<p>어느 한 변수의 값이 모두 같다면 표준편차가 0이므로 분모가 0이 됩니다. 0으로 나눌 수 없기 때문에 상관계수는 정의되지 않습니다. 이 경우 상관계수가 0이라는 결과와는 구분해야 합니다.</p>
+<div class="note">
+<p><strong>Excel에서 확인하기</strong></p>
+<p>앞서 사용한 X와 Y의 다섯 쌍을 새 시트에 입력합니다. X는 B2:B6, Y는 C2:C6에 입력하고 1행은 열 제목으로 둡니다.</p>
+<ul>
+<li>표본 공분산: <code>=COVARIANCE.S(B2:B6,C2:C6)</code> → 2</li>
+<li>X의 표본표준편차: <code>=STDEV.S(B2:B6)</code> → 약 1.5811</li>
+<li>Y의 표본표준편차: <code>=STDEV.S(C2:C6)</code> → 약 1.5811</li>
+<li>Pearson 상관계수: <code>=CORREL(B2:B6,C2:C6)</code> → 0.8</li>
+</ul>
+<p>공분산에는 COVARIANCE.S, 표준편차에는 STDEV.S를 사용하면 표본 방식이 일관되게 적용됩니다. 모집단 방식이라면 각각 COVARIANCE.P와 STDEV.P를 함께 사용합니다.</p>
+</div>
+<details>
+<summary>
+이해도 점검 · X의 모든 값을 10배 하면 r은 달라질까요?
+</summary>
+<p>
+달라지지 않습니다. 공분산은 10배가 되고 X의 표준편차도 10배가 됩니다. Y의 표준편차는 그대로입니다. 따라서 분자와 분모가 동일하게 10배가 되어 그 비율인 상관계수는 변하지 않습니다.
+</p>
+</details>
+<h3 id="concept-5">05 · Spearman 순위상관과 동점 처리</h3>
+<p>미션 B에서는 최종 종합점수와 감사점수라는 두 수치형 변수의 선형 관계를 분석합니다. 미션 C에서는 최종 종합점수 대신 평가등급과 감사점수의 관계를 분석합니다. D, C, B, A, S는 낮은 등급부터 높은 등급까지 순서를 정할 수 있지만, 등급 사이의 성과 차이가 항상 같다고 볼 수는 없습니다. 이러한 자료를 <strong>서열형 자료(Ordinal Data)</strong>라고 합니다.</p>
+<p>예를 들어 C등급에서 B등급으로 올라가는 데 필요한 성과 차이와 A등급에서 S등급으로 올라가는 데 필요한 성과 차이가 동일하다는 근거는 없습니다. 등급에 1, 2, 3, 4, 5라는 숫자를 붙인 뒤 그 숫자와 감사점수의 Pearson 상관계수를 직접 구하면 등급 사이에 동일한 수치 간격을 임의로 부여하게 됩니다.</p>
+<p>따라서 이번 실습에서는 두 변수의 실제 수치가 얼마나 차이 나는지보다 상대적인 순서가 얼마나 비슷한지 살펴봅니다. <strong>Spearman 순위상관계수(Spearman Rank Correlation Coefficient)</strong>는 각각의 값에 순위를 부여한 뒤 두 순위의 Pearson 상관계수를 계산한 값입니다. 한 변수의 값이 커짐에 따라 다른 변수도 대체로 커지거나 작아지는 관계를 측정합니다. 반드시 직선일 필요는 없습니다. 한 방향으로 증가하거나 감소하는 관계를 단조 관계(Monotonic Relationship)라고 합니다. 예를 들어 X가 1, 2, 3이고 Y가 10, 20, 100이라면 Y가 증가하는 간격은 일정하지 않지만 두 변수의 순위는 정확히 같으므로 Spearman 상관계수는 +1입니다. U자형처럼 방향이 바뀌는 관계는 Spearman 상관계수만으로도 잘 나타내기 어렵습니다.</p>
+<h4 id="등급의-순서를-표시하는-코드를-부여합니다">1. 등급의 순서를 표시하는 코드를 부여합니다</h4>
+<p>문자 등급을 Excel에서 순서대로 정렬하고 순위를 계산할 수 있도록 다음과 같은 숫자 코드를 사용합니다.</p>
+<div class="table-scroll" role="region" aria-label="학습 자료 표" tabindex="0"><table class="data-table" style="--table-min-width:17.8125rem">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">평가등급</th>
+<th scope="col">D</th>
+<th scope="col">C</th>
+<th scope="col">B</th>
+<th scope="col">A</th>
+<th scope="col">S</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>등급 코드</td>
+<td class="num">1</td>
+<td class="num">2</td>
+<td class="num">3</td>
+<td class="num">4</td>
+<td class="num">5</td>
+</tr>
+</tbody>
+</table></div>
+<p>이 코드는 등급 순서만 나타냅니다. 성과점수를 새로 배정하는 것도, 직원별 순위를 부여한 것도 아닙니다. 다음 단계에서 실제 분석대상 중 상대적인 위치를 계산해야 합니다.</p>
+<h4 id="순위를-매기는-방향을-정합니다">2. 순위를 매기는 방향을 정합니다</h4>
+<p>일상에서 1위는 대개 가장 성적이 좋은 사람을 뜻합니다. 통계에서는 가장 낮은 값에 숫자 1을 주는 <strong>오름차순 순위</strong>도 사용할 수 있습니다. 이번 실습은 평가등급과 감사점수 모두 오름차순을 적용합니다. 따라서 분석대상 5명 중 가장 높은 값의 순위는 5, 가장 낮은 값의 순위는 1입니다. 순위 숫자가 클수록 해당 분석대상에서 상대적으로 높은 등급 또는 높은 감사점수를 받았음을 뜻합니다.</p>
+<p>다섯 명의 평가등급은 C, B, B, A, S입니다. D등급은 관측되지 않았으므로 순위 계산에 포함되지 않습니다. 가장 낮은 등급인 C의 코드는 2이지만 5명 중 가장 낮은 등급이므로 순위는 1입니다. <strong>등급 코드와 순위는 다릅니다.</strong> 다른 인원 구성에서는 같은 C등급이라도 순위가 달라질 수 있습니다.</p>
+<h4 id="동점에는-평균순위를-부여합니다">3. 동점에는 평균순위를 부여합니다</h4>
+<p>B등급을 받은 두 사람은 낮은 등급부터 나열할 때 두 번째와 세 번째 자리를 함께 차지합니다. 두 사람의 등급이 같으므로 한 사람에게 2, 다른 사람에게 3을 임의로 주지 않습니다. 두 자리의 평균인 (2+3)÷2=2.5를 두 사람 모두에게 주는 <strong>평균순위(Average Rank)</strong>를 적용합니다. 감사점수 80점인 두 사람도 세 번째와 네 번째 자리를 함께 차지하므로 각각 (3+4)÷2=3.5를 부여합니다.</p>
+<div class="table-scroll" role="region" aria-label="학습 자료 표" tabindex="0"><table class="data-table" style="--table-min-width:32.5rem">
+<colgroup>
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 22%">
+<col style="width: 24%">
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">사례</th>
+<th scope="col">등급</th>
+<th scope="col">등급 코드</th>
+<th scope="col">감사점수</th>
+<th scope="col">등급 순위 (오름차순)</th>
+<th scope="col">감사점수 순위 (오름차순)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>가</td>
+<td>C</td>
+<td class="num">2</td>
+<td class="num">60</td>
+<td class="num">1</td>
+<td class="num">1</td>
+</tr>
+<tr class="even">
+<td>나</td>
+<td>B</td>
+<td class="num">3</td>
+<td class="num">80</td>
+<td class="num">2.5</td>
+<td class="num">3.5</td>
+</tr>
+<tr class="odd">
+<td>다</td>
+<td>B</td>
+<td class="num">3</td>
+<td class="num">70</td>
+<td class="num">2.5</td>
+<td class="num">2</td>
+</tr>
+<tr class="even">
+<td>라</td>
+<td>A</td>
+<td class="num">4</td>
+<td class="num">80</td>
+<td class="num">4</td>
+<td class="num">3.5</td>
+</tr>
+<tr class="odd">
+<td>마</td>
+<td>S</td>
+<td class="num">5</td>
+<td class="num">90</td>
+<td class="num">5</td>
+<td class="num">5</td>
+</tr>
+</tbody>
+</table></div>
+<p>평가등급과 감사점수 모두 순위의 합은 15이고 평균은 15÷5=3입니다. 동점인 사람에게 평균순위를 주더라도 순위의 합은 변하지 않습니다. 이 표의 2.5와 3.5는 별도로 정한 배점이 아니라 해당 분석대상에서 같은 값이 차지하는 자리의 평균입니다.</p>
+<p>가장 높은 값부터 1을 부여하는 내림차순을 두 변수에 모두 적용해도 Spearman 순위상관계수는 같습니다. 5명인 예제에서는 내림차순 순위를 6에서 오름차순 순위를 빼서 구할 수 있습니다. 예를 들어 오름차순 순위가 5라면 내림차순 순위는 1, 2.5라면 3.5입니다. 두 변수의 순위 방향을 모두 뒤집으면 두 편차의 부호가 함께 바뀌므로 편차 곱은 그대로입니다. 반면 한 변수만 방향을 뒤집으면 계수의 부호가 반대로 바뀝니다. 같은 분석에서는 반드시 두 변수의 순위 방향을 통일하세요.</p>
+<h4 id="두-순위를-적용해-pearson-상관계수를-계산합니다">4. 두 순위를 적용해 Pearson 상관계수를 계산합니다</h4>
+<p>이제 원래 점수 대신 두 순위로 앞서 배운 편차, 편차의 곱, 편차 제곱합을 구합니다. 평가등급 순위와 감사점수 순위의 평균은 각각 3이므로 각 순위에서 3을 빼면 됩니다.</p>
+<div class="table-scroll" role="region" aria-label="학습 자료 표" tabindex="0"><table class="data-table" style="--table-min-width:29.0625rem">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 16%">
+<col style="width: 18%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">사례</th>
+<th scope="col">등급 순위 편차</th>
+<th scope="col">감사 순위 편차</th>
+<th scope="col">편차 곱</th>
+<th scope="col">등급 편차 제곱</th>
+<th scope="col">감사 편차 제곱</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>가</td>
+<td class="num">−2</td>
+<td class="num">−2</td>
+<td class="num">4</td>
+<td class="num">4</td>
+<td class="num">4</td>
+</tr>
+<tr class="even">
+<td>나</td>
+<td class="num">−0.5</td>
+<td class="num">0.5</td>
+<td class="num">−0.25</td>
+<td class="num">0.25</td>
+<td class="num">0.25</td>
+</tr>
+<tr class="odd">
+<td>다</td>
+<td class="num">−0.5</td>
+<td class="num">−1</td>
+<td class="num">0.5</td>
+<td class="num">0.25</td>
+<td class="num">1</td>
+</tr>
+<tr class="even">
+<td>라</td>
+<td class="num">1</td>
+<td class="num">0.5</td>
+<td class="num">0.5</td>
+<td class="num">1</td>
+<td class="num">0.25</td>
+</tr>
+<tr class="odd">
+<td>마</td>
+<td class="num">2</td>
+<td class="num">2</td>
+<td class="num">4</td>
+<td class="num">4</td>
+<td class="num">4</td>
+</tr>
+<tr class="even">
+<td>합계</td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td class="num">8.75</td>
+<td class="num">9.5</td>
+<td class="num">9.5</td>
+</tr>
+</tbody>
+</table></div>
+<p>편차 곱의 합은 8.75, 두 순위의 편차 제곱합은 각각 9.5입니다. Pearson 상관계수의 식에 이 값을 대입하면 다음과 같습니다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>s</mi></msub><mo>=</mo><mfrac><mn>8.75</mn><msqrt><mrow><mn>9.5</mn><mo>×</mo><mn>9.5</mn></mrow></msqrt></mfrac><mo>≈</mo><mn>0.9211</mn></mrow><annotation encoding="application/x-tex">
+r_s=\frac{8.75}{\sqrt{9.5\times9.5}}\approx0.9211
+</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mi>s</mi></msub><annotation encoding="application/x-tex">r_s</annotation></semantics></math>는 Spearman 순위상관계수를 뜻합니다. 이 예제에서는 높은 평가등급을 받은 사람일수록 감사점수의 순위도 높은 경향이 매우 뚜렷합니다. 하지만 모든 사람의 등급 순위와 감사점수 순위가 일치하는 것은 아닙니다. 예를 들어 나와 라는 평가등급은 다르지만 감사점수는 같습니다.</p>
+<p>Spearman 상관계수도 −1에서 +1 사이의 값을 가지며, 어느 한 변수의 순위가 모두 같으면 계산할 수 없습니다. 동점이 있는 자료에서는 평균순위를 사용한 뒤 Pearson 상관계수를 구하면 됩니다. 순위 차이의 제곱을 이용하는 간편식은 동점이 없을 때의 식이므로 동점 보정 없이 그대로 적용하지 않습니다.</p>
+<div class="note">
+<p><strong>Excel에서 확인하기</strong></p>
+<p>위 순위 예제를 새 시트에 입력합니다. B열에는 문자 등급이 아닌 등급 코드(2, 3, 3, 4, 5)를, C열에는 감사점수(60, 80, 70, 80, 90)를 순서대로 입력합니다. 1행을 열 제목으로 두면 2~6행이 데이터입니다.</p>
+<ul>
+<li>D2(등급 순위): <code>=RANK.AVG(B2,$B$2:$B$6,1)</code></li>
+<li>E2(감사점수 순위): <code>=RANK.AVG(C2,$C$2:$C$6,1)</code></li>
+</ul>
+<p>두 수식을 6행까지 복사합니다. RANK.AVG는 같은 값에 평균순위를 부여하는 함수입니다. 마지막 인수 1은 낮은 값부터 순위를 매긴다는 뜻입니다(0은 높은 값부터). $ 기호는 수식을 복사하더라도 순위에 사용할 전체 범위가 바뀌지 않게 고정합니다. 마지막으로 <code>=CORREL(D2:D6,E2:E6)</code>을 입력하면 약 0.9211이 계산됩니다.</p>
+</div>
+<div class="table-scroll" role="region" aria-label="학습 자료 표" tabindex="0"><table class="data-table" style="--table-min-width:21.25rem">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 35%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">비교</th>
+<th scope="col">Pearson</th>
+<th scope="col">Spearman</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>이번 실습에 사용하는 자료</td>
+<td>최종 종합점수와 감사점수</td>
+<td>평가등급과 감사점수</td>
+</tr>
+<tr class="even">
+<td>분석하는 관계</td>
+<td>두 수치의 선형 관계</td>
+<td>두 값의 상대적 순위 관계</td>
+</tr>
+<tr class="odd">
+<td>계산</td>
+<td>원래 수치로 계산</td>
+<td>각 변수에 평균순위를 부여한 뒤 두 순위로 계산</td>
+</tr>
+</tbody>
+</table></div>
+<p>두 상관계수는 서로 다른 질문에 답합니다. 한쪽이 다른 쪽보다 크다고 해서 어느 지표가 실제 성과를 더 정확하게 측정한다고 곧바로 판단할 수는 없습니다.</p>
+<details>
+<summary>
+이해도 점검 · 위 다섯 명의 예제에서 B등급 두 사람에게 순위 2와 3을 각각 줄 수 있을까요?
+</summary>
+<p>
+오름차순 순위에서 B등급은 2와 3을 함께 차지합니다. 동일한 등급에 다른 순위를 임의로 부여하면 존재하지 않는 순위 차이를 만들게 됩니다. 각각 평균인 2.5를 부여해야 합니다.
+</p>
+</details>
+<details>
+<summary>
+이해도 점검 · C등급의 코드는 2인데 이 예제에서 순위가 1인 이유는 무엇일까요?
+</summary>
+<p>
+등급 코드 2는 전체 제도의 등급 순서를 표시하는 숫자입니다. 순위 1은 이번 예제에 등장하는 5명 중 C등급이 가장 낮다는 상대적 위치를 표시합니다. D등급이 등장하지 않으므로 C등급이 가장 먼저 위치합니다. D등급 직원이 추가되면 C등급의 순위도 달라질 수 있습니다.
+</p>
+</details>
+<h3 id="concept-6">06 · 비교 대상과 결측값 처리</h3>
+<p>두 상관계수의 계산 원리를 이해했다고 해도 분석에 사용하는 자료가 적절하게 준비되지 않았다면 신뢰하기 어려운 결과가 나올 수 있습니다. 가장 먼저 확인할 것은 비교하려는 두 값이 같은 관측대상의 것인지입니다. 미래리빙 자료에서는 직원 ID와 평가연도를 결합한 고유 평가 ID(evaluation_id)를 연결키로 사용합니다. 동일한 평가 ID에 해당하는 종합점수와 감사점수가 한 행에 있어야 합니다. 한 평가 ID에 자료가 중복되어 특정 직원이 여러 번 계산되지 않는지도 확인합니다.</p>
+<p>다음으로 두 값이 모두 있는지 확인합니다. 관측하려던 값이 기록되지 않았거나 알 수 없는 상태를 <strong>결측값(Missing Value)</strong>이라고 합니다. 다음은 네 명의 직원이 있는 별도의 교육용 예제입니다.</p>
+<div class="table-scroll" role="region" aria-label="학습 자료 표" tabindex="0"><table class="data-table" style="--table-min-width:17.5rem">
+<colgroup>
+<col style="width: 17%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">사례</th>
+<th scope="col">평가점수</th>
+<th scope="col">감사점수</th>
+<th scope="col">분석 포함 여부</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>가</td>
+<td class="num">74</td>
+<td class="num">76</td>
+<td>포함</td>
+</tr>
+<tr class="even">
+<td>나</td>
+<td class="num">81</td>
+<td>—</td>
+<td>제외</td>
+</tr>
+<tr class="odd">
+<td>다</td>
+<td class="num">90</td>
+<td class="num">85</td>
+<td>포함</td>
+</tr>
+<tr class="even">
+<td>라</td>
+<td class="num">68</td>
+<td class="num">70</td>
+<td>포함</td>
+</tr>
+</tbody>
+</table></div>
+<p>나 사례의 감사점수는 기록되지 않았습니다. 0점은 실제 감사 결과일 수 있지만 빈칸은 감사점수를 모른다는 뜻입니다. 빈칸을 0으로 바꾸면 기록에 없는 성과를 임의로 만들어 내게 됩니다. 이번 실습에서는 두 값이 모두 있는 관측쌍만 분석합니다. 네 명 중 세 명이 포함된 이 예제의 유효 관측쌍 수는 3입니다.</p>
+<p>네 명이 모두 평가 완료자이고 한 명에게 감사 기록이 없다면 감사 기록 누락률은 다음과 같습니다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">누락률</mtext><mo>=</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>×</mo><mn>100</mn><mo>=</mo><mn>25</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">
+\text{누락률}=\frac{1}{4}\times100=25\%
+</annotation></semantics></math></p>
+<p>즉 감사 기록 확인 비율은 75%입니다. 분모는 평가 대상 전체가 아니라 평가 완료자 수입니다. 평가가 보류되거나 평가 대상에서 제외된 직원까지 분모에 포함하면 평가 완료자 중 감사 기록이 얼마나 확보되었는지 알 수 없기 때문입니다.</p>
+<h4 id="일부-자료가-누락된-경우-어떤-문제가-생기나요">일부 자료가 누락된 경우 어떤 문제가 생기나요?</h4>
+<p>감사 기록이 확보된 사람만 분석하면 그 사람들의 관계를 확인할 수 있습니다. 그러나 감사 대상이 특정 근무형태나 조직, 업무 유형에 편중되어 있다면 감사 결과가 있는 직원들의 특성이 전체 평가 완료자와 다를 수 있습니다. 가령 어려운 상담을 맡은 직원만 감사를 받았다면 다른 직원들의 업무품질을 충분히 반영하지 못할 수 있습니다. 누락된 사람들의 실제 감사점수는 알 수 없으므로 평가점수 분포와 대상 선정 방식 등 확인 가능한 근거를 살펴봐야 합니다.</p>
+<p>이번 실습은 2025년 고객상담 직무의 평가 완료자로 비교 범위를 정합니다. 그중 감사 기록이 있고 두 값이 모두 있는 사람을 분석 대상으로 선정합니다. 직무와 평가기간을 맞추는 이유는 업무 내용이나 평가 시점이 다른 사람들을 무조건 같이 비교하는 일을 줄이기 위해서입니다. 같은 직무라고 업무 난이도, 담당 고객, 감사 기준까지 모두 같다고 가정할 수는 없습니다.</p>
+<p>감사점수가 100점에 많이 몰리는 경우도 주의해야 합니다. 실제 업무품질에 차이가 있어도 점수의 최대치가 100점이면 서로 다른 성과가 같은 값으로 기록될 수 있습니다. 이런 현상을 <strong>천장효과(Ceiling Effect)</strong>라고 합니다. 점수의 범위가 좁아지거나 동점이 많아지면 Pearson과 Spearman 모두 관계의 정도를 충분히 보여주지 못할 수 있습니다. 따라서 점수의 분포도 함께 확인하세요.</p>
+<details>
+<summary>
+이해도 점검 · 감사점수가 없는 사람에게 0점을 입력해도 될까요?
+</summary>
+<p>
+안 됩니다. 감사점수가 없다는 사실과 0점을 받았다는 사실은 다릅니다. 분석에 포함하는 관측쌍과 제외한 인원, 제외 기준을 기록해야 하며 누락된 사람의 성과가 낮다고 해석하지 않습니다.
+</p>
+</details>
+<h3 id="concept-7">07 · 등급별 분포와 추가 검토 사례</h3>
+<p>상관계수가 양수라는 결과는 높은 평가를 받은 사람이 대체로 높은 감사점수를 받는 경향이 있다는 의미입니다. 모든 사람이 그 경향을 따르는 것은 아닙니다. 상관계수만으로는 어떤 등급에서 점수가 얼마나 다양하게 나타나는지, 그 범위가 다른 등급과 겹치는지 알기 어렵습니다. 등급별로 감사점수의 분포를 살펴보는 이유입니다.</p>
+<p>예를 들어 아래는 C등급과 A등급에 각각 5명씩 있는 별도의 교육용 자료입니다.</p>
+<div class="table-scroll" role="region" aria-label="학습 자료 표" tabindex="0"><table class="data-table" style="--table-min-width:34.6875rem">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 33%">
+<col style="width: 11%">
+<col style="width: 10%">
+<col style="width: 12%">
+<col style="width: 10%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">구분</th>
+<th scope="col">점수 (낮은 값부터 나열)</th>
+<th scope="col">최솟값</th>
+<th scope="col">Q1</th>
+<th scope="col">중앙값</th>
+<th scope="col">Q3</th>
+<th scope="col">최댓값</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C등급</td>
+<td>50, 60, 70, 80, 90</td>
+<td class="num">50</td>
+<td class="num">60</td>
+<td class="num">70</td>
+<td class="num">80</td>
+<td class="num">90</td>
+</tr>
+<tr class="even">
+<td>A등급</td>
+<td>60, 70, 80, 90, 100</td>
+<td class="num">60</td>
+<td class="num">70</td>
+<td class="num">80</td>
+<td class="num">90</td>
+<td class="num">100</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>중앙값(Median)</strong>은 값을 낮은 순서부터 나열했을 때 가운데 위치하는 값입니다. C등급 5명의 가운데 값은 70점, A등급은 80점입니다. 제1사분위수(Q1)는 낮은 쪽에서 약 25%에 해당하는 위치의 값, 제3사분위수(Q3)는 약 75%에 해당하는 위치의 값입니다. 값을 구하는 방법은 여러 가지이며 이번 실습에서는 Excel의 QUARTILE.INC 방식을 사용합니다.</p>
+<figure class="cb-figure">
+<img src="resources/ep03/concept-grade-boxplot.svg" alt="교육용 예제 C등급과 A등급의 감사점수 상자그림. C등급 최소 50, Q1 60, 중앙값 70, Q3 80, 최대 90. A등급 최소 60, Q1 70, 중앙값 80, Q3 90, 최대 100." loading="lazy">
+<figcaption>
+C등급의 중앙값은 70점, A등급은 80점입니다. A등급의 분포가 더 높은 쪽에 있지만 두 등급의 감사점수 범위는 60~90점 구간에서 겹칩니다.
+</figcaption>
+</figure>
+<p>위 그림은 <strong>상자그림(Box Plot)</strong> 입니다. 상자의 아래쪽과 위쪽은 각각 Q1과 Q3, 상자 안의 가로선은 중앙값입니다. 상자는 대략 가운데 50%에 해당하는 값의 범위를 나타냅니다. 이번 에피소드의 개념과 해석 그림은 수염을 최솟값과 최댓값까지 표시합니다. Excel 기본 상자그림은 수염의 기준이 다를 수 있으므로 숫자를 비교할 때는 MIN, QUARTILE.INC, MEDIAN, MAX를 기준으로 확인하세요.</p>
+<p>C등급에서 감사점수 90점인 직원은 A등급에서 감사점수 60점인 직원보다 높은 감사점수를 받았습니다. 중앙값이 더 높다고 해서 A등급 직원의 감사점수가 언제나 C등급 직원보다 높다는 뜻은 아닙니다. 인원이 적은 등급은 몇 명의 값에 따라 요약치가 크게 달라질 수 있으므로 각 등급의 인원도 함께 확인합니다. 모든 값이 같다면 상자와 수염이 하나의 선으로 나타날 수 있습니다.</p>
+<h4 id="어떤-사례를-추가로-살펴볼-것인가요">어떤 사례를 추가로 살펴볼 것인가요?</h4>
+<p>추가 검토할 사례는 일정한 기준을 정해 찾을 수 있습니다. 이번 미션 D에서는 전체 분석대상의 감사점수 중앙값을 기준으로, S·A등급 중 감사점수가 중앙값 미만인 직원과 C·D등급 중 감사점수가 중앙값 초과인 직원을 살펴봅니다. B등급과 중앙값과 같은 감사점수는 두 조건에 포함하지 않습니다.</p>
+<p>예컨대 앞의 교육용 예제에서 두 등급의 10개 감사점수를 함께 놓고 구한 전체 중앙값은 75점입니다. A등급 중 75점 미만은 2명(60, 70점), C등급 중 75점 초과도 2명(80, 90점)입니다. 각 등급에는 5명이 있으므로 각각 2÷5=40%입니다. 전체 10명을 분모로 사용하는 대신 해당 등급에 속한 사람 중 추가 검토 대상이 얼마나 되는지 확인한 것입니다.</p>
+<p>이 기준은 평가 오류를 판정하는 공식 기준이 아니라 분석 결과를 바탕으로 추가로 살펴볼 사례를 구분하는 교육용 기준입니다. 감사점수만으로 평가 대상자의 등급을 수정하거나 성과 수준을 단정하지 않습니다.</p>
+<div class="table-scroll" role="region" aria-label="학습 자료 표" tabindex="0"><table class="data-table">
+<colgroup>
+<col style="width: 34%">
+<col style="width: 66%">
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">관찰한 사례</th>
+<th scope="col">후속 확인 질문</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>높은 등급, 상대적으로 낮은 감사점수</td>
+<td>평가에 포함된 다른 성과나 행동 지표는 어땠는가? 감사가 업무 전체를 충분히 측정했는가?</td>
+</tr>
+<tr class="even">
+<td>낮은 등급, 상대적으로 높은 감사점수</td>
+<td>감사에 포함되지 않는 목표 달성이나 행동의 기록은 있는가? 평가 기준은 일관되게 적용되었는가?</td>
+</tr>
+</tbody>
+</table></div>
+<details>
+<summary>
+이해도 점검 · A등급의 감사점수 중앙값이 높으면 A등급 직원 모두 감사 결과가 더 좋다는 의미일까요?
+</summary>
+<p>
+아닙니다. 중앙값은 분포의 가운데에 있는 값을 비교한 결과입니다. 등급별 점수 범위가 겹칠 수 있으므로 개별 직원의 감사점수도 함께 확인해야 합니다.
+</p>
+</details>
+<h3 id="concept-8">08 · 분석 결과의 해석과 한계</h3>
+<p>지금까지 공분산, Pearson 상관계수, Spearman 순위상관계수와 등급별 분포를 살펴봤습니다. 각각의 분석이 다른 질문에 답한다는 점을 기억해 주세요. 이제 분석 결과를 경영진에게 전달할 때 무엇을 설명해야 할지 살펴봅니다.</p>
+<h4 id="상관관계는-인과관계와-다릅니다">상관관계는 인과관계와 다릅니다</h4>
+<p>상관관계는 두 변수가 함께 변하는 경향을 나타냅니다. <strong>인과관계(Causation)</strong>는 한 요인의 변화가 다른 결과의 변화를 일으킨다는 의미입니다. 예를 들어 직원의 업무 역량이 높기 때문에 성과평가 결과와 감사점수가 모두 높게 나타날 수 있습니다. 두 점수가 양의 관계에 있다는 사실만으로 높은 평가등급을 받았기 때문에 업무품질이 높아졌다고 판단할 수는 없습니다. 어떤 요인이 실제로 영향을 미쳤는지 알아보려면 시간의 선후 관계, 다른 관련 요인, 분석 설계 등을 추가로 검토해야 합니다.</p>
+<h4 id="상관관계가-높다고-두-값이-일치하는-것은-아닙니다">상관관계가 높다고 두 값이 일치하는 것은 아닙니다</h4>
+<p>어떤 직원들의 평가점수가 60, 70, 80점이고 감사점수가 70, 80, 90점이라고 가정해 봅시다. Pearson 상관계수는 +1입니다. 그러나 두 자료의 점수는 하나도 정확히 같지 않습니다. 감사점수가 항상 10점 높지만 함께 일정하게 증가하기 때문입니다. 상관계수는 두 값의 관계를 보여줄 뿐 점수가 일치하는 정도 또는 평가가 정확하게 이루어진 비율은 알려주지 않습니다. EP02에서 다룬 동일 사례에 대한 평가자 간 일치율과 구분해야 합니다.</p>
+<h4 id="확인한-사실과-판단을-구분합니다">확인한 사실과 판단을 구분합니다</h4>
+<p>분석 결과를 보고할 때는 다음과 같은 질문에 순서대로 답하면 좋습니다.</p>
+<ol type="1">
+<li><strong>관찰한 사실:</strong> 어떤 직무와 기간의 직원 몇 명을 분석했습니까? 감사 기록의 확보 범위와 누락 인원은 어떻게 됩니까? 두 상관계수는 얼마이며 등급별 감사점수는 어떻게 분포합니까?</li>
+<li><strong>한계가 포함된 해석:</strong> 관측된 직원들에 대해서 어떤 관계를 확인했습니까? 감사점수가 측정하지 못한 성과, 감사 대상 선정 방식, 특정 등급의 적은 인원 등으로 인해 무엇을 단정할 수 없습니까?</li>
+<li><strong>후속 검토:</strong> 평가 결과와 감사 결과가 서로 다른 사례를 검토하려면 어떤 평가 근거, 업무성과 자료, 감사 기준이 더 필요합니까?</li>
+</ol>
+<p>가령 설명을 위한 가상 자료에서 양의 상관관계가 나타났다면, “분석 대상에서는 평가 결과가 높을수록 별도 업무품질 점수도 높은 경향이 관찰되었습니다. 업무품질이 높은 직원에게 높은 평가 결과가 나타나는 경향을 보여주는 근거로 활용할 수 있으나, 평가제도 전체가 타당하다고 단정하기 위해서는 다른 업무성과 지표와 평가 절차에 대한 추가 검토가 필요합니다.”라고 보고할 수 있습니다.</p>
+<p>이번 분석은 관측된 직원들의 자료에 관한 <strong>기술통계에 기반한 분석</strong>이며 무작위 표집에 기반한 통계적 유의성 검정은 진행하지 않습니다. 분석 결과를 모든 직무나 다른 평가기간에 그대로 적용하거나 인과관계, 평가 오류, 공정성을 확정하는 증거로 활용하지 않습니다.</p>
+<details>
+<summary>
+이해도 점검 · 높은 상관계수가 나오면 평가제도의 공정성이 입증되었다고 보고해도 될까요?
+</summary>
+<p>
+그렇게 단정할 수 없습니다. 별도의 성과 자료와 평가 결과 간 양의 관계는 타당성을 검토하는 하나의 근거입니다. 공정성은 비교 가능한 조건에서 평가 기준과 평가 결과가 적절한지 등 다른 근거도 필요합니다. 감사 자료의 측정 범위와 누락 원인도 별도로 확인해야 합니다.
+</p>
+</details>
+
+</section><section role="tabpanel" aria-labelledby="tab-4" class="step-pane" id="stage-4" hidden><div class="eyebrow">STEP 4 / 7</div><h2>직접 분석하기</h2>
+<p>EP03의 미션은 동일 직무의 평가 결과와 업무품질 감사점수가 얼마나 부합하는지 검토하는 것입니다. 아래 파일은 미래리빙의 기존 평가 기록과 별도 감사 기록을 평가 ID로 연결한 학습용 자료입니다. Excel에서 직접 계산하고, 다음 해석 탭에서 결과와 비교해 보세요.</p>
+<div class="practice-intro"><strong>나의 실습 답안</strong><p>Excel에서 계산한 수치와 분석 결과를 각 질문 아래에 기록하세요. 입력한 답안은 자동 채점하지 않습니다. 다음 해석 탭에서 전문가의 분석과 비교하고, 필요한 경우 다시 돌아와 수정할 수 있습니다.</p><p id="ep03-practice-storage" class="practice-storage" role="status" aria-live="polite">답안은 이 브라우저에만 저장되며 서버로 전송되지 않습니다.</p></div>
+
+<div class="resource-links">
+<a class="download" href="resources/data/ep03_customer_audit_2025.csv" download>고객상담 평가·감사 자료 CSV 다운로드</a><a class="download" href="resources/data/ep03_correlation_example.csv" download>공분산·상관계수 복습 예제 CSV</a>
+</div>
+<p class="note">
+대상은 2025년 고객상담 직무의 평가 기록입니다. 원래 평가점수나 감사점수를 새로 생성하지 않았습니다. 평가 완료 여부와 감사 기록 유무를 확인할 수 있도록 전체 평가 기록을 남겼습니다. 감사 기록이 없는 셀은 빈칸입니다. CSV의 글자가 깨지면 Excel의 데이터 → 텍스트/CSV에서 UTF-8로 불러오세요.
+</p>
+<details>
+<summary>
+데이터 사전 · CSV의 열 이름과 의미
+</summary>
+<div class="table-scroll" tabindex="0" role="region" aria-label="학습 자료 표"><table class="data-table table-variables" style="--table-min-width:22.8125rem">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>열 / 변수명</th>
+<th>의미</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A · evaluation_id</td>
+<td>직원과 평가연도를 연결하는 고유 평가 ID</td>
+</tr>
+<tr class="even">
+<td>B · year</td>
+<td>평가 연도</td>
+</tr>
+<tr class="odd">
+<td>C · job</td>
+<td>직무</td>
+</tr>
+<tr class="even">
+<td>D · status</td>
+<td>완료 / 보류 / 제외</td>
+</tr>
+<tr class="odd">
+<td>E · what_score</td>
+<td>성과(WHAT) 점수</td>
+</tr>
+<tr class="even">
+<td>F · final_total</td>
+<td>최종 종합점수(반올림 전 산출값)</td>
+</tr>
+<tr class="odd">
+<td>G · final_rating</td>
+<td>최종 평가등급(D, C, B, A, S)</td>
+</tr>
+<tr class="even">
+<td>H · audit_score</td>
+<td>업무품질 감사점수(0~100점). 미관측은 빈칸</td>
+</tr>
+<tr class="odd">
+<td>I · period</td>
+<td>감사 대상 연도. 감사 기록이 있는 경우만 기재</td>
+</tr>
+<tr class="even">
+<td>J · used_in_rating</td>
+<td>평가 산식 포함 여부. FALSE는 미포함, 빈칸은 감사 미관측</td>
+</tr>
+<tr class="odd">
+<td>K · metric</td>
+<td>감사 지표명</td>
+</tr>
+<tr class="even">
+<td>L · source</td>
+<td>감사 기록의 출처 구분</td>
+</tr>
+</tbody>
+</table>
+</div></details>
+<h3 id="a-분석-대상과-감사-기록-확인">A · 분석 대상과 감사 기록 확인</h3>
+<p class="practice-progress" data-practice-progress="A">작성한 항목 <span>0</span></p>
+
+<p>CSV를 열고 첫 번째 시트의 이름을 원자료로 지정하세요. 한 행은 한 직원의 한 평가기간을 나타냅니다. A열의 평가 ID가 중복되지 않는지 확인하고, B열과 C열의 평가연도와 직무를 확인하세요. 다음 값을 계산합니다.</p>
+<div class="practice-answer"><div class="practice-fields"><label class="practice-field practice-long" for="ep03-practice-a-pre"><span>평가 ID 중복 여부, 평가연도와 직무 확인 결과</span><textarea id="ep03-practice-a-pre" data-practice-answer data-mission="A" data-answer-label="평가 ID 중복 여부, 평가연도와 직무 확인 결과" rows="3" maxlength="3000"></textarea></label></div></div>
+
+<ol type="1">
+<li>전체 평가 기록 수, 완료자·보류자·제외자 수
+<div class="practice-answer"><div class="practice-fields"><label class="practice-field" for="ep03-practice-a-total"><span>전체 평가 기록 수 (건)</span><input type="text" id="ep03-practice-a-total" data-practice-answer data-mission="A" data-answer-label="전체 평가 기록 수 (건)" inputmode="numeric" maxlength="32" autocomplete="off"></label>
+<label class="practice-field" for="ep03-practice-a-complete"><span>완료자 수 (명)</span><input type="text" id="ep03-practice-a-complete" data-practice-answer data-mission="A" data-answer-label="완료자 수 (명)" inputmode="numeric" maxlength="32" autocomplete="off"></label>
+<label class="practice-field" for="ep03-practice-a-held"><span>보류자 수 (명)</span><input type="text" id="ep03-practice-a-held" data-practice-answer data-mission="A" data-answer-label="보류자 수 (명)" inputmode="numeric" maxlength="32" autocomplete="off"></label>
+<label class="practice-field" for="ep03-practice-a-excluded"><span>제외자 수 (명)</span><input type="text" id="ep03-practice-a-excluded" data-practice-answer data-mission="A" data-answer-label="제외자 수 (명)" inputmode="numeric" maxlength="32" autocomplete="off"></label></div></div>
+</li>
+<li>평가 완료자 중 감사점수가 있는 인원과 없는 인원
+<div class="practice-answer"><div class="practice-fields"><label class="practice-field" for="ep03-practice-a-present"><span>감사점수가 있는 완료자 수 (명)</span><input type="text" id="ep03-practice-a-present" data-practice-answer data-mission="A" data-answer-label="감사점수가 있는 완료자 수 (명)" inputmode="numeric" maxlength="32" autocomplete="off"></label>
+<label class="practice-field" for="ep03-practice-a-missing"><span>감사점수가 없는 완료자 수 (명)</span><input type="text" id="ep03-practice-a-missing" data-practice-answer data-mission="A" data-answer-label="감사점수가 없는 완료자 수 (명)" inputmode="numeric" maxlength="32" autocomplete="off"></label></div></div>
+</li>
+<li>감사 기록 확인 비율과 누락 비율
+<div class="practice-answer"><div class="practice-fields"><label class="practice-field" for="ep03-practice-a-present-pct"><span>감사 기록 확인 비율 (%)</span><input type="text" id="ep03-practice-a-present-pct" data-practice-answer data-mission="A" data-answer-label="감사 기록 확인 비율 (%)" inputmode="decimal" maxlength="32" autocomplete="off"></label>
+<label class="practice-field" for="ep03-practice-a-missing-pct"><span>감사 기록 누락 비율 (%)</span><input type="text" id="ep03-practice-a-missing-pct" data-practice-answer data-mission="A" data-answer-label="감사 기록 누락 비율 (%)" inputmode="decimal" maxlength="32" autocomplete="off"></label></div></div>
+</li>
+<li>감사 기록의 기간 및 평가 산식 포함 여부
+<div class="practice-answer"><div class="practice-fields"><label class="practice-field" for="ep03-practice-a-period"><span>감사 기록의 기간</span><input type="text" id="ep03-practice-a-period" data-practice-answer data-mission="A" data-answer-label="감사 기록의 기간" maxlength="300" autocomplete="off"></label>
+<label class="practice-field practice-long" for="ep03-practice-a-included"><span>감사점수가 평가 산식에 포함되었는지 확인한 결과</span><textarea id="ep03-practice-a-included" data-practice-answer data-mission="A" data-answer-label="감사점수가 평가 산식에 포함되었는지 확인한 결과" rows="3" maxlength="3000"></textarea></label></div></div>
+</li>
+</ol>
+<details>
+<summary>
+힌트 · Excel 함수로 인원 확인하기
+</summary>
+<p>
+원자료의 데이터 행은 2행부터 시작합니다. A열의 ID 개수는 <code>=COUNTA(A:A)-1</code>을 이용합니다. <code>=COUNTIF(D:D,"완료")</code>로 완료자 수를 구하고, <code>=COUNTIFS(D:D,"완료",H:H,"&lt;&gt;")</code>로 감사점수가 있는 완료자 수를 확인합니다. 감사점수가 숫자로 저장되어 있고 0~100 범위인지도 확인하세요. 감사 기록 확인 비율의 분모는 평가 완료자 수입니다. 전체 평가 기록 수를 분모로 사용하지 않습니다.
+</p>
+</details>
+<p>다음 미션에서는 D열이 '완료'이고 H열의 숫자 감사점수가 있는 행만 선택합니다. F열과 G열의 값도 빠짐없이 존재하는지 확인하세요. 해당 행의 A:H열을 새 시트 '분석쌍'에 <strong>보이는 셀만 복사하여 값으로 붙여넣습니다.</strong> 첫 행에는 동일한 열 제목을 놓습니다. 필터만 적용한 원자료에서 CORREL을 호출하면 숨겨진 행까지 포함될 수 있으므로, 별도의 분석용 시트를 만들고 그 범위로 계산하세요.</p>
+<h3 id="b-두-수치형-점수의-pearson-상관계수">B · 두 수치형 점수의 Pearson 상관계수</h3>
+<p class="practice-progress" data-practice-progress="B">작성한 항목 <span>0</span></p>
+
+<p>분석쌍 시트에서 F열의 최종 종합점수와 H열의 감사점수를 비교합니다.</p>
+<ol type="1">
+<li>각 변수의 평균, 표본표준편차, 표본 공분산을 계산합니다.
+<div class="practice-answer"><div class="practice-fields"><label class="practice-field" for="ep03-practice-b-total-mean"><span>최종 종합점수 평균</span><input type="text" id="ep03-practice-b-total-mean" data-practice-answer data-mission="B" data-answer-label="최종 종합점수 평균" inputmode="decimal" maxlength="32" autocomplete="off"></label>
+<label class="practice-field" for="ep03-practice-b-audit-mean"><span>감사점수 평균</span><input type="text" id="ep03-practice-b-audit-mean" data-practice-answer data-mission="B" data-answer-label="감사점수 평균" inputmode="decimal" maxlength="32" autocomplete="off"></label>
+<label class="practice-field" for="ep03-practice-b-total-sd"><span>최종 종합점수 표본표준편차</span><input type="text" id="ep03-practice-b-total-sd" data-practice-answer data-mission="B" data-answer-label="최종 종합점수 표본표준편차" inputmode="decimal" maxlength="32" autocomplete="off"></label>
+<label class="practice-field" for="ep03-practice-b-audit-sd"><span>감사점수 표본표준편차</span><input type="text" id="ep03-practice-b-audit-sd" data-practice-answer data-mission="B" data-answer-label="감사점수 표본표준편차" inputmode="decimal" maxlength="32" autocomplete="off"></label>
+<label class="practice-field" for="ep03-practice-b-cov"><span>표본 공분산</span><input type="text" id="ep03-practice-b-cov" data-practice-answer data-mission="B" data-answer-label="표본 공분산" inputmode="decimal" maxlength="32" autocomplete="off"></label></div></div>
+</li>
+<li>공분산을 두 표준편차의 곱으로 나누고, CORREL 함수의 결과와 비교합니다.
+<div class="practice-answer"><div class="practice-fields"><label class="practice-field" for="ep03-practice-b-manual-r"><span>직접 계산한 Pearson 상관계수</span><input type="text" id="ep03-practice-b-manual-r" data-practice-answer data-mission="B" data-answer-label="직접 계산한 Pearson 상관계수" inputmode="decimal" maxlength="32" autocomplete="off"></label>
+<label class="practice-field" for="ep03-practice-b-correl"><span>CORREL 함수 계산 결과</span><input type="text" id="ep03-practice-b-correl" data-practice-answer data-mission="B" data-answer-label="CORREL 함수 계산 결과" inputmode="decimal" maxlength="32" autocomplete="off"></label></div></div>
+</li>
+<li>F열을 가로축, H열을 세로축으로 산점도를 작성합니다. 한 점이 같은 평가 ID의 두 값에 대응하도록 확인합니다.
+<div class="practice-answer"><div class="practice-fields"><label class="practice-check" for="ep03-practice-b-plot"><input type="checkbox" id="ep03-practice-b-plot" data-practice-answer data-mission="B" data-answer-label="Excel에서 산점도를 작성하고 두 값이 같은 평가 ID의 것인지 확인했습니다."><span>Excel에서 산점도를 작성하고 두 값이 같은 평가 ID의 것인지 확인했습니다.</span></label></div></div>
+</li>
+<li>두 점수가 어느 방향으로 관련되는지 설명하고, 점들이 떨어져 있는 정도와 감사점수 상한을 살펴봅니다.
+<div class="practice-answer"><div class="practice-fields"><label class="practice-field practice-long" for="ep03-practice-b-interpret"><span>두 점수의 관계, 관측점의 분포와 감사점수 상한을 확인한 내용</span><textarea id="ep03-practice-b-interpret" data-practice-answer data-mission="B" data-answer-label="두 점수의 관계, 관측점의 분포와 감사점수 상한을 확인한 내용" rows="3" maxlength="3000"></textarea></label></div></div>
+</li>
+</ol>
+<details>
+<summary>
+힌트 · Pearson 계산과 산점도
+</summary>
+<p>
+분석쌍 시트에서 마지막 데이터 행을 확인하세요. 마지막 행이 k라면 F2:Fk와 H2:Hk의 범위를 사용합니다. 아래의 범위 끝에 실제 마지막 행 번호를 입력하세요.
+</p>
+<ul>
+<li>
+평균: AVERAGE
+</li>
+<li>
+표본표준편차: STDEV.S
+</li>
+<li>
+표본 공분산: COVARIANCE.S
+</li>
+<li>
+Pearson 상관계수: CORREL
+</li>
+</ul>
+<p>
+산점도를 만들 때에는 삽입 → 산점도(표식만 있는 형태)를 선택합니다. 범주를 순서대로 연결하는 꺾은선 그래프를 사용하지 않습니다.
+</p>
+</details>
+<h3 id="c-평가등급과-감사점수의-spearman-순위상관">C · 평가등급과 감사점수의 Spearman 순위상관</h3>
+<p class="practice-progress" data-practice-progress="C">작성한 항목 <span>0</span></p>
+
+<p>분석쌍 시트에서 G열의 최종 등급을 사용합니다. B, A 등의 문자를 단순히 연속적인 점수로 해석하지 않습니다.</p>
+<ol type="1">
+<li>I열에 grade_code를 만들고 등급 순서 D=1, C=2, B=3, A=4, S=5를 부여하세요.
+<div class="practice-answer"><div class="practice-fields"><label class="practice-check" for="ep03-practice-c-code"><input type="checkbox" id="ep03-practice-c-code" data-practice-answer data-mission="C" data-answer-label="I열에 등급 코드를 작성했습니다."><span>I열에 등급 코드를 작성했습니다.</span></label></div></div>
+</li>
+<li>J열에 grade_rank, K열에 audit_rank를 만들고 각 열에 최하위부터 평균순위를 부여하세요.
+<div class="practice-answer"><div class="practice-fields"><label class="practice-check" for="ep03-practice-c-rank"><input type="checkbox" id="ep03-practice-c-rank" data-practice-answer data-mission="C" data-answer-label="J열과 K열에 오름차순 평균순위를 계산했습니다."><span>J열과 K열에 오름차순 평균순위를 계산했습니다.</span></label></div></div>
+</li>
+<li>J열과 K열의 Pearson 상관계수를 계산합니다. 이 결과가 Spearman 순위상관계수입니다.
+<div class="practice-answer"><div class="practice-fields"><label class="practice-field" for="ep03-practice-c-r"><span>Spearman 순위상관계수</span><input type="text" id="ep03-practice-c-r" data-practice-answer data-mission="C" data-answer-label="Spearman 순위상관계수" inputmode="decimal" maxlength="32" autocomplete="off"></label></div></div>
+</li>
+<li>Pearson과 Spearman이 각각 무엇의 관계를 말해 주는지 구분해서 적어 보세요.
+<div class="practice-answer"><div class="practice-fields"><label class="practice-field practice-long" for="ep03-practice-c-interpret"><span>두 상관계수가 각각 나타내는 관계</span><textarea id="ep03-practice-c-interpret" data-practice-answer data-mission="C" data-answer-label="두 상관계수가 각각 나타내는 관계" rows="3" maxlength="3000"></textarea></label></div></div>
+</li>
+</ol>
+<details>
+<summary>
+힌트 · 코드와 동점 순위
+</summary>
+<p>
+I2에 <code>=MATCH(G2,{"D","C","B","A","S"},0)</code>을 입력합니다. 실제 분석쌍의 마지막 행 번호를 확인한 뒤 J2에 RANK.AVG(I2, I열 전체 데이터 범위, 1), K2에 RANK.AVG(H2, H열 전체 데이터 범위, 1)을 사용하세요. 순위를 매기는 전체 데이터 범위는 $ 기호로 고정합니다. 각 셀을 아래까지 복사한 뒤 두 순위 열의 CORREL을 계산하세요. 등급이 같거나 감사점수가 같으면 평균순위가 같은 값인지 확인합니다.
+</p>
+</details>
+<h3 id="d-등급별-감사점수와-추가-검토-사례">D · 등급별 감사점수와 추가 검토 사례</h3>
+<p class="practice-progress" data-practice-progress="D">작성한 항목 <span>0</span></p>
+
+<p>평가등급별 인원, 감사점수의 최솟값, 제1사분위수, 중앙값, 제3사분위수 및 최댓값을 계산합니다. 가능하다면 등급별 상자그림도 작성해 분포를 비교하세요.</p>
+<div class="practice-answer practice-grades"><fieldset class="practice-grade"><legend>D등급</legend><div class="practice-fields"><label class="practice-field" for="ep03-practice-d-d-n"><span>인원 (명)</span><input type="text" id="ep03-practice-d-d-n" data-practice-answer data-mission="D" data-answer-label="D등급 · 인원 (명)" inputmode="numeric" maxlength="32" autocomplete="off"></label>
+<label class="practice-field" for="ep03-practice-d-d-min"><span>최솟값</span><input type="text" id="ep03-practice-d-d-min" data-practice-answer data-mission="D" data-answer-label="D등급 · 최솟값" inputmode="decimal" maxlength="32" autocomplete="off"></label>
+<label class="practice-field" for="ep03-practice-d-d-q1"><span>제1사분위수</span><input type="text" id="ep03-practice-d-d-q1" data-practice-answer data-mission="D" data-answer-label="D등급 · 제1사분위수" inputmode="decimal" maxlength="32" autocomplete="off"></label>
+<label class="practice-field" for="ep03-practice-d-d-med"><span>중앙값</span><input type="text" id="ep03-practice-d-d-med" data-practice-answer data-mission="D" data-answer-label="D등급 · 중앙값" inputmode="decimal" maxlength="32" autocomplete="off"></label>
+<label class="practice-field" for="ep03-practice-d-d-q3"><span>제3사분위수</span><input type="text" id="ep03-practice-d-d-q3" data-practice-answer data-mission="D" data-answer-label="D등급 · 제3사분위수" inputmode="decimal" maxlength="32" autocomplete="off"></label>
+<label class="practice-field" for="ep03-practice-d-d-max"><span>최댓값</span><input type="text" id="ep03-practice-d-d-max" data-practice-answer data-mission="D" data-answer-label="D등급 · 최댓값" inputmode="decimal" maxlength="32" autocomplete="off"></label></div></fieldset><fieldset class="practice-grade"><legend>C등급</legend><div class="practice-fields"><label class="practice-field" for="ep03-practice-d-c-n"><span>인원 (명)</span><input type="text" id="ep03-practice-d-c-n" data-practice-answer data-mission="D" data-answer-label="C등급 · 인원 (명)" inputmode="numeric" maxlength="32" autocomplete="off"></label>
+<label class="practice-field" for="ep03-practice-d-c-min"><span>최솟값</span><input type="text" id="ep03-practice-d-c-min" data-practice-answer data-mission="D" data-answer-label="C등급 · 최솟값" inputmode="decimal" maxlength="32" autocomplete="off"></label>
+<label class="practice-field" for="ep03-practice-d-c-q1"><span>제1사분위수</span><input type="text" id="ep03-practice-d-c-q1" data-practice-answer data-mission="D" data-answer-label="C등급 · 제1사분위수" inputmode="decimal" maxlength="32" autocomplete="off"></label>
+<label class="practice-field" for="ep03-practice-d-c-med"><span>중앙값</span><input type="text" id="ep03-practice-d-c-med" data-practice-answer data-mission="D" data-answer-label="C등급 · 중앙값" inputmode="decimal" maxlength="32" autocomplete="off"></label>
+<label class="practice-field" for="ep03-practice-d-c-q3"><span>제3사분위수</span><input type="text" id="ep03-practice-d-c-q3" data-practice-answer data-mission="D" data-answer-label="C등급 · 제3사분위수" inputmode="decimal" maxlength="32" autocomplete="off"></label>
+<label class="practice-field" for="ep03-practice-d-c-max"><span>최댓값</span><input type="text" id="ep03-practice-d-c-max" data-practice-answer data-mission="D" data-answer-label="C등급 · 최댓값" inputmode="decimal" maxlength="32" autocomplete="off"></label></div></fieldset><fieldset class="practice-grade"><legend>B등급</legend><div class="practice-fields"><label class="practice-field" for="ep03-practice-d-b-n"><span>인원 (명)</span><input type="text" id="ep03-practice-d-b-n" data-practice-answer data-mission="D" data-answer-label="B등급 · 인원 (명)" inputmode="numeric" maxlength="32" autocomplete="off"></label>
+<label class="practice-field" for="ep03-practice-d-b-min"><span>최솟값</span><input type="text" id="ep03-practice-d-b-min" data-practice-answer data-mission="D" data-answer-label="B등급 · 최솟값" inputmode="decimal" maxlength="32" autocomplete="off"></label>
+<label class="practice-field" for="ep03-practice-d-b-q1"><span>제1사분위수</span><input type="text" id="ep03-practice-d-b-q1" data-practice-answer data-mission="D" data-answer-label="B등급 · 제1사분위수" inputmode="decimal" maxlength="32" autocomplete="off"></label>
+<label class="practice-field" for="ep03-practice-d-b-med"><span>중앙값</span><input type="text" id="ep03-practice-d-b-med" data-practice-answer data-mission="D" data-answer-label="B등급 · 중앙값" inputmode="decimal" maxlength="32" autocomplete="off"></label>
+<label class="practice-field" for="ep03-practice-d-b-q3"><span>제3사분위수</span><input type="text" id="ep03-practice-d-b-q3" data-practice-answer data-mission="D" data-answer-label="B등급 · 제3사분위수" inputmode="decimal" maxlength="32" autocomplete="off"></label>
+<label class="practice-field" for="ep03-practice-d-b-max"><span>최댓값</span><input type="text" id="ep03-practice-d-b-max" data-practice-answer data-mission="D" data-answer-label="B등급 · 최댓값" inputmode="decimal" maxlength="32" autocomplete="off"></label></div></fieldset><fieldset class="practice-grade"><legend>A등급</legend><div class="practice-fields"><label class="practice-field" for="ep03-practice-d-a-n"><span>인원 (명)</span><input type="text" id="ep03-practice-d-a-n" data-practice-answer data-mission="D" data-answer-label="A등급 · 인원 (명)" inputmode="numeric" maxlength="32" autocomplete="off"></label>
+<label class="practice-field" for="ep03-practice-d-a-min"><span>최솟값</span><input type="text" id="ep03-practice-d-a-min" data-practice-answer data-mission="D" data-answer-label="A등급 · 최솟값" inputmode="decimal" maxlength="32" autocomplete="off"></label>
+<label class="practice-field" for="ep03-practice-d-a-q1"><span>제1사분위수</span><input type="text" id="ep03-practice-d-a-q1" data-practice-answer data-mission="D" data-answer-label="A등급 · 제1사분위수" inputmode="decimal" maxlength="32" autocomplete="off"></label>
+<label class="practice-field" for="ep03-practice-d-a-med"><span>중앙값</span><input type="text" id="ep03-practice-d-a-med" data-practice-answer data-mission="D" data-answer-label="A등급 · 중앙값" inputmode="decimal" maxlength="32" autocomplete="off"></label>
+<label class="practice-field" for="ep03-practice-d-a-q3"><span>제3사분위수</span><input type="text" id="ep03-practice-d-a-q3" data-practice-answer data-mission="D" data-answer-label="A등급 · 제3사분위수" inputmode="decimal" maxlength="32" autocomplete="off"></label>
+<label class="practice-field" for="ep03-practice-d-a-max"><span>최댓값</span><input type="text" id="ep03-practice-d-a-max" data-practice-answer data-mission="D" data-answer-label="A등급 · 최댓값" inputmode="decimal" maxlength="32" autocomplete="off"></label></div></fieldset><fieldset class="practice-grade"><legend>S등급</legend><div class="practice-fields"><label class="practice-field" for="ep03-practice-d-s-n"><span>인원 (명)</span><input type="text" id="ep03-practice-d-s-n" data-practice-answer data-mission="D" data-answer-label="S등급 · 인원 (명)" inputmode="numeric" maxlength="32" autocomplete="off"></label>
+<label class="practice-field" for="ep03-practice-d-s-min"><span>최솟값</span><input type="text" id="ep03-practice-d-s-min" data-practice-answer data-mission="D" data-answer-label="S등급 · 최솟값" inputmode="decimal" maxlength="32" autocomplete="off"></label>
+<label class="practice-field" for="ep03-practice-d-s-q1"><span>제1사분위수</span><input type="text" id="ep03-practice-d-s-q1" data-practice-answer data-mission="D" data-answer-label="S등급 · 제1사분위수" inputmode="decimal" maxlength="32" autocomplete="off"></label>
+<label class="practice-field" for="ep03-practice-d-s-med"><span>중앙값</span><input type="text" id="ep03-practice-d-s-med" data-practice-answer data-mission="D" data-answer-label="S등급 · 중앙값" inputmode="decimal" maxlength="32" autocomplete="off"></label>
+<label class="practice-field" for="ep03-practice-d-s-q3"><span>제3사분위수</span><input type="text" id="ep03-practice-d-s-q3" data-practice-answer data-mission="D" data-answer-label="S등급 · 제3사분위수" inputmode="decimal" maxlength="32" autocomplete="off"></label>
+<label class="practice-field" for="ep03-practice-d-s-max"><span>최댓값</span><input type="text" id="ep03-practice-d-s-max" data-practice-answer data-mission="D" data-answer-label="S등급 · 최댓값" inputmode="decimal" maxlength="32" autocomplete="off"></label></div></fieldset><label class="practice-check" for="ep03-practice-d-plot"><input type="checkbox" id="ep03-practice-d-plot" data-practice-answer data-mission="D" data-answer-label="등급별 상자그림을 작성했습니다. (선택)" data-optional><span>등급별 상자그림을 작성했습니다. (선택)</span></label></div>
+
+<p>이어서 전체 분석쌍에서 감사점수의 중앙값을 구합니다. 다음 두 조건에 해당하는 인원과 대표 사례를 확인하세요.</p>
+<div class="practice-answer"><div class="practice-fields"><label class="practice-field" for="ep03-practice-d-overall-med"><span>전체 분석쌍의 감사점수 중앙값</span><input type="text" id="ep03-practice-d-overall-med" data-practice-answer data-mission="D" data-answer-label="전체 분석쌍의 감사점수 중앙값" inputmode="decimal" maxlength="32" autocomplete="off"></label></div></div>
+
+<ul>
+<li>S·A 등급 중 감사점수가 전체 분석쌍의 감사점수 중앙값 <strong>미만</strong>인 직원</li>
+<li>C·D 등급 중 감사점수가 전체 분석쌍의 감사점수 중앙값 <strong>초과</strong>인 직원</li>
+</ul>
+<p>B등급과 중앙값에 정확히 해당하는 사례는 두 조건에 포함하지 않습니다. 이 기준은 추가 검토할 사례를 찾기 위한 교육용 분석 기준입니다. 미래리빙의 공식 평가 기준이나 오류 판정 기준이 아닙니다. 각 조건 인원뿐 아니라 해당 등급 집단의 인원도 확인하고 두 사례를 선정해 더 확인할 자료나 질문을 적어 보세요.</p>
+<div class="practice-answer practice-grades"><fieldset class="practice-grade"><legend>S·A등급 · 감사점수 중앙값 미만</legend><div class="practice-fields"><label class="practice-field" for="ep03-practice-d-high-n"><span>조건에 해당하는 인원 (명)</span><input type="text" id="ep03-practice-d-high-n" data-practice-answer data-mission="D" data-answer-label="S·A등급 · 감사점수 중앙값 미만 · 조건에 해당하는 인원 (명)" inputmode="numeric" maxlength="32" autocomplete="off"></label><label class="practice-field" for="ep03-practice-d-high-total"><span>해당 등급 집단의 전체 인원 (명)</span><input type="text" id="ep03-practice-d-high-total" data-practice-answer data-mission="D" data-answer-label="S·A등급 · 감사점수 중앙값 미만 · 해당 등급 집단의 전체 인원 (명)" inputmode="numeric" maxlength="32" autocomplete="off"></label><label class="practice-field" for="ep03-practice-d-high-id"><span>대표 사례의 평가 ID</span><input type="text" id="ep03-practice-d-high-id" data-practice-answer data-mission="D" data-answer-label="S·A등급 · 감사점수 중앙값 미만 · 대표 사례의 평가 ID" maxlength="300" autocomplete="off"></label><label class="practice-field practice-long" for="ep03-practice-d-high-review"><span>해당 사례에서 추가로 확인할 자료 또는 질문</span><textarea id="ep03-practice-d-high-review" data-practice-answer data-mission="D" data-answer-label="S·A등급 · 감사점수 중앙값 미만 · 해당 사례에서 추가로 확인할 자료 또는 질문" rows="3" maxlength="3000"></textarea></label></div></fieldset><fieldset class="practice-grade"><legend>C·D등급 · 감사점수 중앙값 초과</legend><div class="practice-fields"><label class="practice-field" for="ep03-practice-d-low-n"><span>조건에 해당하는 인원 (명)</span><input type="text" id="ep03-practice-d-low-n" data-practice-answer data-mission="D" data-answer-label="C·D등급 · 감사점수 중앙값 초과 · 조건에 해당하는 인원 (명)" inputmode="numeric" maxlength="32" autocomplete="off"></label><label class="practice-field" for="ep03-practice-d-low-total"><span>해당 등급 집단의 전체 인원 (명)</span><input type="text" id="ep03-practice-d-low-total" data-practice-answer data-mission="D" data-answer-label="C·D등급 · 감사점수 중앙값 초과 · 해당 등급 집단의 전체 인원 (명)" inputmode="numeric" maxlength="32" autocomplete="off"></label><label class="practice-field" for="ep03-practice-d-low-id"><span>대표 사례의 평가 ID</span><input type="text" id="ep03-practice-d-low-id" data-practice-answer data-mission="D" data-answer-label="C·D등급 · 감사점수 중앙값 초과 · 대표 사례의 평가 ID" maxlength="300" autocomplete="off"></label><label class="practice-field practice-long" for="ep03-practice-d-low-review"><span>해당 사례에서 추가로 확인할 자료 또는 질문</span><textarea id="ep03-practice-d-low-review" data-practice-answer data-mission="D" data-answer-label="C·D등급 · 감사점수 중앙값 초과 · 해당 사례에서 추가로 확인할 자료 또는 질문" rows="3" maxlength="3000"></textarea></label></div></fieldset></div>
+
+<details>
+<summary>
+힌트 · 그룹별 분포와 중앙값
+</summary>
+<p>
+등급별로 보이는 셀만 별도 열에 복사하거나 Excel 365의 FILTER 함수를 이용하여 감사점수만 모읍니다. COUNT, MIN, QUARTILE.INC(자료,1), MEDIAN, QUARTILE.INC(자료,3), MAX를 사용하세요. Excel의 상자그림과 다음 해석 탭의 그림은 수염 규칙에 따라 달라질 수 있습니다. 이번 수치 비교에서는 QUARTILE.INC와 최솟값·최댓값으로 통일합니다.
+</p>
+</details>
+<div class="note">
+<strong>미션 결과 정리</strong> · 유효한 분석쌍 수와 감사 기록의 범위, Pearson 상관계수, Spearman 순위상관계수, 등급별 감사점수 분포, 추가 검토 사례와 해석의 한계를 정리한 뒤 해석 탭으로 이동하세요.
+</div>
+<div class="practice-footer"><p id="ep03-practice-total" class="practice-progress">작성한 항목 0</p><div class="practice-actions"><button type="button" class="action" id="ep03-practice-copy">내 답안 복사</button><button type="button" class="action secondary" id="ep03-practice-clear">답안 초기화</button></div><p id="ep03-practice-feedback" class="practice-storage" role="status" aria-live="polite"></p><label id="ep03-practice-manual-label" class="practice-field" hidden><span>답안을 선택하여 복사하세요.</span><textarea id="ep03-practice-manual" readonly rows="6" aria-label="복사용 실습 답안"></textarea></label></div>
+
+
+</section><section role="tabpanel" aria-labelledby="tab-5" class="step-pane" id="stage-5" hidden><div class="eyebrow">STEP 5 / 7</div><h2>전문가의 분석 과정과 비교하기</h2>
+<p>직접 계산한 결과와 비교해 보세요. 아래 수치는 2025년 고객상담 직무의 기존 학습용 평가 자료와 감사 자료를 연결해 계산한 결과입니다. 화면에는 읽기 쉽게 소수 자릿수를 제한하여 표시했으며, 계산에는 원자료를 사용했습니다.</p>
+<h3 id="a-분석-대상-확인">A · 분석 대상 확인</h3>
+<div class="metric-grid">
+<div>
+<span>평가 완료자</span><strong>120명</strong><small>전체 평가 기록 135명</small>
+</div>
+<div>
+<span>감사 기록 확인</span><strong>101명</strong><small>완료자 중 84.17%</small>
+</div>
+<div>
+<span>감사 기록 없음</span><strong>19명</strong><small>완료자 중 15.83%</small>
+</div>
+</div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="학습 자료 표"><table class="data-table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>구분</th>
+<th class="num">인원</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>완료</td>
+<td class="num">120</td>
+</tr>
+<tr class="even">
+<td>보류</td>
+<td class="num">2</td>
+</tr>
+<tr class="odd">
+<td>제외</td>
+<td class="num">13</td>
+</tr>
+<tr class="even">
+<td>전체</td>
+<td class="num">135</td>
+</tr>
+</tbody>
+</table>
+</div><p>감사 기록이 있는 평가 완료자 101명은 모두 같은 2025년 고객상담 직무이며, 감사점수는 평가 산식에 포함되지 않았습니다. 상관분석에서 사용할 관측쌍 수는 101입니다. 감사 기록 확인 비율은 101/120=84.17%입니다. 보류·제외된 15명과 감사 기록이 없는 완료자 19명은 상관분석에서 제외합니다.</p>
+<p>감사 기록이 있는 완료자의 최종 종합점수 평균은 약 78.22점, 기록이 없는 완료자는 약 78.23점입니다. 두 평균은 비슷하나 다른 성과 특성이나 감사 선정 과정은 확인되지 않았습니다. 이 결과만으로 감사 기록이 있는 직원들이 전체를 대표한다고 판단할 수는 없습니다.</p>
+<h3 id="b-pearson-상관계수">B · Pearson 상관계수</h3>
+<figure class="cb-figure">
+<img src="resources/ep03/actual-scatter.svg" alt="고객상담 직무 101개의 종합점수와 감사점수 쌍을 나타낸 산점도. 대체로 오른쪽 위로 올라가며 점수의 겹침도 보임." loading="lazy">
+<figcaption>
+한 점은 한 직원의 평가점수와 감사점수입니다. 두 점수의 관계를 읽을 수 있도록 실제 관측 범위를 포함한 35~103점의 축을 사용했습니다. 점들이 대체로 오른쪽 위로 향하지만, 같은 평가점수에서도 감사점수의 차이가 관찰됩니다.
+</figcaption>
+</figure>
+<div class="table-scroll" tabindex="0" role="region" aria-label="학습 자료 표"><table class="data-table">
+<colgroup>
+<col style="width: 65%">
+<col style="width: 35%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>통계량</th>
+<th class="num">계산 결과</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>분석쌍 수</td>
+<td class="num">101</td>
+</tr>
+<tr class="even">
+<td>최종 종합점수 평균</td>
+<td class="num">78.2213</td>
+</tr>
+<tr class="odd">
+<td>감사점수 평균</td>
+<td class="num">76.9776</td>
+</tr>
+<tr class="even">
+<td>최종 종합점수 표본표준편차</td>
+<td class="num">11.9822</td>
+</tr>
+<tr class="odd">
+<td>감사점수 표본표준편차</td>
+<td class="num">12.2084</td>
+</tr>
+<tr class="even">
+<td>표본 공분산</td>
+<td class="num">89.8202</td>
+</tr>
+<tr class="odd">
+<td>Pearson r</td>
+<td class="num">0.6140</td>
+</tr>
+</tbody>
+</table>
+</div><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mfrac><mn>89.8202</mn><mrow><mn>11.9822</mn><mo>×</mo><mn>12.2084</mn></mrow></mfrac><mo>≈</mo><mn>0.6140</mn></mrow><annotation encoding="application/x-tex">
+r=\frac{89.8202}{11.9822\times12.2084}\approx0.6140
+</annotation></semantics></math></p>
+<p>평가점수가 높은 직원일수록 업무품질 감사점수도 높은 경향이 관찰됩니다. 산점도에도 양의 선형 관계가 나타납니다. 다만 동일한 평가점수를 받은 직원들 사이에도 감사점수 차이가 있습니다. 두 점수의 관계가 완벽하지 않으며, 이 계수가 61.40%의 평가가 정확했다는 뜻도 아닙니다. 감사점수가 100점인 직원은 7명으로 높은 점수 구간 일부에서는 차이를 구분하기 어렵습니다.</p>
+<p><strong>Excel 재현:</strong> 아래 범위는 A:H열을 동일하게 배치한 분석쌍 시트의 101개 기록(2~102행)을 사용합니다.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="학습 자료 표"><table class="data-table table-formulas" style="--table-min-width:25.625rem">
+<colgroup>
+<col style="width: 35%">
+<col style="width: 65%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>목적</th>
+<th>수식</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>최종 종합점수 평균</td>
+<td><code>=AVERAGE(F2:F102)</code></td>
+</tr>
+<tr class="even">
+<td>감사점수 평균</td>
+<td><code>=AVERAGE(H2:H102)</code></td>
+</tr>
+<tr class="odd">
+<td>표본 공분산</td>
+<td><code>=COVARIANCE.S(F2:F102,H2:H102)</code></td>
+</tr>
+<tr class="even">
+<td>X의 표본표준편차</td>
+<td><code>=STDEV.S(F2:F102)</code></td>
+</tr>
+<tr class="odd">
+<td>Y의 표본표준편차</td>
+<td><code>=STDEV.S(H2:H102)</code></td>
+</tr>
+<tr class="even">
+<td>Pearson 상관</td>
+<td><code>=CORREL(F2:F102,H2:H102)</code></td>
+</tr>
+</tbody>
+</table>
+</div><p>이 분석은 해당 관측쌍의 관계를 기술하는 분석입니다. COVARIANCE.S와 STDEV.S를 같은 방식으로 사용하는 것은 상관계수를 재현하기 위한 계산입니다. 무작위 표본의 추론 조건이 충족되었다는 의미가 아닙니다. 그래서 여기에서는 p값을 계산하거나 전체 직원에게 일반화하지 않습니다.</p>
+<h3 id="c-spearman-순위상관계수">C · Spearman 순위상관계수</h3>
+<p>평가등급은 실제 점수의 간격을 알 수 없는 서열형 자료입니다. 따라서 두 값의 상대적 순위를 먼저 계산한 뒤 그 순위의 Pearson 상관을 구합니다.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="학습 자료 표"><table class="data-table">
+<colgroup>
+<col style="width: 65%">
+<col style="width: 35%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>통계량</th>
+<th class="num">계산 결과</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>분석쌍 수</td>
+<td class="num">101</td>
+</tr>
+<tr class="even">
+<td>Spearman 순위상관계수</td>
+<td class="num">0.5921</td>
+</tr>
+</tbody>
+</table>
+</div><p>아래와 같이 Excel의 I~K열을 작성했는지 확인해 보세요.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="학습 자료 표"><table class="data-table table-formulas" style="--table-min-width:24.375rem">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 80%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>셀</th>
+<th>수식</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>I2</td>
+<td><code>=MATCH(G2,{"D","C","B","A","S"},0)</code></td>
+</tr>
+<tr class="even">
+<td>J2</td>
+<td><code>=RANK.AVG(I2,$I$2:$I$102,1)</code></td>
+</tr>
+<tr class="odd">
+<td>K2</td>
+<td><code>=RANK.AVG(H2,$H$2:$H$102,1)</code></td>
+</tr>
+<tr class="even">
+<td>결과</td>
+<td><code>=CORREL(J2:J102,K2:K102)</code></td>
+</tr>
+</tbody>
+</table>
+</div><p>I2~K2를 102행까지 채운 후 결과 셀에서 CORREL을 계산합니다. 동점이 있으므로 순위가 1씩 증가할 필요는 없습니다. 예를 들어 가장 높은 등급 S가 3명이면 등급 순위 99~101을 함께 차지하여 100을 각각 부여합니다. 감사점수 100점인 7명은 감사 순위 95~101의 평균 98을 각각 갖습니다.</p>
+<p>등급이 높을수록 감사점수의 상대적 순위도 높아지는 경향이 나타났습니다. Pearson r=0.6140은 <strong>수치형 평가점수와 감사점수 간 선형 관계</strong>, Spearman rₛ=0.5921은 <strong>평가등급과 감사점수의 순위 관계</strong>를 보여줍니다. 이 두 값은 질문과 입력 변수가 다르므로 두 계수의 차이만으로 등급화의 정보 손실이나 평가의 품질을 정량적으로 확정하지 않습니다.</p>
+<h3 id="d-등급별-분포와-추가-검토-사례">D · 등급별 분포와 추가 검토 사례</h3>
+<figure class="cb-figure">
+<img src="resources/ep03/actual-boxplot.svg" alt="D부터 S까지 감사점수의 상자그림. D 6명, C 24명, B 36명, A 32명, S 3명. 등급별 점수 분포가 겹치며 S는 세 명 모두 100점." loading="lazy">
+<figcaption>
+상자는 제1~제3사분위수, 선은 중앙값, 수염은 최솟값과 최댓값입니다. 점은 개별 감사점수(가로 위치는 겹침을 줄이기 위한 표시)입니다. 전체 101명의 감사점수 중앙값인 75.66점을 점선으로 표시했습니다. S등급 세 명의 감사점수는 모두 100점입니다.
+</figcaption>
+</figure>
+<div class="table-scroll" tabindex="0" role="region" aria-label="학습 자료 표"><table class="data-table" style="--table-min-width:29.6875rem">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 10%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 19%">
+<col style="width: 15%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>등급</th>
+<th class="num">n</th>
+<th class="num">최소</th>
+<th class="num">Q1</th>
+<th class="num">중앙값</th>
+<th class="num">Q3</th>
+<th class="num">최대</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D</td>
+<td class="num">6</td>
+<td class="num">51.28</td>
+<td class="num">59.73</td>
+<td class="num">66.35</td>
+<td class="num">71.60</td>
+<td class="num">78.05</td>
+</tr>
+<tr class="even">
+<td>C</td>
+<td class="num">24</td>
+<td class="num">52.26</td>
+<td class="num">64.57</td>
+<td class="num">69.12</td>
+<td class="num">73.54</td>
+<td class="num">83.62</td>
+</tr>
+<tr class="odd">
+<td>B</td>
+<td class="num">36</td>
+<td class="num">54.92</td>
+<td class="num">66.61</td>
+<td class="num">75.23</td>
+<td class="num">85.67</td>
+<td class="num">95.26</td>
+</tr>
+<tr class="even">
+<td>A</td>
+<td class="num">32</td>
+<td class="num">57.98</td>
+<td class="num">77.76</td>
+<td class="num">83.98</td>
+<td class="num">93.24</td>
+<td class="num">100.00</td>
+</tr>
+<tr class="odd">
+<td>S</td>
+<td class="num">3</td>
+<td class="num">100.00</td>
+<td class="num">100.00</td>
+<td class="num">100.00</td>
+<td class="num">100.00</td>
+<td class="num">100.00</td>
+</tr>
+</tbody>
+</table>
+</div><p>높은 등급으로 갈수록 감사점수의 중앙값이 높아지는 경향이 있습니다. 동시에 등급별 감사점수의 범위가 많이 겹칩니다. S등급은 3명뿐이며 모두 100점이므로 이 세 명의 감사점수만으로는 업무품질의 상대적 차이를 구분할 수 없습니다. 따라서 특정 등급만 따로 보거나 높은 계수만 보고 평가 기준의 적절성을 결론 내리기보다, 분포 전체를 살펴야 합니다.</p>
+<p>앞서 정한 추가 검토 기준을 적용한 결과는 다음과 같습니다.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="학습 자료 표"><table class="data-table" style="--table-min-width:19.6875rem">
+<colgroup>
+<col style="width: 60%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>검토 조건</th>
+<th class="num">인원 / 해당 등급 인원</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S·A 등급이며 감사점수 75.66점 미만</td>
+<td class="num">6 / 35명 (17.14%)</td>
+</tr>
+<tr class="even">
+<td>C·D 등급이며 감사점수 75.66점 초과</td>
+<td class="num">4 / 30명 (13.33%)</td>
+</tr>
+</tbody>
+</table>
+</div><p>중앙값은 원자료에서 계산한 값을 사용합니다. 예를 들어 등급이 G열이고 감사점수가 H열인 분석쌍 시트에서 M2에 <code>=MEDIAN(H2:H102)</code>을 입력한 뒤 아래 함수를 사용합니다.</p>
+<ul>
+<li>높은 등급, 중앙값 미만: <code>=COUNTIFS(G2:G102,"S",H2:H102,"&lt;"&amp;M2)+COUNTIFS(G2:G102,"A",H2:H102,"&lt;"&amp;M2)</code></li>
+<li>낮은 등급, 중앙값 초과: <code>=COUNTIFS(G2:G102,"C",H2:H102,"&gt;"&amp;M2)+COUNTIFS(G2:G102,"D",H2:H102,"&gt;"&amp;M2)</code></li>
+</ul>
+<p>다음 두 직원은 추가 검토할 수 있는 사례 중 하나씩을 선택한 가상 기록입니다.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="학습 자료 표"><table class="data-table table-identifiers" style="--table-min-width:21.875rem">
+<colgroup>
+<col style="width: 35%">
+<col style="width: 28%">
+<col style="width: 13%">
+<col style="width: 24%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>평가 ID</th>
+<th class="num">최종 종합점수</th>
+<th>등급</th>
+<th class="num">감사점수</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ML01309-2025</td>
+<td class="num">86.36</td>
+<td>A</td>
+<td class="num">57.98</td>
+</tr>
+<tr class="even">
+<td>ML00174-2025</td>
+<td class="num">61.46</td>
+<td>C</td>
+<td class="num">83.62</td>
+</tr>
+</tbody>
+</table>
+</div><p>첫 번째 직원은 최종 등급이 높지만 감사점수가 상대적으로 낮습니다. 두 번째 직원에게는 반대 양상이 나타납니다. 감사가 평가에서 놓친 업무품질을 포착했을 수도 있고, 감사에 반영되지 않은 다른 성과·행동 요소가 평가 결과에 포함되었을 수도 있습니다. 어느 쪽의 판단이 옳은지는 자료만으로 결정할 수 없습니다. 해당 기간의 평가 근거와 감사 기준, 실제 업무 목표 및 사례를 함께 검토해야 합니다.</p>
+<div class="note">
+<strong>분석 결과의 의미</strong> · 101개의 유효한 관측쌍에서 평가점수와 감사점수는 양의 관계를 보였습니다. 이는 별도의 업무품질 지표와 평가 결과가 어느 정도 부합하는 근거입니다. 그러나 감사점수는 성과의 일부이며 선정 방식과 측정의 상세 근거가 제공되지 않았습니다. 상관계수나 추가 검토 사례만으로 평가의 타당성·공정성 또는 개별 등급 오류를 입증할 수 없습니다.
+</div>
+<p><strong>계산 결과 확인 기준:</strong> 인원수는 정확히 일치해야 합니다. Pearson과 Spearman은 소수 넷째 자리 기준 각각 0.6140, 0.5921이며, 소수 둘째 자리로 표시했다면 0.61, 0.59입니다. 사분위수는 QUARTILE.INC를 기준으로 하며 점수는 표시용 반올림 차이가 있을 수 있습니다.</p>
+
+</section><section role="tabpanel" aria-labelledby="tab-6" class="step-pane" id="stage-6" hidden><div class="eyebrow">STEP 6 / 7</div><h2>경영진에게 보고하기</h2>
+<p>경영진은 평가등급을 보상과 승진에 활용할 수 있을 만큼 실제 성과와 부합하는지 알고 싶어 합니다. 분석 결과를 수치와 함께 설명하고, 무엇을 더 확인해야 하는지 제안하는 것이 이번 보고의 목적입니다.</p>
+<div class="report-feedback">
+<h3>
+보고에 앞서 · 경영진이 알아야 할 내용
+</h3>
+<ol>
+<li>
+분석 대상과 사용한 성과 근거를 명시하세요.
+</li>
+<li>
+두 상관계수와 등급별 감사점수 분포에서 확인한 핵심 결과를 설명하세요.
+</li>
+<li>
+감사 기록 누락, 측정 범위와 판단의 한계를 명시하세요.
+</li>
+<li>
+추가 검토 사례를 왜 살펴봐야 하는지, 어떤 자료를 확인할지 제안하세요.
+</li>
+</ol>
+<p>
+상관계수만 나열하거나 평가제도의 타당성이 확보되었다고 단정하지 않습니다. 가능한 설명과 확인된 사실을 구분합니다.
+</p>
+</div>
+<label class="report-label" for="ep03-report">나의 보고문</label>
+<textarea id="ep03-report" class="report-input" rows="10" placeholder="분석 대상 → 핵심 발견 → 업무상 의미와 한계 → 후속 검토 제안"></textarea>
+<p class="report-meta" id="ep03-count" aria-live="polite">
+0자 · 서버에 전송되지 않습니다.
+</p>
+<div class="report-actions">
+<button class="action" type="button" id="submit-report" disabled>
+보고 완료 · 예시 보기
+</button>
+<button class="action secondary" type="button" id="copy-report">
+보고문 복사
+</button>
+<button class="action secondary" type="button" id="sample-report" aria-controls="mentor" aria-expanded="false">
+보고 예시 바로 보기
+</button>
+</div>
+<p id="copy-status" aria-live="polite">
+</p>
+<div id="mentor" class="report-feedback" hidden="">
+<h3 id="경영진-요약-보고-예시-executive-summary">01 · 경영진 요약 보고 예시 (Executive Summary)</h3>
+<p>2025년 고객상담 직무의 평가 완료자 120명 중 별도의 업무품질 감사기록을 확보한 101명(84.17%)을 분석했습니다. 최종 종합점수와 감사점수의 Pearson 상관계수는 0.6140, 최종 평가등급과 감사점수의 Spearman 순위상관계수는 0.5921로, 평가점수 또는 등급이 높을수록 별도 감사의 성과 지표도 높은 경향을 확인했습니다. 다만 등급별 감사점수의 범위가 겹치며, S·A등급 35명 중 6명은 감사점수가 분석 대상의 중앙값보다 낮고 C·D등급 30명 중 4명은 중앙값보다 높았습니다. 가용한 자료에서는 평가 결과가 업무품질과 부합하는 근거가 일부 확인되었으나, 감사기록이 없는 완료자 19명과 감사가 포착하지 못하는 성과 영역이 있으므로 평가의 타당성이나 개별 등급의 적절성을 단정할 수 없습니다. 보상·승진에 활용하기 전 평가와 감사 결과가 서로 다른 사례를 우선 검토하고 평가·감사 근거의 범위와 측정 기준을 추가 확인할 것을 제안합니다.</p>
+<h3 id="경영진-상세-보고서-예시">02 · 경영진 상세 보고서 예시</h3>
+<article class="ep03-expert">
+<h4 id="년-고객상담-직무-성과평가-결과와-업무품질-감사의-관계-진단">2025년 고객상담 직무 성과평가 결과와 업무품질 감사의 관계 진단</h4>
+<p class="note">
+보고 대상: CEO · CHRO | 분석 대상: 2025년 고객상담 직무 | 분석 목적: 평가 결과의 성과 반영에 관한 근거 검토
+</p>
+<h4 id="핵심-결과">핵심 결과</h4>
+<div class="table-scroll" tabindex="0" role="region" aria-label="학습 자료 표"><table class="data-table">
+<colgroup>
+<col style="width: 55%">
+<col style="width: 45%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>분석 지표</th>
+<th>확인 결과</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>감사 기록이 있는 완료자</td>
+<td>101명 / 120명 (84.17%)</td>
+</tr>
+<tr class="even">
+<td>최종 종합점수와 감사점수</td>
+<td>Pearson r=0.6140</td>
+</tr>
+<tr class="odd">
+<td>최종 등급과 감사점수 순위</td>
+<td>Spearman rₛ=0.5921</td>
+</tr>
+<tr class="even">
+<td>기준 미만인 S·A</td>
+<td>6명 / 35명</td>
+</tr>
+<tr class="odd">
+<td>기준 초과인 C·D</td>
+<td>4명 / 30명</td>
+</tr>
+</tbody>
+</table>
+</div><p>기준은 이번 분석쌍의 감사점수 중앙값(75.66점)이며, 공식 평가 오류의 기준이 아닙니다.</p>
+<h4 id="분석-결과와-의미">분석 결과와 의미</h4>
+<p><strong>첫째, 평가 결과는 별도 업무품질 지표와 양의 관계를 보였습니다.</strong> 두 상관계수는 서로 다른 질문에 대한 답입니다. 종합점수와 감사점수는 함께 증가하는 경향을 보였고, 높은 등급일수록 감사점수의 순위도 높아지는 경향이 나타났습니다. 감사점수는 종합점수 산식에 직접 포함된 지표가 아니므로 이번 결과는 산식의 작동 여부와 구분되는 성과 관련 근거입니다.</p>
+<p><strong>둘째, 등급별 감사점수의 범위가 겹치므로 등급만으로 업무품질을 완전히 설명할 수 없습니다.</strong> 분석 대상의 감사점수 중앙값으로 사례를 분류했을 때 높은 등급이면서 감사점수가 상대적으로 낮은 직원 6명, 낮은 등급이면서 감사점수가 상대적으로 높은 직원 4명이 관찰되었습니다. 이 결과는 평가 오류의 증거가 아니라 추가로 근거를 확인할 사례를 제시한 것입니다.</p>
+<p><strong>셋째, 업무품질 감사점수만으로 평가의 적절성을 판정할 수 없습니다.</strong> 품질 외의 목표 달성, 행동, 직무 내 과업의 차이가 평가 결과에 반영될 수 있으며, 감사의 구체적인 문항과 선정 절차는 제공되지 않았습니다. 감사 기록이 없는 완료자 19명은 분석에 포함하지 않았으므로 결과의 적용 범위는 관측된 101명으로 제한합니다.</p>
+<h4 id="후속-조치-제안">후속 조치 제안</h4>
+<div class="table-scroll" tabindex="0" role="region" aria-label="학습 자료 표"><table class="data-table" style="--table-min-width:24.375rem">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 37%">
+<col style="width: 37%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>조치</th>
+<th>확인할 정보</th>
+<th>검토 목적</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>사례별 평가 근거 검토</td>
+<td>목표·실적·행동 기록, 조정 근거</td>
+<td>감사와 평가의 차이를 설명할 수 있는지 확인</td>
+</tr>
+<tr class="even">
+<td>감사 기준 확인</td>
+<td>감사 문항, 평가 대상 업무, 기간, 점수 상한</td>
+<td>업무품질의 어떤 부분을 측정하는지 확인</td>
+</tr>
+<tr class="odd">
+<td>감사 기록 누락 점검</td>
+<td>감사 대상 선정·미관측 사유</td>
+<td>관측된 비교 대상의 한계 확인</td>
+</tr>
+<tr class="even">
+<td>측정 기준 개선 검토</td>
+<td>독립 성과 근거와 기존 지표의 관계</td>
+<td>추가 측정이나 기준 개선의 필요성 판단</td>
+</tr>
+</tbody>
+</table>
+</div><p>현재의 분석은 성과평가 제도를 일괄적으로 보정하거나 특정 직원의 등급을 변경해야 한다는 결론을 뒷받침하지 않습니다. 사례에 대한 확인과 제도적 개선안의 검증을 다음 단계에서 진행할 것을 제안합니다.</p>
+</article>
+<h3 id="보고문-작성-과정과-표현의-이유">03 · 보고문 작성 과정과 표현의 이유</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="학습 자료 표"><table class="data-table table-report-rationale">
+<colgroup>
+<col style="width: 34%">
+<col style="width: 66%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>보고 항목</th>
+<th>이렇게 전달한 이유</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>분석 대상 101명 / 완료 120명</td>
+<td>모든 직원에게 적용되는 결과로 오인하지 않도록 분석 범위를 제시합니다.</td>
+</tr>
+<tr class="even">
+<td>Pearson과 Spearman을 구분</td>
+<td>수치형 점수의 관계와 서열형 등급의 관계라는 서로 다른 질문을 명시합니다.</td>
+</tr>
+<tr class="odd">
+<td>“양의 관계가 나타났다”</td>
+<td>상관관계에서 관찰한 경향을 전달하며 원인이나 영향력을 주장하지 않습니다.</td>
+</tr>
+<tr class="even">
+<td>중앙값 기준의 사례 검토</td>
+<td>상대적으로 다른 사례를 찾되 공식적인 오류 판정 기준으로 제시하지 않습니다.</td>
+</tr>
+<tr class="odd">
+<td>후속 조치의 자료와 목적</td>
+<td>추가 검증의 방법을 제안하여 의사결정을 지원합니다.</td>
+</tr>
+</tbody>
+</table>
+</div><p class="note">
+위 보고문은 가능한 예시입니다. 분석 결과를 사실대로 전달하고, 확인하지 않은 원인을 단정하지 않는다면 다른 문장과 후속 조치를 제안할 수 있습니다.
+</p>
+</div>
+
+</section><section role="tabpanel" aria-labelledby="tab-7" class="step-pane" id="stage-7" hidden><div class="eyebrow">STEP 7 / 7</div><h2>학습을 마치며</h2>
+<p>이번 에피소드에서는 두 변수가 어떻게 함께 변하는지 살펴보고, 그 결과가 평가의 타당성을 검토하는 데 어떤 근거로 활용될 수 있는지 분석했습니다. 독립적인 성과 자료와의 관계는 중요한 근거이지만 평가제도의 적절성을 판단하는 데 필요한 여러 근거 중 하나입니다.</p>
+<div class="checklist"><label><input type="checkbox">평가 산식에 포함된 자료와 별도의 성과 근거를 구분할 수 있다.</label><label><input type="checkbox">공분산과 Pearson 상관계수를 계산하고 해석할 수 있다.</label><label><input type="checkbox">등급과 감사점수의 동점 순위를 계산하고 Spearman 순위상관을 재현할 수 있다.</label><label><input type="checkbox">관측쌍 수와 결측값, 등급별 분포, 추가 검토 사례를 설명할 수 있다.</label><label><input type="checkbox">타당도와 신뢰도의 차이, 상관관계와 인과관계의 차이를 설명할 수 있다.</label><label><input type="checkbox">경영진 보고문을 작성했다.</label></div>
+<h3>다음 에피소드에서는</h3><p>EP04에서는 지금까지 확인한 사실과 추가 검토가 필요한 문제를 바탕으로 성과평가제도 개선안을 설계하고, 개선 효과를 검증할 방법을 고민합니다.</p><div class="ep-nav"><a href="ep02.html">← EP02 다시 보기</a><a href="index.html">시즌 소개로 돌아가기 →</a></div>
+</section>
+<div class="step-actions"><button class="action secondary" id="prev" type="button">이전 단계</button><button class="action" id="next" type="button">다음 단계</button></div>
+</div>
+<p class="footer-hint">※ 미래리빙은 학습을 위한 가상 기업이며 모든 자료는 교육용으로 구성했습니다.</p>
+</div>
+<style>
+.ep03-s2 [hidden]{display:none!important}
+.ep03-s2 .step-nav{grid-template-columns:repeat(7,minmax(0,1fr))}
+.ep03-s2 .step-nav button{min-height:44px}
+.ep03-s2 .step-pane{min-width:0;overflow-wrap:anywhere}
+.ep03-s2 .step-pane p{margin:12px 0;line-height:1.85}
+.ep03-s2 .step-pane h3{font-size:1.2rem;margin:40px 0 16px;border-top:1px solid #dce7f1;padding-top:20px;scroll-margin-top:24px}
+.ep03-s2 .step-pane h4{font-size:1.06rem;font-weight:700;margin:24px 0 10px;color:#193653}
+.ep03-s2 .step-pane .dialogue{margin:12px 0}
+.ep03-s2 .step-pane .dialogue p{margin:5px 0;line-height:1.75}
+.ep03-s2 .dialogue>div{min-width:0}
+.ep03-s2 .cb-toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:20px 0}
+.ep03-s2 .cb-toc a{display:flex;align-items:center;padding:10px;background:#eef4f9;border-radius:6px;min-height:44px}
+.ep03-s2 .mission-card-grid,.ep03-s2 .plot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
+.ep03-s2 .mission-card{padding:16px;border:1px solid #dce7f1;border-radius:10px;background:#f8fbfe;min-width:0}
+.ep03-s2 .mission-card p{margin:8px 0 0}
+.ep03-s2 .cb-figure{margin:24px auto;width:100%;max-width:650px;border:1px solid #dce7f1;border-radius:12px;padding:12px;min-width:0}
+.ep03-s2 .plot-grid .cb-figure{margin:0}
+.ep03-s2 .cb-figure img{width:100%;height:auto;display:block;border:0;box-shadow:none;margin:0}
+.ep03-s2 figcaption{font-size:.9rem;color:#526b82;line-height:1.7;margin-top:10px}
+.ep03-s2 .table-scroll{overflow-x:auto;max-width:100%;min-width:0;margin:14px 0}
+.palab-story.ep03-s2 .data-table{margin:0;width:100%;min-width:var(--table-min-width,0);table-layout:fixed;font-size:.94rem}
+.palab-story.ep03-s2 .data-table th,.palab-story.ep03-s2 .data-table td{text-align:center;vertical-align:middle;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty;line-height:1.65}
+.palab-story.ep03-s2 .data-table td.num,.palab-story.ep03-s2 .table-identifiers tbody td:first-child{white-space:nowrap;overflow-wrap:normal;word-break:normal}
+.palab-story.ep03-s2 .table-formulas td code,.palab-story.ep03-s2 .table-variables td code{white-space:nowrap;overflow-wrap:normal;word-break:normal}
+@media(max-width:767px){
+ .palab-story.ep03-s2 .table-interpretation col:first-child{width:32%!important}
+ .palab-story.ep03-s2 .table-interpretation col:last-child{width:68%!important}
+ .palab-story.ep03-s2 .table-report-rationale col:first-child{width:40%!important}
+ .palab-story.ep03-s2 .table-report-rationale col:last-child{width:60%!important}
+}
+.ep03-s2 math[display=block]{display:block math;max-width:100%;width:max-content;margin:0 auto;overflow-x:auto;padding:15px 0;text-align:center;font-size:1.08rem}
+.ep03-s2 math{font-family:'Noto Sans Math','STIX Two Math',serif}
+.ep03-s2 code{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.93em}
+.ep03-s2 .note{font-size:.94rem;line-height:1.75}
+.ep03-s2 .report-feedback,.ep03-s2 .ep03-expert{background:#fff;color:#243449;border:1px solid #dce7f1;border-radius:12px;padding:clamp(12px,3vw,28px);margin:24px 0;min-width:0}
+.ep03-s2 .report-feedback>h3:first-child{border:0;margin-top:0;padding-top:0}
+.ep03-s2 .report-label{display:block;margin:18px 0 8px;font-weight:700}
+.ep03-s2 textarea{width:100%;padding:12px;border:1px solid #aabfd1;border-radius:8px;font:inherit;resize:vertical;box-sizing:border-box}
+.ep03-s2 .step-actions button,.ep03-s2 .report-actions button{min-height:44px}
+.ep03-s2 .report-actions,.ep03-s2 .resource-links{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ep03-s2 .resource-links a{max-width:100%;margin:0 0 8px}
+.ep03-s2 .metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.ep03-s2 .metric-grid>div{background:#f0f6fa;border:1px solid #dce7f1;border-radius:10px;padding:15px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.ep03-s2 .metric-grid span,.ep03-s2 .metric-grid small{color:#526b82;line-height:1.5}
+.ep03-s2 .metric-grid strong{font-size:1.6rem;color:#193653}
+.ep03-s2 button:focus-visible,.ep03-s2 a:focus-visible,.ep03-s2 summary:focus-visible,.ep03-s2 .table-scroll:focus-visible{outline:3px solid #25878b;outline-offset:2px}
+@media(max-width:767px){
+ .ep03-s2{padding:16px 16px 50px}.ep03-s2 .step-nav{grid-template-columns:repeat(4,minmax(0,1fr))}.ep03-s2 .step-nav button{font-size:13px;padding:12px 2px}.ep03-s2 .step-pane{padding:14px}.ep03-s2 .cb-toc,.ep03-s2 .mission-card-grid,.ep03-s2 .plot-grid,.ep03-s2 .metric-grid{grid-template-columns:1fr}.ep03-s2 .step-pane p,.ep03-s2 .step-pane li{font-size:16px;line-height:1.8}.ep03-s2 .step-pane h2{font-size:22px}.ep03-s2 .cb-figure{padding:5px}.ep03-s2 .step-actions{padding:12px 14px}.palab-story.ep03-s2 .data-table{font-size:.88rem}.ep03-s2 .data-table th,.ep03-s2 .data-table td{padding:8px 7px}.ep03-s2 .note{font-size:16px}.ep03-s2 .report-actions button{flex:1 1 130px}.ep03-s2 .dialogue{padding:10px;gap:8px}.ep03-s2 .dialogue img{width:44px;height:44px;flex:none}
+}
+
+/* EP03 practice: scope all answer entry styles to the exercise tab. */
+.ep03-s2 #stage-4 .practice-intro{margin:16px 0 20px;padding:14px 16px;border:1px solid #dce7f1;border-radius:10px;background:#f4f8fc}
+.ep03-s2 #stage-4 .practice-intro strong{font-weight:700;color:#193653}
+.ep03-s2 #stage-4 .practice-intro p{margin:6px 0;line-height:1.75}
+.ep03-s2 #stage-4 .practice-storage{font-size:.86rem;line-height:1.65;color:#526b82;overflow-wrap:anywhere;margin:6px 0}
+.ep03-s2 #stage-4 .practice-progress{font-size:.86rem;color:#526b82;margin:4px 0 8px;line-height:1.5}
+.ep03-s2 #stage-4 .practice-answer{margin:9px 0 18px;padding:12px;background:#f8fbfe;border:1px solid #dce7f1;border-radius:10px;min-width:0}
+.ep03-s2 #stage-4 .practice-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));align-items:end;gap:12px;min-width:0}
+.ep03-s2 #stage-4 .practice-field{display:flex;flex-direction:column;gap:5px;color:#193653;min-width:0;line-height:1.55;font-size:.9rem;word-break:keep-all;overflow-wrap:anywhere}
+.ep03-s2 #stage-4 .practice-field.practice-long{grid-column:1/-1}
+.ep03-s2 #stage-4 .practice-field input,.ep03-s2 #stage-4 .practice-field textarea{width:100%;min-width:0;max-width:100%;margin:0;border:1px solid #aabfd1;border-radius:7px;background:white;color:#193653;font:inherit;font-size:16px;padding:10px 11px;line-height:1.55}
+.ep03-s2 #stage-4 .practice-field input{min-height:44px}
+.ep03-s2 #stage-4 .practice-field textarea{min-height:88px;resize:vertical}
+.ep03-s2 #stage-4 .practice-field input:focus-visible,.ep03-s2 #stage-4 .practice-field textarea:focus-visible,.ep03-s2 #stage-4 .practice-check input:focus-visible{outline:3px solid #25878b;outline-offset:2px}
+.ep03-s2 #stage-4 .practice-check{grid-column:1/-1;display:flex;align-items:flex-start;gap:9px;cursor:pointer;color:#193653;line-height:1.6;min-height:44px;font-size:.94rem;padding:7px 0}
+.ep03-s2 #stage-4 .practice-check input{flex:none;width:19px;height:19px;margin:3px 0 0;accent-color:#1b496e}
+.ep03-s2 #stage-4 .practice-grade{border:1px solid #dce7f1;border-radius:8px;min-width:0;margin:4px 0 10px;padding:10px 12px 12px;background:white}
+.ep03-s2 #stage-4 .practice-grade legend{font-weight:700;color:#193653;max-width:100%;padding:0 4px;font-size:.93rem;word-break:keep-all;overflow-wrap:anywhere}
+.ep03-s2 #stage-4 .practice-footer{margin:14px 0;padding:14px;border:1px solid #dce7f1;border-radius:10px}
+.ep03-s2 #stage-4 .practice-actions{display:flex;gap:8px;flex-wrap:wrap}
+.ep03-s2 #stage-4 .practice-actions button{min-height:44px}
+@media(max-width:767px){
+ .ep03-s2 #stage-4 .practice-intro,.ep03-s2 #stage-4 .practice-footer{padding:12px}
+ .ep03-s2 #stage-4 .practice-answer{padding:10px}
+ .ep03-s2 #stage-4 .practice-fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,110px),1fr));gap:10px}
+ .ep03-s2 #stage-4 .practice-field{font-size:.9rem}
+ .ep03-s2 #stage-4 .practice-field input,.ep03-s2 #stage-4 .practice-field textarea{font-size:16px}
+ .ep03-s2 #stage-4 .practice-grade{padding:8px}
+ .ep03-s2 #stage-4 .practice-actions button{flex:1 1 115px}
+}
+</style>
+<script>(()=>{const r=document.querySelector('.ep03-s2');if(!r)return;const tabs=[...r.querySelectorAll('[role=tab]')],panes=[...r.querySelectorAll('[role=tabpanel]')],prev=r.querySelector('#prev'),next=r.querySelector('#next');let i=0;function show(n,focus=false){i=Math.max(0,Math.min(tabs.length-1,n));tabs.forEach((t,j)=>{t.setAttribute('aria-selected',String(j===i));t.tabIndex=j===i?0:-1;panes[j].classList.toggle('is-active',j===i);panes[j].hidden=j!==i;});prev.disabled=i===0;next.disabled=i===tabs.length-1;if(focus){tabs[i].focus({preventScroll:true});r.querySelector('.step-nav').scrollIntoView({block:'start'});}}tabs.forEach((t,j)=>{t.addEventListener('click',()=>show(j,true));t.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();show(e.key==='Home'?0:e.key==='End'?tabs.length-1:(j+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length,true);}});});prev.onclick=()=>show(i-1,true);next.onclick=()=>show(i+1,true);const report=r.querySelector('#ep03-report'),submit=r.querySelector('#submit-report'),mentor=r.querySelector('#mentor'),sample=r.querySelector('#sample-report');const reveal=()=>{mentor.hidden=false;sample.setAttribute('aria-expanded','true');mentor.scrollIntoView({block:'start'});};report.oninput=()=>{r.querySelector('#ep03-count').textContent=report.value.length+'자 · 서버에 전송되지 않습니다.';submit.disabled=!report.value.trim();};submit.onclick=reveal;sample.onclick=reveal;r.querySelector('#copy-report').onclick=async()=>{const msg=r.querySelector('#copy-status');if(!report.value.trim()){msg.textContent='먼저 보고문을 작성하세요.';return;}try{await navigator.clipboard.writeText(report.value);msg.textContent='보고문을 복사했습니다.';}catch{report.select();msg.textContent='텍스트를 선택했습니다. Ctrl+C로 복사하세요.';}};show(0);})();</script>
+<script>
+(()=>{
+ const root=document.getElementById('stage-4');
+ if(!root)return;
+ const fields=Array.from(root.querySelectorAll('[data-practice-answer]'));
+ const key='palab:season02:ep03:practice:v1';
+ const status=root.querySelector('#ep03-practice-storage');
+ const feedback=root.querySelector('#ep03-practice-feedback');
+ const manualLabel=root.querySelector('#ep03-practice-manual-label');
+ const manual=root.querySelector('#ep03-practice-manual');
+ const copy=root.querySelector('#ep03-practice-copy');
+ const clear=root.querySelector('#ep03-practice-clear');
+ const total=root.querySelector('#ep03-practice-total');
+ const value=f=>f.type==='checkbox'?f.checked:f.value;
+ const entered=f=>f.type==='checkbox'?f.checked:f.value.trim().length>0;
+ const required=fields.filter(f=>!f.hasAttribute('data-optional'));
+ const failStorage=()=>{
+   status.textContent='현재 브라우저에서는 자동 저장을 사용할 수 없습니다. 페이지를 닫기 전에 답안을 복사하세요.';
+ };
+ try{
+   const raw=localStorage.getItem(key);
+   if(raw){
+     const saved=JSON.parse(raw);
+     if(saved&&typeof saved==='object'&&!Array.isArray(saved)){
+       fields.forEach(f=>{
+         const v=saved[f.id];
+         if(f.type==='checkbox'){if(typeof v==='boolean')f.checked=v;}
+         else if(typeof v==='string'){f.value=v.slice(0,f.maxLength>0?f.maxLength:3000);}
+       });
+     }
+   }
+ }catch{failStorage();}
+ function refresh(){
+   root.querySelectorAll('[data-practice-progress]').forEach(p=>{
+     const set=required.filter(f=>f.dataset.mission===p.dataset.practiceProgress);
+     p.textContent='작성한 항목 '+set.filter(entered).length+' / '+set.length;
+   });
+   total.textContent='전체 작성 항목 '+required.filter(entered).length+' / '+required.length+' (선택 항목 제외)';
+   copy.disabled=!fields.some(entered);
+   clear.disabled=!fields.some(entered);
+ }
+ function save(){
+   try{
+     const data={};fields.forEach(f=>{data[f.id]=value(f)});
+     localStorage.setItem(key,JSON.stringify(data));
+     status.textContent='답안을 이 브라우저에 자동 저장했습니다. 서버로 전송되지 않습니다.';
+   }catch{failStorage();}
+ }
+ function onEdit(e){
+   if(!fields.includes(e.target))return;
+   refresh();save();
+   feedback.textContent='';
+   manualLabel.hidden=true;
+ }
+ root.addEventListener('input',onEdit);
+ function summary(){
+   const out=['PALab 시즌 2 EP03 · 나의 실습 답안'];
+   const titles={A:'분석 대상과 감사 기록 확인',B:'Pearson 상관계수',C:'Spearman 순위상관',D:'등급별 감사점수와 추가 검토 사례'};
+   for(const m of ['A','B','C','D']){
+     out.push('',m+' · '+titles[m]);
+     fields.filter(f=>f.dataset.mission===m).forEach(f=>{
+       const v=value(f),display=f.type==='checkbox'?(v?'완료':'미완료'):(v.trim()||'미입력');
+       out.push(f.dataset.answerLabel+': '+display);
+     });
+   }
+   return out.join('\n');
+ }
+ copy.addEventListener('click',async()=>{
+   if(!fields.some(entered))return;
+   const text=summary();
+   try{
+     if(!navigator.clipboard||!navigator.clipboard.writeText)throw Error('clipboard unavailable');
+     await navigator.clipboard.writeText(text);
+     feedback.textContent='실습 답안을 복사했습니다. 해석 탭과 비교하거나 문서에 붙여넣을 수 있습니다.';
+     manualLabel.hidden=true;
+   }catch{
+     manual.value=text;manualLabel.hidden=false;
+     manual.focus();manual.select();
+     feedback.textContent='클립보드에 자동으로 복사할 수 없습니다. 선택한 답안을 복사해 주세요.';
+   }
+ });
+ clear.addEventListener('click',()=>{
+   if(!fields.some(entered))return;
+   if(!window.confirm('EP03에 입력한 모든 실습 답안을 지울까요?'))return;
+   fields.forEach(f=>{if(f.type==='checkbox')f.checked=false;else f.value='';});
+   try{
+      localStorage.removeItem(key);
+       status.textContent='답안을 이 브라우저에서 지웠습니다. 새 답안을 입력하면 자동 저장됩니다.';
+   }catch{failStorage();}
+   manual.value='';manualLabel.hidden=true;
+   feedback.textContent='실습 답안을 초기화했습니다.';
+   refresh();
+ });
+ refresh();
+})();
+</script>
+
+```
